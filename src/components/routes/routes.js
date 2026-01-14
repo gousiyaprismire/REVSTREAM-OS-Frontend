@@ -4,6 +4,11 @@ import Login from "./../login/loginForm/Login";
 import LostPassword from "./../login/lostPassword/LostPassword";
 import NewPassword from "../login/newPassword/NewPassword";
 import SplashScreen from "../splashScreen/SplashScreen";
+import Registration from "../Registration/Register";
+import AddAddress from "../Registration/Addaddress";
+import CompanyReady from "../Registration/CompanyReady";
+import taskMarketPlace from "../taskMarketPlace/taskMarketPlace";
+
 
 let routes = createBrowserRouter([
   {
@@ -22,6 +27,23 @@ let routes = createBrowserRouter([
         path: "/newPassword",
         element: <NewPassword />,
       },
+      {
+        path: "/Registration",
+        element: <Registration />,
+      },
+      {
+        path: "/addAddress",
+        element:<AddAddress />
+      },
+      {
+        path:"/companyReady",
+        element:<CompanyReady />
+      },
+      {
+        path: "/taskPlaceMarket",
+        element: <taskMarketPlace />
+      }
+      
     ],
   },
 ]);
