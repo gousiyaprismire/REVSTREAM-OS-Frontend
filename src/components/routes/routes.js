@@ -7,7 +7,8 @@ import SplashScreen from "../splashScreen/SplashScreen";
 import Registration from "../Registration/Register";
 import AddAddress from "../Registration/Addaddress";
 import CompanyReady from "../Registration/CompanyReady";
-import taskMarketPlace from "../taskMarketPlace/taskMarketPlace";
+import TaskMarketPlace from "../taskMarketPlace/taskMarketPlace";
+import internalTaskBoard from "../taskMarketPlace/internalTaskBoard";
 
 
 let routes = createBrowserRouter([
@@ -40,8 +41,12 @@ let routes = createBrowserRouter([
         element:<CompanyReady />
       },
       {
-        path: "/taskPlaceMarket",
-        element: <taskMarketPlace />
+        path: "/taskMarketPlace",
+        element: <TaskMarketPlace />
+      },
+      {
+        path: "/internalTaskBoard",
+        element:<internalTaskBoard />
       }
       
     ],
