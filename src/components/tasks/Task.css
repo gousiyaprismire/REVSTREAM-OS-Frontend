@@ -1,0 +1,55 @@
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.task-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  margin-top: 15px;
+}
+
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #9aa4b2;
+}
+
+.price {
+  color: #d6ff3d;
+}
+
+.skills {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.skills span {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.task-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.high {
+  color: #ff6b6b;
+}
+
+.action-btn {
+  background: #d6ff3d;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}

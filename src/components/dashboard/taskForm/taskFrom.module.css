@@ -1,0 +1,120 @@
+.task_form {
+  border: 0.5px solid rgb(91, 101, 120);
+  border-radius: 20px;
+  padding: 20px;
+  color: white;
+  height: 100%;
+  overflow: hidden; /* ❌ no outer scroll */
+}
+
+.task_form form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  height: 100%;
+  overflow-y: auto; /* ✅ scroll only inside form */
+  padding-right: 10px;
+
+  /* 🔥 Hide scrollbar - Chrome, Edge, Safari */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE */
+}
+
+.task_form form::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+.task_form form input,
+.task_form form textarea,
+.task_form form select {
+  width: 80%;
+  padding: 15px;
+  border-radius: 20px;
+  border: none;
+  background-color: rgb(27, 30, 41);
+  color: rgb(91, 101, 120);
+  margin-top: 5px;
+}
+
+.task_form form button {
+  width: 50%;
+  background-color: rgb(220, 247, 99);
+  padding: 10px;
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+.task_form form textarea {
+  height: 100px;
+}
+
+.task_form label {
+  display: block;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  padding-left: 10px;
+}
+
+.task_form > form aside:nth-child(5) input {
+  width: 20px;
+}
+
+.task_form > form aside:nth-child(8) {
+  text-align: center;
+}
+
+/* 🔽 Drag & Drop Upload */
+.drop_zone {
+  border: 2px dashed #555;
+  padding: 30px;
+  height: 150px;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #2f2f2f;
+  color: #ccc;
+  transition: 0.3s;
+  display: grid;
+  place-items: center;
+}
+
+.drop_zone:hover {
+  border-color: #888;
+}
+
+.file_list {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.file_chip {
+  background: #3a3a3a;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.file_chip > button {
+  background: none;
+  border: none;
+  color: black;
+  cursor: pointer;
+  font-size: 16px;
+  height: 20px;
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+}
+
+.file_chip > button:hover {
+  color: #fff;
+}

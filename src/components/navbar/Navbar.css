@@ -1,0 +1,35 @@
+.sidebar {
+  width: 100%;
+  border-radius: 20px;
+  height: 99.9%;
+}
+
+.logo {
+  margin-bottom: 20px;
+}
+
+.receiver {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.receiver p {
+  font-size: 12px;
+  color: #9aa4b2;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  color: #cfd8dc;
+}
+
+.sidebar nav .active {
+  background: #d6ff3d;
+  color: #000;
+}

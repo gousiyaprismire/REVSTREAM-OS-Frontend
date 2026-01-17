@@ -1,0 +1,49 @@
+.company {
+  color: white;
+  height: 30%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.company > div:nth-child(2) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  a {
+    background-color: rgb(220, 247, 99);
+    text-decoration: none;
+    padding: 10px 40px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: black;
+  }
+}
+.company > div:nth-child(3) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  place-items: center;
+  div {
+    height: 70px;
+    border: 0.5px solid rgb(91, 101, 120);
+    width: 60%;
+    padding: 15px;
+    border-radius: 20px;
+  }
+}
+
+.company > div:nth-child(3) p:first-child {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.task {
+  height: 70%;
+  color: white;
+  border: solid;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 4fr 1fr;
+}

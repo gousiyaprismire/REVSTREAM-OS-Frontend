@@ -4,38 +4,13 @@
 }
 
 .address-page {
-  min-height: 100vh;
-  background: radial-gradient(
-      circle at top left,
-      #1b2a3a,
-      transparent 60%
-    ),
+  /* min-height: 100vh; */
+  background: radial-gradient(circle at top left, #1b2a3a, transparent 60%),
     radial-gradient(circle at bottom right, #0a0f16, #020409 70%);
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
-}
-
-/* ================= HEADER ================= */
-.address-header {
-  position: absolute;
-  top: 40px;
-  width: 420px;
-  height: 90px;
-  background: linear-gradient(180deg, #2b3b4d, #111922);
-  border-radius: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.address-header h2 {
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
 }
 
 /* ================= CARD ================= */
@@ -119,5 +94,3 @@
   transform: translateY(-1px);
   box-shadow: 0 0 35px rgba(190, 255, 60, 0.7);
 }
-
-     

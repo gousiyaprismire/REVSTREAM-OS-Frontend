@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Background from "../../background/Background";
 import Style from "./login.module.css";
 import { useDispatch } from "react-redux";
-import { login } from "../../redux/apiCalls/apiCalls";
 import { loginData } from "../../redux/thunk/authThunk";
 
 const Login = () => {
@@ -13,7 +12,7 @@ const Login = () => {
   });
   const [agree, setAgree] = useState(false);
   const { email, password } = details;
-
+  let navigate = useNavigate();
   let dispatch = useDispatch();
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -28,6 +27,7 @@ const Login = () => {
       alert("Please agree to the Terms & Privacy Policy");
     } else {
       dispatch(loginData(details));
+      navigate("dashboardLayout");
     }
     setDetails({
       email: "",
@@ -57,7 +57,7 @@ const Login = () => {
         </aside>
 
         <aside>
-          <NavLink to="/lostPassword">Password Lost?</NavLink>
+          <NavLink to="lostPassword">Password Lost?</NavLink>
         </aside>
 
         <aside>
@@ -78,7 +78,7 @@ const Login = () => {
 
         <aside>
           <p>
-            Don't have an account? <NavLink>Sign Up</NavLink>
+            Don't have an account? <NavLink to="Registration">Sign Up</NavLink>
           </p>
           <button type="submit">Login</button>
         </aside>
@@ -86,7 +86,7 @@ const Login = () => {
     );
   };
 
-  return <Background data={formValue} />;
+  return <Background data={formValue} heading_data={"Login"} />;
 };
 
 export default Login;

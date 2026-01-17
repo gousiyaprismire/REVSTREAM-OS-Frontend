@@ -4,15 +4,14 @@
 
 body {
   margin: 0;
-   background-color: #0e0e0e;
+  background-color: #0e0e0e;
   font-family: "Inter", sans-serif;
 }
 
-
- .register-wrapper {
+.register-wrapper {
   min-height: 100vh;
   /* background-image: url("../assests/bg.png"); */
- 
+
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -27,12 +26,12 @@ body {
 .top-glass {
   position: absolute;
   top: 40px;
-   height: 217px;
+  height: 217px;
   width: 1200px;
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(28px);
-  transform:translate(240px,60px);
+  transform: translate(240px, 60px);
 }
 
 .register-container {
@@ -69,6 +68,11 @@ body {
   font-size: 13px;
 }
 
+.register-card select option {
+  color: #000;
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .register-card input::placeholder {
   color: #bfc7d5;
 }
@@ -81,12 +85,16 @@ body {
 
 .checkbox-row {
   display: flex;
+  align-items: center;
   gap: 8px;
   font-size: 11px;
   color: #d1d5db;
   margin-bottom: 14px;
 }
 
+.checkbox-row input[type="checkbox"] {
+  width: 20px;
+}
 .checkbox-row input {
   accent-color: #d9ff5c;
 }
@@ -123,4 +131,3 @@ body {
   padding-top: 28px;
   padding-bottom: 28px;
 }
-

@@ -17,6 +17,10 @@
   width: 1200px;
   transform: translate(350px, 30px);
   position: relative;
+  display: flex;
+  align-items: center;
+  /* justify-content: center; */
+  padding-left: 350px;
 }
 .smallPart {
   background-color: white;
@@ -42,3 +46,21 @@
   align-items: center;
   justify-content: center;
 }
+/* .address-header {
+  position: absolute;
+  top: 40px;
+  width: 420px;
+  height: 90px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+} */
+
+/* .address-header h2 {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border: solid white;
+} */

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./Addaddress.css";
 import { NavLink, useNavigate } from "react-router-dom";
+import Background from "../background/Background";
 
 export default function AddAddress() {
   let navigate = useNavigate();
@@ -33,21 +34,15 @@ export default function AddAddress() {
       return;
     }
 
-     navigate("/companyReady");
+    navigate("/app");
 
     console.log("Address Submitted:", addressData);
 
     // API call can be added here
   };
 
-  return (
-    <div className="address-page">
-      {/* Top Curved Header */}
-      <div className="address-header">
-        <h2>Add Address</h2>
-      </div>
-
-      {/* Glass Card */}
+  let addAddressData = () => {
+    return (
       <form className="address-card" onSubmit={handleSubmit}>
         <input
           type="text"
@@ -114,18 +109,14 @@ export default function AddAddress() {
             checked={addressData.agree}
             onChange={handleChange}
           />
-          <label>
-            I agree to the Terms and Web Note Device Agreement
-          </label>
+          <label>I agree to the Terms and Web Note Device Agreement</label>
         </div>
 
         <button type="submit" className="register-btn">
           Register
         </button>
       </form>
-    </div>
-  );
+    );
+  };
+  return <Background data={addAddressData} heading_data={"Add Address"} />;
 }
-
-
-   
