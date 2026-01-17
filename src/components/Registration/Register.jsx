@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import "./Register.css";
 import { NavLink, useNavigate } from "react-router-dom";
 import Background from "../background/Background";
+import { useDispatch } from "react-redux";
+import { createUser } from "../redux/thunk/authThunk";
 
 export default function Register() {
   let navigate = useNavigate();
@@ -25,6 +27,8 @@ export default function Register() {
     });
   };
 
+  let dispatch = useDispatch();
+
   // handle submit
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -42,6 +46,7 @@ export default function Register() {
     navigate("/app/addAddress");
     console.log("Form Data Submitted:", formData);
 
+    dispatch(createUser(formData));
     // API call can be added here
   };
 
