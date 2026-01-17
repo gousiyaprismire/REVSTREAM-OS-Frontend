@@ -1,5 +1,7 @@
 import React, { useRef, useState } from "react";
 import Style from "./taskFrom.module.css";
+import { useDispatch } from "react-redux";
+import { addTaskData } from "../../redux/thunk/taskThunk";
 
 const TaskForm = () => {
   const fileInputRef = useRef(null);
@@ -20,6 +22,7 @@ const TaskForm = () => {
     setTaskDetails((prev) => ({ ...prev, [name]: value }));
   };
 
+  let dispatch = useDispatch();
   const handleFiles = (files) => {
     setTaskDetails((prev) => ({
       ...prev,
@@ -46,7 +49,8 @@ const TaskForm = () => {
       createdAt: new Date(),
     };
 
-    console.log(finalTask);
+    dispatch(addTaskData(finalTask));
+    // console.log(finalTask);
   };
 
   return (
