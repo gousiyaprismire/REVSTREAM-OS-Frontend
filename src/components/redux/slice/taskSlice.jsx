@@ -8,6 +8,7 @@ let taskSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(addTaskData.fulfilled, (state, action) => {
       console.log(action);
+      state.tasks = action.payload;
     });
   },
 });

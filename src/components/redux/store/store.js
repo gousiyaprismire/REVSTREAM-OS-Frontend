@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authSlice from "./../slice/authSlice";
+import taskSlice from "./../slice/taskSlice";
 
 let store = configureStore({
   reducer: {
     auth: authSlice,
+    taskSlice: taskSlice,
   },
 });
 

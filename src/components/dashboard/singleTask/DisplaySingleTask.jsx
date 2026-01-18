@@ -2,49 +2,22 @@ import { useState } from "react";
 import Style from "./displaySingleTask.module.css";
 import AcceptTaskModal from "../model/AcceptTaskModel";
 import TaskAcceptedModal from "../model/TaskAcceptedModel";
+import { useLocation } from "react-router-dom";
 
 const DisplaySingleTask = () => {
   const [showAcceptModal, setShowAcceptModal] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  let { state } = useLocation();
+  let taskData = state;
 
-  const taskData = {
-    title: "Dashboard Redesign",
-    price: 1200,
-    currency: "USD",
-    taskId: "#0002692347",
-    tags: ["Figma", "UI/UX", "Prototyping", "A/B Testing"],
-
-    primaryObjective:
-      "Develop an interactive, real-time dashboard to consolidate, visualize, and monitor key performance indicators (KPIs), operational metrics, and business intelligence data from multiple data sources into a single-pane-of-glass view.",
-
-    skills: [
-      "Proficiency is essential in Figma.",
-      "Strong working knowledge of Adobe Creative Suite (Photoshop, Illustrator, After Effects).",
-      "Basic understanding of HTML/CSS constraints.",
-      "Familiarity with After Effects or interaction design tools is a plus.",
-    ],
-
-    deliverables: [
-      "Technical design document",
-      "API documentation",
-      "User manual and training materials",
-      "Deployment and maintenance guides",
-    ],
-
-    timeline: {
-      estimated: "2 – 3 weeks",
-      deadline: "Mon, Jan 25, 2026",
-    },
-
-    note: "Please review all task details before accepting and also check for schedule conflicts with your existing commitments.",
-  };
-
+  let deliverables = [
+    "Technical design document",
+    "API documentation",
+    "User manual and training materials",
+    "Deployment and maintenance guides",
+  ];
   const handleAcceptTask = () => {
     setShowAcceptModal(false);
-
-    // 🔐 Backend API call will go here later
-    // dispatch(acceptTaskThunk(taskData))
-
     setShowSuccessModal(true);
   };
 
@@ -63,24 +36,18 @@ const DisplaySingleTask = () => {
           </h2>
 
           <div className={Style.tags}>
-            {taskData.tags.map((tag, i) => (
+            <h3>Skills & Tools</h3>
+            {taskData.skills.map((tag, i) => (
               <span key={i}>{tag}</span>
             ))}
           </div>
 
           <h3>Primary Objective</h3>
-          <p>{taskData.primaryObjective}</p>
-
-          <h3>Skills & Tools</h3>
-          <ul>
-            {taskData.skills.map((skill, i) => (
-              <li key={i}>{skill}</li>
-            ))}
-          </ul>
+          <p>{taskData.description}</p>
 
           <h3>Deliverables</h3>
           <ul>
-            {taskData.deliverables.map((item, i) => (
+            {deliverables.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>
@@ -101,14 +68,9 @@ const DisplaySingleTask = () => {
           <div className={Style.info_card}>
             <h4>⏳ Time & Deadline</h4>
             <p>
-              <strong>Estimated Time</strong>
-              <br />
-              {taskData.timeline.estimated}
-            </p>
-            <p>
               <strong>Deadline</strong>
               <br />
-              {taskData.timeline.deadline}
+              {taskData.dueData}
             </p>
           </div>
 
