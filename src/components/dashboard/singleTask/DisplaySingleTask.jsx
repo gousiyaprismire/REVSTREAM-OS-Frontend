@@ -37,7 +37,7 @@ const DisplaySingleTask = () => {
 
           <div className={Style.tags}>
             <h3>Skills & Tools</h3>
-            {taskData.skills.map((tag, i) => (
+            {taskData.skill.map((tag, i) => (
               <span key={i}>{tag}</span>
             ))}
           </div>

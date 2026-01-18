@@ -79,6 +79,7 @@ const TaskForm = () => {
       createdAt: new Date(),
     };
 
+    // console.log(finalTask);
     dispatch(addTaskData(finalTask));
 
     // reset form
