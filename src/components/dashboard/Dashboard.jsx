@@ -1,10 +1,19 @@
 import { NavLink } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Style from "./Dashboard.module.css";
 import Task from "../tasks/Task";
+import { useEffect } from "react";
+// import { getTask } from "../redux/apiCalls/apiCalls";
+import { taskData } from "../redux/thunk/taskThunk";
 
 const Dashboard = () => {
   const tasks = useSelector((state) => state.taskSlice.tasks) || [];
+  console.log(tasks);
+
+  let dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(taskData());
+  }, []);
 
   // Escrow values
   const escrow = {
