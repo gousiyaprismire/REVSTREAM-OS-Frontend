@@ -122,7 +122,7 @@ export default function Register() {
 
         <p className="login-text">
           Already have an account?{" "}
-          <NavLink to="/login">
+          <NavLink to="/app">
             <span>LOG IN</span>
           </NavLink>
         </p>
