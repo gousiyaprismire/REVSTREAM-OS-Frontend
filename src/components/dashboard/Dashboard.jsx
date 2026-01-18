@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Style from "./Dashboard.module.css";
 import Task from "../tasks/Task";
 import { useEffect } from "react";
-// import { getTask } from "../redux/apiCalls/apiCalls";
+
 import { taskData } from "../redux/thunk/taskThunk";
 
 const Dashboard = () => {
@@ -27,7 +27,7 @@ const Dashboard = () => {
   const getPercent = (value) => Math.round((value / total) * 100);
 
   return (
-    <>
+    <section className={Style.main_container}>
       {/* ===== Top Section ===== */}
       <aside className={Style.company}>
         <div>
@@ -128,7 +128,7 @@ const Dashboard = () => {
           </div>
         </div>
       </aside>
-    </>
+    </section>
   );
 };
 

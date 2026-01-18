@@ -10,31 +10,31 @@ const TaskForm = () => {
   const [taskDetails, setTaskDetails] = useState({
     title: "",
     description: "",
-    type: "",
     dueDate: "",
     urgency: "",
     attachments: [],
     note: "",
     price: "",
-    skill: [], // ✅ skills as array
+    skills: [],
   });
 
   const [skillInput, setSkillInput] = useState("");
 
+  // ✅ Handle Input Change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setTaskDetails((prev) => ({ ...prev, [name]: value }));
   };
 
-  /* ---------- Skills Logic ---------- */
+  /* ✅ Skills Logic */
   const handleSkillKeyDown = (e) => {
     if (e.key === "Enter" && skillInput.trim()) {
       e.preventDefault();
 
-      if (!taskDetails.skill.includes(skillInput.trim())) {
+      if (!taskDetails.skills.includes(skillInput.trim())) {
         setTaskDetails((prev) => ({
           ...prev,
-          skill: [...prev.skill, skillInput.trim()],
+          skills: [...prev.skills, skillInput.trim()],
         }));
       }
 
@@ -45,11 +45,11 @@ const TaskForm = () => {
   const removeSkill = (index) => {
     setTaskDetails((prev) => ({
       ...prev,
-      skill: prev.skill.filter((_, i) => i !== index),
+      skills: prev.skills.filter((_, i) => i !== index),
     }));
   };
 
-  /* ---------- File Upload ---------- */
+  /* ✅ File Upload */
   const handleFiles = (files) => {
     setTaskDetails((prev) => ({
       ...prev,
@@ -69,37 +69,46 @@ const TaskForm = () => {
     }));
   };
 
-  /* ---------- Submit ---------- */
+  /* ✅ Submit */
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const finalTask = {
-      ...taskDetails,
+      title: taskDetails.title,
+      description: taskDetails.description,
+      dueDate: taskDetails.dueDate,
+      urgency: taskDetails.urgency.toUpperCase(), // ✅ HIGH / MEDIUM / LOW
+      note: taskDetails.note,
       price: Number(taskDetails.price),
-      createdAt: new Date(),
+      skills: taskDetails.skills,
+
+      // ✅ Important Fix: Send file names only (Backend accepts List<String>)
+      attachments: taskDetails.attachments.map((file) => file.name),
     };
 
-    // console.log(finalTask);
+    console.log("✅ Sending to backend:", finalTask);
+
     dispatch(addTaskData(finalTask));
 
-    // reset form
+    // ✅ Reset form after submit
     setTaskDetails({
       title: "",
       description: "",
-      type: "",
       dueDate: "",
       urgency: "",
       attachments: [],
       note: "",
       price: "",
-      skill: [],
+      skills: [],
     });
+
     setSkillInput("");
   };
 
   return (
     <section className={Style.task_form}>
       <form onSubmit={handleSubmit}>
+        {/* ✅ Title */}
         <aside>
           <label>Task Title</label>
           <input
@@ -112,6 +121,7 @@ const TaskForm = () => {
           />
         </aside>
 
+        {/* ✅ Description */}
         <aside>
           <label>Description</label>
           <textarea
@@ -122,6 +132,7 @@ const TaskForm = () => {
           />
         </aside>
 
+        {/* ✅ Price */}
         <aside>
           <label>Price</label>
           <input
@@ -135,7 +146,7 @@ const TaskForm = () => {
           />
         </aside>
 
-        {/* 🔥 Skills Input */}
+        {/* ✅ Skills Input */}
         <aside>
           <label>Skills</label>
           <input
@@ -147,7 +158,7 @@ const TaskForm = () => {
           />
 
           <div className={Style.skill_list}>
-            {taskDetails.skill.map((skill, index) => (
+            {taskDetails.skills.map((skill, index) => (
               <span key={index} className={Style.skill_chip}>
                 {skill}
                 <button type="button" onClick={() => removeSkill(index)}>
@@ -158,21 +169,7 @@ const TaskForm = () => {
           </div>
         </aside>
 
-        <aside>
-          <label>Task Type</label>
-          <select
-            name="type"
-            value={taskDetails.type}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Select</option>
-            <option value="work">Work</option>
-            <option value="personal">Personal</option>
-            <option value="urgent">Urgent</option>
-          </select>
-        </aside>
-
+        {/* ✅ Due Date */}
         <aside>
           <label>Due Date</label>
           <input
@@ -183,6 +180,7 @@ const TaskForm = () => {
           />
         </aside>
 
+        {/* ✅ Urgency */}
         <aside>
           <label>Urgency</label>
           {["high", "medium", "low"].map((level) => (
@@ -199,9 +197,10 @@ const TaskForm = () => {
           ))}
         </aside>
 
-        {/* File Upload */}
+        {/* ✅ Attachments */}
         <aside>
           <label>Attachments</label>
+
           <div
             className={Style.drop_zone}
             onClick={() => fileInputRef.current.click()}
@@ -209,6 +208,7 @@ const TaskForm = () => {
             onDrop={handleDrop}
           >
             <p>Drag & Drop or Click to Upload</p>
+
             <input
               ref={fileInputRef}
               type="file"
@@ -220,7 +220,7 @@ const TaskForm = () => {
 
           <div className={Style.file_list}>
             {taskDetails.attachments.map((file, index) => (
-              <span key={index}>
+              <span key={index} className={Style.file_chip}>
                 {file.name}
                 <button type="button" onClick={() => removeFile(index)}>
                   ×
@@ -230,6 +230,7 @@ const TaskForm = () => {
           </div>
         </aside>
 
+        {/* ✅ Note */}
         <aside>
           <label>Note</label>
           <input
@@ -241,6 +242,7 @@ const TaskForm = () => {
           />
         </aside>
 
+        {/* ✅ Submit Button */}
         <aside>
           <button type="submit">Add Task</button>
         </aside>
