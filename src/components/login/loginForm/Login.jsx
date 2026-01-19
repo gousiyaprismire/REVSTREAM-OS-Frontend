@@ -1,3 +1,6 @@
+
+
+
 import React, { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import Background from "../../background/Background";
@@ -7,30 +10,48 @@ import { loginData } from "../../redux/thunk/authThunk";
 
 const Login = () => {
   const [details, setDetails] = useState({
-    email: "",
+    companyEmail: "",
     password: "",
   });
+
   const [agree, setAgree] = useState(false);
-  const { email, password } = details;
-  let navigate = useNavigate();
-  let dispatch = useDispatch();
+
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setDetails({ ...details, [name]: value });
+    setDetails((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (email === "" || password === "") {
+
+    if (details.companyEmail === "" || details.password === "") {
       alert("Fill all the fields");
-    } else if (!agree) {
-      alert("Please agree to the Terms & Privacy Policy");
-    } else {
-      dispatch(loginData(details));
-      navigate("dashboardLayout");
+      return;
     }
+
+    if (!agree) {
+      alert("Please agree to the Terms & Privacy Policy");
+      return;
+    }
+
+    try {
+      const res = await dispatch(loginData(details)).unwrap();
+
+      if (res === "Login successful") {
+        alert(res);
+        navigate("/app/dashboardLayout"); // ✅ redirect only on success
+      } else {
+        alert(res); // if backend sends message
+      }
+    } catch (err) {
+      alert(err); // ✅ shows "Invalid email" / "Invalid password"
+    }
+
     setDetails({
-      email: "",
+      companyEmail: "",
       password: "",
     });
     setAgree(false);
@@ -42,15 +63,16 @@ const Login = () => {
         <aside>
           <input
             type="text"
-            name="email"
-            value={email}
+            name="companyEmail"
+            value={details.companyEmail}
             onChange={handleChange}
             placeholder="Company Email ID"
           />
+
           <input
             type="password"
             name="password"
-            value={password}
+            value={details.password}
             onChange={handleChange}
             placeholder="Password"
           />
