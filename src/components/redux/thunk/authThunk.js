@@ -16,7 +16,6 @@
 //   return data;
 // });
 
-
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { addUser, login, sendEmail } from "../apiCalls/apiCalls";
 
@@ -29,7 +28,7 @@ export let createUser = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.response?.data || "Registration failed");
     }
-  }
+  },
 );
 
 export let sendEmailData = createAsyncThunk(
@@ -41,18 +40,17 @@ export let sendEmailData = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.response?.data || "Email sending failed");
     }
-  }
+  },
 );
 
 export let loginData = createAsyncThunk(
   "user/login",
   async (value, { rejectWithValue }) => {
     try {
-      // ✅ Demo login (No backend needed)
-      return "Login successful";
+      let { data } = await login(value);
+      return data; // example: "Login successful"
     } catch (err) {
-      return rejectWithValue("Login failed");
+      return rejectWithValue(err.response?.data || "Invalid credentials");
     }
-  }
+  },
 );
-
