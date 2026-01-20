@@ -1,0 +1,71 @@
+.help-page {
+  padding: 25px 35px;
+  min-height: 100vh;
+  color: white;
+  background: radial-gradient(circle at top left, #0f2235, #060b13);
+}
+
+.help-header h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.help-search input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.help-search input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.help-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.help-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+.help-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.help-card .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.help-card .icon {
+  font-size: 16px;
+}
+
+.help-card p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.help-card .arrow {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.6);
+}

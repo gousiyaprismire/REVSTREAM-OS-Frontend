@@ -23,7 +23,9 @@ import UnderReview from "./../dashboard/internalTaskBoard/underReview/UnderRevie
 
 import Settings from "../settings/Settings";
 import PrivacyPolicy from "../settings/privacyPolicy/PrivacyPolicy";
-
+import HelpAndSupport from "../settings/HelpAndSupport";
+import TermsOfService  from "../settings/HelpSupport/TermsOfService";
+import EnterpriseTrustCompliance from "../settings/HelpSupport/EnterpriseTrustCompliance";
 
 let routes = createBrowserRouter([
   {
@@ -117,6 +119,22 @@ let routes = createBrowserRouter([
           element: <PrivacyPolicy />,
         },
 
+        {
+          path : "helpSupport",
+          element: <HelpAndSupport />,
+        },
+        
+          {
+            path: "termsOfService",
+            element: <TermsOfService />,
+          },
+
+          {
+            path: "enterpriseTrustCompliance",
+            element: <EnterpriseTrustCompliance />,
+          },
+
+        
         ],
       },
     ],

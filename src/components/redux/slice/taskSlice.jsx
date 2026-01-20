@@ -50,7 +50,7 @@ const taskSlice = createSlice({
       })
       .addCase(addTaskData.fulfilled, (state, action) => {
         state.loading = false;
-        state.tasks.unshift(action.payload);
+        state.tasks.push(action.payload);
       })
       .addCase(addTaskData.rejected, (state, action) => {
         state.loading = false;

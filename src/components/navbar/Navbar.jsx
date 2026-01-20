@@ -63,8 +63,11 @@ const Navbar = () => {
           >
             Settings
           </NavLink>
-          
-          <NavLink className={({ isActive }) => isActive && "active"}>
+
+          <NavLink
+            to="helpSupport"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
             Help & Supports
           </NavLink>
           <NavLink className={({ isActive }) => isActive && "active"}>

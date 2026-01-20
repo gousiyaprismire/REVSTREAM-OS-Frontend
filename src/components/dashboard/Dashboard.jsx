@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { taskData } from "../redux/thunk/taskThunk";
 
 const Dashboard = () => {
-  const tasks = useSelector((state) => state.taskSlice.tasks) || [];
+  const tasks = useSelector((state) => state.taskSlice.tasks.data);
   console.log(tasks);
 
   let dispatch = useDispatch();
@@ -46,7 +46,7 @@ const Dashboard = () => {
             <p>Today Earnings</p>
           </div>
           <div>
-            <p>{tasks.length}</p>
+            <p>{tasks?.length}</p>
             <p>Active Tasks</p>
           </div>
           <div>
