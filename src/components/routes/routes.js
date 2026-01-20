@@ -19,6 +19,12 @@ import OverDue from "../dashboard/internalTaskBoard/overdue/OverDue";
 import CompletedToday from "../dashboard/internalTaskBoard/completedToday/CompletedToday";
 import UnderReview from "./../dashboard/internalTaskBoard/underReview/UnderReview";
 
+// Settings
+
+import Settings from "../settings/Settings";
+import PrivacyPolicy from "../settings/privacyPolicy/PrivacyPolicy";
+
+
 let routes = createBrowserRouter([
   {
     path: "/",
@@ -98,6 +104,19 @@ let routes = createBrowserRouter([
             path: "taskMarketPlace",
             element: <TaskMarketPLace />,
           },
+
+          // Settings
+
+          {
+          path: "settings",
+          element: <Settings />,
+        },
+
+        {
+          path :"privacyPolicy",
+          element: <PrivacyPolicy />,
+        },
+
         ],
       },
     ],

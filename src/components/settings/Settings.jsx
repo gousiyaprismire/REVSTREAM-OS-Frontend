@@ -1,0 +1,53 @@
+import { useNavigate } from "react-router-dom";
+import "./Settings.css";
+
+const Settings = () => {
+  const navigate = useNavigate();
+
+  const settingsItems = [
+    { title: "Permissions Access Controls", icon: "🔒", path: "" },
+    { title: "Notification Settings", icon: "🔔", path: "" },
+    { title: "Quick Access Settings", icon: "⚡", path: "" },
+    { title: "Billing & Subscriptions", icon: "💳", path: "" },
+    { title: "Security Settings", icon: "🛡️", path: "" },
+    { title: "Privacy Policy", icon: "✅", path: "/app/dashboardLayout/privacyPolicy" },
+  ];
+
+  const handleClick = (path) => {
+    if (path) {
+      navigate(path);
+    }
+  };
+
+  return (
+    <div className="settings-page">
+      <div className="settings-header">
+        <h2>Settings</h2>
+      </div>
+
+      <div className="settings-search">
+        <input type="text" placeholder="Search..." />
+      </div>
+
+      <div className="settings-list">
+        {settingsItems.map((item, index) => (
+          <div
+            key={index}
+            className="settings-card"
+            onClick={() => handleClick(item.path)}
+            style={{ cursor: item.path ? "pointer" : "default" }}
+          >
+            <div className="left">
+              <span className="icon">{item.icon}</span>
+              <p>{item.title}</p>
+            </div>
+
+            <span className="arrow">›</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Settings;
