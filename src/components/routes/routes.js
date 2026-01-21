@@ -26,6 +26,11 @@ import PrivacyPolicy from "../settings/privacyPolicy/PrivacyPolicy";
 import HelpAndSupport from "../settings/HelpAndSupport";
 import TermsOfService  from "../settings/HelpSupport/TermsOfService";
 import EnterpriseTrustCompliance from "../settings/HelpSupport/EnterpriseTrustCompliance";
+import ComplianceGovernance from "../settings/HelpSupport/ComplianceGovernance";
+import NdaLegalAssurance from "../settings/HelpSupport/NdaLegalAssurance";
+import AuditTransparency from "../settings/HelpSupport/AuditTransparency";
+import DataHandlingRetention from "../settings/HelpSupport/DataHandlingRetention";
+import TrustSafety from "../settings/HelpSupport/TrustSafety";
 
 let routes = createBrowserRouter([
   {
@@ -132,6 +137,29 @@ let routes = createBrowserRouter([
           {
             path: "enterpriseTrustCompliance",
             element: <EnterpriseTrustCompliance />,
+          },
+
+          {
+            path: "complianceGovernance",
+            element: <ComplianceGovernance />,
+          },
+          {
+            path:"ndaLegalAssurance",
+            element:<NdaLegalAssurance />,
+          },
+          {
+            path:"auditTransparency",
+            element:<AuditTransparency />,
+
+          },
+          {
+            path:"dataHandlingRetention",
+            element:<DataHandlingRetention />,
+
+          },
+          {
+            path:"trustSafety",
+            element:<TrustSafety />,
           },
 
         

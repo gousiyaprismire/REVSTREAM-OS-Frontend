@@ -19,6 +19,7 @@ export const addTaskData = createAsyncThunk(
   async (value, { rejectWithValue }) => {
     try {
       const response = await addTask(value);
+      console.log(response);
       return response;
     } catch (error) {
       return rejectWithValue(error);

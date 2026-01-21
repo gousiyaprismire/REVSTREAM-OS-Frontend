@@ -11,20 +11,12 @@ const HelpSupport = () => {
     path: "/app/dashboardLayout/enterpriseTrustCompliance",
   },
 
-    { title: "Compliance & Governance", icon: "📜", path: "" },
-    { title: "NDA & Legal Assurance", icon: "✍️", path: "" },
-    { title: "Audit & Transparency", icon: "🔍", path: "" },
-    { title: "Data Handling & Retention", icon: "💾", path: "" },
-    { title: "Trust & Safety", icon: "🛡️", path: "" },
-
-    // ✅ ADD THIS
+    { title: "Compliance & Governance", icon: "📜", path: "/app/dashboardLayout/complianceGovernance" },
+    { title: "NDA & Legal Assurance", icon: "✍️", path: "/app/dashboardLayout/ndaLegalAssurance" },
+    { title: "Audit & Transparency", icon: "🔍", path: "/app/dashboardLayout/auditTransparency" },
+    { title: "Data Handling & Retention", icon: "💾", path: "/app/dashboardLayout/dataHandlingRetention" },
+    { title: "Trust & Safety", icon: "🛡️", path: "/app/dashboardLayout/trustSafety" },
     { title: "Terms of Service", icon: "📄", path: "/app/dashboardLayout/termsOfService" },
-    { 
-    title: "Enterprise Trust & Compliance",
-    icon: "🏢",
-    path: "/app/dashboardLayout/enterpriseTrustCompliance",
-    },
-
 
   ];
 
@@ -38,9 +30,9 @@ const HelpSupport = () => {
         <h2>Help & Supports</h2>
       </div>
 
-      <div className="help-search">
+      {/* <div className="help-search">
         <input type="text" placeholder="Search..." />
-      </div>
+      </div> */}
 
       <div className="help-list">
         {helpItems.map((item, index) => (

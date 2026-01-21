@@ -2,7 +2,7 @@
   padding: 24px 34px;
   min-height: 100vh;
   color: #fff;
-  background: radial-gradient(circle at top left, #0f2235 0%, #050a12 65%);
+  /* background: radial-gradient(circle at top left, #0f2235 0%, #050a12 65%); */
 }
 
 /* ---------- HEADER ---------- */
@@ -61,9 +61,8 @@
   margin-top: 16px;
 }
 
-/* ---------- CARD (exact sample style) ---------- */
 .etc-card {
-  height: 175px; /* ✅ same size as sample */
+  height: 175px; 
   padding: 14px 16px;
   border-radius: 16px;
   cursor: pointer;
@@ -125,7 +124,7 @@
   color: rgba(255, 255, 255, 0.55);
 }
 
-/* ✅ Footer badge strip (exact like sample) */
+/*  Footer badge strip (exact like sample) */
 .etc-footerBadge {
   width: fit-content;
   margin-top: 12px;
@@ -190,7 +189,7 @@
   font-weight: 700;
 }
 
-/* ✅ small rounded checklist boxes */
+/*  small rounded checklist boxes */
 .etc-check-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

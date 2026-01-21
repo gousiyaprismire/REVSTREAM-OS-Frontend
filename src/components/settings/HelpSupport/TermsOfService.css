@@ -2,7 +2,7 @@
   padding: 24px 30px;
   min-height: 100vh;
   color: white;
-  background: radial-gradient(circle at top left, #0f2235 0%, #060b13 60%);
+  /* background: radial-gradient(circle at top left, #0f2235 0%, #060b13 60%); */
 }
 
 .tos-header {
