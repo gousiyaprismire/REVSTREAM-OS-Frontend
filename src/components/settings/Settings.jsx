@@ -5,11 +5,11 @@ const Settings = () => {
   const navigate = useNavigate();
 
   const settingsItems = [
-    { title: "Permissions Access Controls", icon: "🔒", path: "" },
-    { title: "Notification Settings", icon: "🔔", path: "" },
+    { title: "Permissions Access Controls", icon: "🔒", path: "/app/dashboardLayout/accessAndControls" },
+    { title: "Notification Settings", icon: "🔔", path: "/app/dashboardLayout/notificationsSettings" },
     { title: "Quick Access Settings", icon: "⚡", path: "" },
     { title: "Billing & Subscriptions", icon: "💳", path: "" },
-    { title: "Security Settings", icon: "🛡️", path: "" },
+    { title: "Security Settings", icon: "🛡️", path: "/app/dashboardLayout/security" },
     { title: "Privacy Policy", icon: "✅", path: "/app/dashboardLayout/privacyPolicy" },
   ];
 
@@ -20,6 +20,7 @@ const Settings = () => {
   };
 
   return (
+    
     <div className="settings-page">
       <div className="settings-header">
         <h2>Settings</h2>

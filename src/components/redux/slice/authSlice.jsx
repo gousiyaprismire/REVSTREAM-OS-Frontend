@@ -60,6 +60,7 @@ const authSlice = createSlice({
         state.error = null;
       })
       .addCase(createUser.fulfilled, (state, action) => {
+        console.log(action);
         state.loading = false;
         state.user = action.payload;
       })
@@ -89,6 +90,7 @@ const authSlice = createSlice({
       })
       .addCase(loginData.fulfilled, (state, action) => {
         state.loading = false;
+        console.log(action);
         state.user = action.payload.user;
         state.token = action.payload.token;
         localStorage.setItem("token", action.payload.token);

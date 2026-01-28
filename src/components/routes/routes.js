@@ -23,6 +23,8 @@ import UnderReview from "./../dashboard/internalTaskBoard/underReview/UnderRevie
 
 import Settings from "../settings/Settings";
 import PrivacyPolicy from "../settings/privacyPolicy/PrivacyPolicy";
+import Security from "../settings/Security"
+import NotificationsSettings from "../settings/NotificationsSettings";
 import HelpAndSupport from "../settings/HelpAndSupport";
 import TermsOfService  from "../settings/HelpSupport/TermsOfService";
 import EnterpriseTrustCompliance from "../settings/HelpSupport/EnterpriseTrustCompliance";
@@ -31,6 +33,8 @@ import NdaLegalAssurance from "../settings/HelpSupport/NdaLegalAssurance";
 import AuditTransparency from "../settings/HelpSupport/AuditTransparency";
 import DataHandlingRetention from "../settings/HelpSupport/DataHandlingRetention";
 import TrustSafety from "../settings/HelpSupport/TrustSafety";
+import AccessAndControl from "../settings/AccessAndControl";
+
 
 let routes = createBrowserRouter([
   {
@@ -118,10 +122,22 @@ let routes = createBrowserRouter([
           path: "settings",
           element: <Settings />,
         },
+        {
+          path: "notificationsSettings",
+          element: <NotificationsSettings />,
+        },
+        {
+          path: "accessAndControls",
+          element: <AccessAndControl />,
+        },
 
         {
           path :"privacyPolicy",
           element: <PrivacyPolicy />,
+        },
+        {
+          path :"security",
+          element: <Security />,
         },
 
         {

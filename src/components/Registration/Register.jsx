@@ -11,7 +11,7 @@ export default function Register() {
     companyName: "",
     companyEmail: "",
     companySize: "",
-    stack: "",
+    primaryStack: "",
     password: "",
     confirmPassword: "",
     agree: false,
@@ -83,9 +83,9 @@ export default function Register() {
 
         <input
           type="text"
-          placeholder="Add Primary Stack"
-          name="stack"
-          value={formData.stack}
+          placeholder="Add Primary primaryStack"
+          name="primaryStack"
+          value={formData.primaryStack}
           onChange={handleChange}
         />
 

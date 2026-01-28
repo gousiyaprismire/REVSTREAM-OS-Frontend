@@ -1,0 +1,232 @@
+/* ROOT WRAPPER */
+.access-control {
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 30px;
+  max-width: 1100px;
+  margin: auto;
+  
+  color: #fff;
+  font-family: "Inter", sans-serif;
+}
+.access-control .back-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.access-control .back-btn:hover {
+  opacity: 0.8;
+}
+/* hide scrollbar */
+.access-control::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.access-control {
+  scrollbar-width: none;
+}
+
+/* HEADER */
+.access-control .security-header h1 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.access-control .security-header p {
+  color: #9aa4bf;
+  font-size: 14px;
+}
+
+/* CARD */
+.access-control .card {
+  /* background: radial-gradient(circle at top, #121a2f, #0b1220); */
+  border: 1px solid #1e2a45;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* TEXT */
+.access-control .subtitle {
+  color: #9aa4bf;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.access-control .section {
+  margin-bottom: 15px;
+}
+
+.access-control .section-header {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.access-control .danger-text {
+  color: #ff4d4f;
+  cursor: pointer;
+}
+
+/* PILLS */
+.access-control .pill-group {
+  display: flex;
+  gap: 10px;
+}
+
+.access-control .pill {
+  background: #0f172a;
+  border: 1px solid #24325c;
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: #cbd5f5;
+  cursor: pointer;
+}
+
+.access-control .pill.active {
+  background: #d4ff4f;
+  color: #000;
+  border: none;
+}
+
+/* SESSION */
+.access-control .session {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px;
+  border: 1px solid #1f2a44;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.access-control .session p {
+  color: #9aa4bf;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.access-control .badge {
+  background: #d4ff4f;
+  color: #000;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  margin-left: 10px;
+}
+
+/* TOGGLE */
+.access-control .toggle-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+
+/* COUNTRIES */
+.access-control .country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.access-control .country {
+  border: 1px solid #24325c;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  color: #9aa4bf;
+}
+
+.access-control .country.selected {
+  background: #1f2f10;
+  border-color: #d4ff4f;
+  color: #d4ff4f;
+}
+
+/* INPUT */
+.access-control .input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #0f172a;
+  border: 1px solid #24325c;
+  color: #fff;
+}
+
+/* LINKS */
+.access-control .link {
+  background: none;
+  border: none;
+  color: #8ab4ff;
+  cursor: pointer;
+}
+
+.access-control .link.danger {
+  color: #ff4d4f;
+}
+
+/* WARNING */
+.access-control .warning {
+  margin-top: 10px;
+  background: #2a1c00;
+  border: 1px solid #ffb020;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* UPLOAD */
+.access-control .upload-box {
+  border: 1px dashed #2d3a5a;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* TABLE */
+.access-control .table-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.access-control .table-controls input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #24325c;
+  background: #0f172a;
+  color: #fff;
+}
+
+.access-control table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.access-control th,
+.access-control td {
+  padding: 10px;
+  border-bottom: 1px solid #1f2a44;
+}
+
+.access-control th {
+  text-align: left;
+  color: #9aa4bf;
+}
+
+/* TAGS */
+.access-control .tag {
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.access-control .tag.blue { background: #1e3a8a; }
+.access-control .tag.purple { background: #5b21b6; }
+.access-control .tag.green { background: #14532d; }
+.access-control .tag.yellow { background: #78350f; }
+.access-control .tag.red { background: #7f1d1d; }

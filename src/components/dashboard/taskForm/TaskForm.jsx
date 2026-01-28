@@ -1,9 +1,11 @@
 import React, { useRef, useState } from "react";
 import Style from "./taskFrom.module.css";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addTaskData } from "../../redux/thunk/taskThunk";
 
 const TaskForm = () => {
+  let token = useSelector((state) => state.auth.token);
+  console.log(token);
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
 
@@ -81,7 +83,7 @@ const TaskForm = () => {
       note: taskDetails.note,
       price: Number(taskDetails.price),
       skills: taskDetails.skills,
-
+      token: token,
       // ✅ Important Fix: Send file names only (Backend accepts List<String>)
       attachments: taskDetails.attachments.map((file) => file.name),
     };
