@@ -98,59 +98,6 @@ const Navbar = () => {
       <aside className="sidebar">
         <h3 className="logo">Logo</h3>
         <nav>
-<<<<<<< HEAD
-          <NavLink
-            to="."
-            end="true"
-            className={({ isActive }) => isActive && "active"}
-          >
-            Dashboard
-          </NavLink>
-          <NavLink
-            to="taskMarketPlace"
-            className={({ isActive }) => isActive && "active"}
-          >
-            Task Market Place
-          </NavLink>
-          <NavLink
-            to="internalTaskBoard"
-            className={({ isActive }) => isActive && "active"}
-          >
-            Internal Task board
-          </NavLink>
-          <NavLink
-            to="taskForm"
-            className={({ isActive }) => isActive && "active"}
-          >
-            Add New Task
-          </NavLink>
-          <NavLink className={({ isActive }) => isActive && "active"}>
-            Live Earnings
-          </NavLink>
-          <NavLink className={({ isActive }) => isActive && "active"}>
-            Insights
-          </NavLink>
-          <NavLink className={({ isActive }) => isActive && "active"}>
-            Payments
-          </NavLink>
-
-          <NavLink
-            to="settings"
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            Settings
-          </NavLink>
-
-          <NavLink
-            to="enterpriseTrustCompliance"
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            Help & Supports
-          </NavLink>
-          <NavLink className={({ isActive }) => isActive && "active"}>
-            My Wallet
-          </NavLink>
-=======
           {
             // userNavbar()
             role === "admin"
@@ -166,7 +113,6 @@ const Navbar = () => {
                 })
               : userNavbar()
           }
->>>>>>> 1d2759fd76083aea1449f902b49d8b00aa501026
         </nav>
       </aside>
     </>
