@@ -1,34 +1,11 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Inter, sans-serif;
-}
-
-html,
-body,
-#root,
-.help-root {
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #1a2332, #05070c);
-  color: #fff;
-}
-
-.help-root {
-  display: flex;
-}
-
-/* EMPTY SIDEBAR SPACE */
-.sidebar-spacer {
-  width: 260px;
-  flex-shrink: 0;
-}
-
 /* MAIN */
 .help-main {
   flex: 1;
   padding: 30px;
-  overflow-y: auto;
+  overflow-y: scroll;
+  height: 100vh;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE */
 }
 
 /* HEADER */
@@ -84,7 +61,7 @@ body,
   display: grid;
   grid-template-columns: 1fr 2fr 1fr 1fr;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .status.open {
@@ -120,7 +97,7 @@ body,
 }
 
 .faq-help-card {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   padding: 18px;
   border-radius: 14px;
 }
@@ -145,10 +122,12 @@ body,
   max-height: 320px;
   overflow-y: auto;
   padding-right: 6px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE */
 }
 
 .faq-item {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 12px;
   padding: 14px;
   margin-bottom: 12px;
@@ -163,7 +142,7 @@ body,
 /* CONTACT */
 .contact-box {
   margin-top: 30px;
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   padding: 18px;
   border-radius: 14px;
 }

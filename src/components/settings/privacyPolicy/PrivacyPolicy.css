@@ -1,10 +1,7 @@
-
 .pp-page {
-  padding: 24px 30px;
-  min-height: 100vh;
+  padding: 20px 30px;
+  min-height: 100%;
   color: #ffffff;
-  background: radial-gradient(circle at top left, #0f2235 0%, #060b13 60%);
-
   font-family: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -16,7 +13,7 @@
 }
 
 .pp-title {
-  font-size: 18px; 
+  font-size: 18px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -74,7 +71,6 @@
   margin-bottom: 18px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
-
 
 .pp-section-head {
   display: flex;
@@ -159,8 +155,8 @@
   justify-content: center;
 }
 .pp-dot.green {
-  background: rgba(8, 18, 30, 0.9);  
-  border: 2px solid #c9ff3d;         
+  background: rgba(8, 18, 30, 0.9);
+  border: 2px solid #c9ff3d;
   box-shadow: 0 0 10px rgba(201, 255, 61, 0.25);
 }
 
@@ -168,7 +164,7 @@
   content: "✓";
   font-size: 11px;
   font-weight: 900;
-  color: #c9ff3d;                   
+  color: #c9ff3d;
   line-height: 1;
 }
 
@@ -186,17 +182,16 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-
 /* ✅ BLUE NOTE BOX */
 .pp-note {
   margin-top: 16px;
   padding: 16px 18px;
   border-radius: 14px;
 
-  background: #f3f8ff; 
+  background: #f3f8ff;
   border: 1px solid rgba(60, 140, 255, 0.35);
 
-  color: #0b2b55; 
+  color: #0b2b55;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.5;
@@ -250,7 +245,6 @@
   transform: translate(-50%, -50%);
 }
 
-
 .pp-mini-dot.red {
   width: 20px;
   height: 20px;
@@ -261,13 +255,13 @@
   align-items: center;
   justify-content: center;
 
-  background: rgba(10, 15, 25, 0.95);   /* dark inside */
-  border: 2px solid #ff3b3b;            /* red ring */
+  background: rgba(10, 15, 25, 0.95); /* dark inside */
+  border: 2px solid #ff3b3b; /* red ring */
   box-shadow: 0 0 10px rgba(255, 59, 59, 0.25);
 }
 
 .pp-mini-dot.red::after {
-  content: "✕";                         /* ✅ X icon */
+  content: "✕"; /* ✅ X icon */
   font-size: 10px;
   font-weight: 900;
   color: #ff3b3b;

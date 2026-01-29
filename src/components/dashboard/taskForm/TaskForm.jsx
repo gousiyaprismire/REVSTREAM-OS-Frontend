@@ -245,7 +245,7 @@ const TaskForm = () => {
         </aside>
 
         {/* ✅ Submit Button */}
-        <aside>
+        <aside className={Style.submit_button}>
           <button type="submit">Add Task</button>
         </aside>
       </form>

@@ -1,6 +1,6 @@
 .at-page {
   padding: 22px;
-  min-height: 100vh;
+  min-height: 100%;
   color: #fff;
   /* background: radial-gradient(circle at 25% 10%, #0d2b4f 0%, #060a12 55%, #05070c 100%); */
 }
@@ -138,12 +138,12 @@
 }
 
 .at-badge.blue {
-  background: rgba(90, 180, 255, 0.10);
+  background: rgba(90, 180, 255, 0.1);
   border-color: rgba(90, 180, 255, 0.25);
 }
 
 .at-badge.purple {
-  background: rgba(170, 90, 255, 0.10);
+  background: rgba(170, 90, 255, 0.1);
   border-color: rgba(170, 90, 255, 0.25);
 }
 
@@ -153,7 +153,7 @@
 }
 
 .at-badge.money {
-  background: rgba(170, 90, 255, 0.10);
+  background: rgba(170, 90, 255, 0.1);
   border-color: rgba(170, 90, 255, 0.25);
 }
 
@@ -163,7 +163,7 @@
 }
 
 .at-badge.teal {
-  background: rgba(120, 255, 250, 0.10);
+  background: rgba(120, 255, 250, 0.1);
   border-color: rgba(120, 255, 250, 0.25);
 }
 
@@ -209,7 +209,7 @@
 .at-log-text p {
   margin: 5px 0 0;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.60);
+  color: rgba(255, 255, 255, 0.6);
   line-height: 1.45;
 }
 
@@ -218,7 +218,7 @@
   border-radius: 8px;
   font-size: 10px;
   font-weight: 800;
-  background: rgba(200, 255, 61, 0.10);
+  background: rgba(200, 255, 61, 0.1);
   border: 1px solid rgba(200, 255, 61, 0.25);
   color: rgba(225, 255, 180, 0.95);
 }
@@ -264,7 +264,7 @@
   margin-top: 12px;
   padding: 12px;
   border-radius: 10px;
-  background: rgba(170, 90, 255, 0.10);
+  background: rgba(170, 90, 255, 0.1);
   border: 1px solid rgba(170, 90, 255, 0.22);
 }
 
@@ -326,7 +326,7 @@
   margin-top: 12px;
   padding: 12px;
   border-radius: 10px;
-  background: rgba(90, 180, 255, 0.10);
+  background: rgba(90, 180, 255, 0.1);
   border: 1px solid rgba(90, 180, 255, 0.22);
   font-size: 11px;
   color: rgba(230, 245, 255, 0.85);
@@ -376,7 +376,7 @@
   margin-top: 12px;
   padding: 12px;
   border-radius: 10px;
-  background: rgba(90, 180, 255, 0.10);
+  background: rgba(90, 180, 255, 0.1);
   border: 1px solid rgba(90, 180, 255, 0.22);
   font-size: 11px;
   color: rgba(230, 245, 255, 0.85);
@@ -395,7 +395,7 @@
   padding: 12px;
   border-radius: 10px;
   background: rgba(255, 80, 80, 0.06);
-  border: 1px solid rgba(255, 80, 80, 0.20);
+  border: 1px solid rgba(255, 80, 80, 0.2);
 }
 
 .at-sec-item h4 {
@@ -445,7 +445,7 @@
   margin-top: 12px;
   padding: 12px;
   border-radius: 10px;
-  background: rgba(90, 180, 255, 0.10);
+  background: rgba(90, 180, 255, 0.1);
   border: 1px solid rgba(90, 180, 255, 0.22);
   font-size: 11px;
   color: rgba(230, 245, 255, 0.85);

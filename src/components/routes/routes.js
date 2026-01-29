@@ -23,10 +23,10 @@ import UnderReview from "./../dashboard/internalTaskBoard/underReview/UnderRevie
 
 import Settings from "../settings/Settings";
 import PrivacyPolicy from "../settings/privacyPolicy/PrivacyPolicy";
-import Security from "../settings/Security"
+import Security from "../settings/Security";
 import NotificationsSettings from "../settings/NotificationsSettings";
 import HelpAndSupport from "../settings/HelpAndSupport";
-import TermsOfService  from "../settings/HelpSupport/TermsOfService";
+import TermsOfService from "../settings/HelpSupport/TermsOfService";
 import EnterpriseTrustCompliance from "../settings/HelpSupport/EnterpriseTrustCompliance";
 import ComplianceGovernance from "../settings/HelpSupport/ComplianceGovernance";
 import NdaLegalAssurance from "../settings/HelpSupport/NdaLegalAssurance";
@@ -34,7 +34,15 @@ import AuditTransparency from "../settings/HelpSupport/AuditTransparency";
 import DataHandlingRetention from "../settings/HelpSupport/DataHandlingRetention";
 import TrustSafety from "../settings/HelpSupport/TrustSafety";
 import AccessAndControl from "../settings/AccessAndControl";
-
+import QuickActions from "../QuickActionSettings/QuickActions";
+import RaiseSupportTicket from "./../QuickActionSettings/RaiseSupportTicket";
+import AccessSecurityControl from "./../AdminScreens/AccessSecurityControl";
+import AdminTaskControl from "./../AdminScreens/AdminTaskControl";
+import CompanyManagement from "./../AdminScreens/CompanyManagement";
+import ContentConfigControl from "./../AdminScreens/ContentConfigControl";
+import DisputeMisuseControl from "./../AdminScreens/DisputeMisuseControl";
+import PaymentControl from "./../AdminScreens/PaymentControl";
+import SuperAdminDashboard from "./../AdminScreens/SuperAdminDashboard";
 
 let routes = createBrowserRouter([
   {
@@ -119,32 +127,32 @@ let routes = createBrowserRouter([
           // Settings
 
           {
-          path: "settings",
-          element: <Settings />,
-        },
-        {
-          path: "notificationsSettings",
-          element: <NotificationsSettings />,
-        },
-        {
-          path: "accessAndControls",
-          element: <AccessAndControl />,
-        },
+            path: "settings",
+            element: <Settings />,
+          },
+          {
+            path: "notificationsSettings",
+            element: <NotificationsSettings />,
+          },
+          {
+            path: "accessAndControls",
+            element: <AccessAndControl />,
+          },
 
-        {
-          path :"privacyPolicy",
-          element: <PrivacyPolicy />,
-        },
-        {
-          path :"security",
-          element: <Security />,
-        },
+          {
+            path: "privacyPolicy",
+            element: <PrivacyPolicy />,
+          },
+          {
+            path: "security",
+            element: <Security />,
+          },
 
-        {
-          path : "helpSupport",
-          element: <HelpAndSupport />,
-        },
-        
+          {
+            path: "helpSupport",
+            element: <HelpAndSupport />,
+          },
+
           {
             path: "termsOfService",
             element: <TermsOfService />,
@@ -160,25 +168,59 @@ let routes = createBrowserRouter([
             element: <ComplianceGovernance />,
           },
           {
-            path:"ndaLegalAssurance",
-            element:<NdaLegalAssurance />,
+            path: "ndaLegalAssurance",
+            element: <NdaLegalAssurance />,
           },
           {
-            path:"auditTransparency",
-            element:<AuditTransparency />,
-
+            path: "auditTransparency",
+            element: <AuditTransparency />,
           },
           {
-            path:"dataHandlingRetention",
-            element:<DataHandlingRetention />,
-
+            path: "dataHandlingRetention",
+            element: <DataHandlingRetention />,
           },
           {
-            path:"trustSafety",
-            element:<TrustSafety />,
+            path: "trustSafety",
+            element: <TrustSafety />,
           },
+          {
+            path: "quickActions",
+            element: <QuickActions />,
+          },
+          {
+            path: "raiseSupportTicket",
+            element: <RaiseSupportTicket />,
+          },
+          // ! Admin Screens
 
-        
+          {
+            path: "accessSecurityControl",
+            element: <AccessSecurityControl />,
+          },
+          {
+            path: "adminTaskControl",
+            element: <AdminTaskControl />,
+          },
+          {
+            path: "companyManagement",
+            element: <CompanyManagement />,
+          },
+          {
+            path: "contentConfigControl",
+            element: <ContentConfigControl />,
+          },
+          {
+            path: "disputeMisuseControl",
+            element: <DisputeMisuseControl />,
+          },
+          {
+            path: "paymentControl",
+            element: <PaymentControl />,
+          },
+          {
+            path: "superAdminDashboard",
+            element: <SuperAdminDashboard />,
+          },
         ],
       },
     ],

@@ -31,9 +31,6 @@ export default function RaiseSupportTicket() {
 
   return (
     <div className="ticket-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       {/* ================= ERROR POPUP ================= */}
       {showError && (
         <div className="error-toast">

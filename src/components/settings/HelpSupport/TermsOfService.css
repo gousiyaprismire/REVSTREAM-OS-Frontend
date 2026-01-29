@@ -1,12 +1,11 @@
 .tos-page {
-  padding: 24px 30px;
-  min-height: 100vh;
+  padding: 20px 30px;
+  min-height: 100%;
   color: white;
-  /* background: radial-gradient(circle at top left, #0f2235 0%, #060b13 60%); */
 }
 
 .tos-header {
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .tos-title {
@@ -38,7 +37,7 @@
 
 
 .tos-subtitle {
-  margin-top: 6px;
+  /* margin-top: 6px; */
   font-size: 12px;
   color: rgba(255, 255, 255, 0.7);
   max-width: 720px;
@@ -130,7 +129,7 @@
 }
 
 .tos-subhead {
-  margin-top: 14px;
+  /* margin-top: 14px; */
   font-size: 13px;
   font-weight: 700;
 }
@@ -146,7 +145,7 @@
 }
 
 .tos-list {
-  margin-top: 8px;
+  /* margin-top: 8px; */
   margin-left: 18px;
   font-size: 12px;
   line-height: 1.7;
@@ -177,7 +176,7 @@
 }
 
 .tos-pill p {
-  margin-top: 6px;
+  /* margin-top: 6px; */
   font-size: 12px;
   color: rgba(255, 255, 255, 0.72);
   line-height: 1.5;
@@ -188,7 +187,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
-  margin-top: 12px;
+  /* margin-top: 12px; */
 }
 
 .tos-col-title {
@@ -197,7 +196,7 @@
 }
 
 .tos-col-list {
-  margin-top: 10px;
+  /* margin-top: 10px; */
   margin-left: 16px;
   font-size: 12px;
   line-height: 1.7;
@@ -206,7 +205,7 @@
 
 /* Note Box */
 .tos-note {
-  margin-top: 14px;
+  /* margin-top: 14px; */
   padding: 14px;
   border-radius: 12px;
   background: #f3f8ff;
@@ -218,7 +217,7 @@
 
 /* Steps Box */
 .tos-steps {
-  margin-top: 10px;
+  /* margin-top: 10px; */
   padding: 14px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
@@ -230,7 +229,7 @@
 
 /* Footer Note */
 .tos-footer-note {
-  margin-top: 12px;
+  /* margin-top: 12px; */
   padding: 12px 14px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
@@ -241,7 +240,7 @@
 
 /* Danger Box */
 .tos-danger-box {
-  margin-top: 14px;
+  /* margin-top: 14px; */
   padding: 14px;
   border-radius: 12px;
   background: rgba(255, 60, 60, 0.07);
@@ -257,7 +256,7 @@
 
 /* Dark Note */
 .tos-dark-note {
-  margin-top: 10px;
+  /* margin-top: 10px; */
   padding: 14px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
@@ -282,7 +281,7 @@
 }
 
 .tos-bottom p {
-  margin-top: 8px;
+  /* margin-top: 8px; */
   font-size: 12px;
   color: rgba(255, 255, 255, 0.75);
 }

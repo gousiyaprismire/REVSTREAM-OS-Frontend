@@ -1,6 +1,6 @@
 .dhr-page {
   padding: 22px;
-  min-height: 100vh;
+  min-height: 100%;
   color: #fff;
   /* background: radial-gradient(circle at 25% 10%, #0d2b4f 0%, #060a12 55%, #05070c 100%); */
 }

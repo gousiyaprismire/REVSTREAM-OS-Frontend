@@ -1,11 +1,7 @@
-* {
-  box-sizing: border-box;
-  font-family: "Inter", sans-serif;
-}
-
 .address-page {
   /* min-height: 100vh; */
-  background: radial-gradient(circle at top left, #1b2a3a, transparent 60%),
+  background:
+    radial-gradient(circle at top left, #1b2a3a, transparent 60%),
     radial-gradient(circle at bottom right, #0a0f16, #020409 70%);
   display: flex;
   justify-content: center;
@@ -87,7 +83,9 @@
   font-size: 14px;
   cursor: pointer;
   box-shadow: 0 0 25px rgba(190, 255, 60, 0.5);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .register-btn:hover {

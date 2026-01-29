@@ -1,8 +1,8 @@
 .etc-page {
-  padding: 24px 34px;
-  min-height: 100vh;
+  padding: 20px 34px;
+  min-height: 100%;
   color: #fff;
-  /* background: radial-gradient(circle at top left, #0f2235 0%, #050a12 65%); */
+  /* border: solid; */
 }
 
 /* ---------- HEADER ---------- */
