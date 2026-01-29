@@ -2,7 +2,7 @@
 .cg-page {
   padding: 22px;
   color: #e8f0ff;
-  min-height: 100vh;
+  min-height: 100%;
   /* background: radial-gradient(circle at 25% 10%, #0d2b4f 0%, #060a12 55%, #05070c 100%); */
 }
 

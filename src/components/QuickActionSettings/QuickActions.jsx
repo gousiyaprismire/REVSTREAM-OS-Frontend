@@ -1,11 +1,27 @@
 import React, { useState } from "react";
-import "./HelpSupport.css";
+import "./QuickActions.css";
+import { NavLink } from "react-router-dom";
 
-export default function HelpSupport() {
+export default function QuickActions() {
   const [tickets] = useState([
-    { id: "#TS-2341", subject: "Payment issue", status: "Open", date: "2 min ago" },
-    { id: "#TS-2342", subject: "Account verification", status: "In Progress", date: "1 day ago" },
-    { id: "#TS-2343", subject: "Service delay", status: "Resolved", date: "3 days ago" },
+    {
+      id: "#TS-2341",
+      subject: "Payment issue",
+      status: "Open",
+      date: "2 min ago",
+    },
+    {
+      id: "#TS-2342",
+      subject: "Account verification",
+      status: "In Progress",
+      date: "1 day ago",
+    },
+    {
+      id: "#TS-2343",
+      subject: "Service delay",
+      status: "Resolved",
+      date: "3 days ago",
+    },
   ]);
 
   const [faqs] = useState([
@@ -33,9 +49,6 @@ export default function HelpSupport() {
 
   return (
     <div className="help-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       <main className="help-main">
         {/* HEADER */}
         <div className="help-header">
@@ -45,12 +58,15 @@ export default function HelpSupport() {
               Get help, manage tickets, and find answers
             </p>
           </div>
-         
         </div>
 
         {/* QUICK ACTIONS */}
         <div className="quick-actions">
-          <div className="qa-card">Raise a Ticket</div>
+          <div className="qa-card">
+            <NavLink to="/app/DashboardLayout/raiseSupportTicket">
+              Raise a Ticket
+            </NavLink>
+          </div>
           <div className="qa-card">Report a Problem</div>
           <div className="qa-card">Payment Help</div>
           <div className="qa-card">Account Help</div>
@@ -63,7 +79,9 @@ export default function HelpSupport() {
             <div className="ticket-row" key={i}>
               <span>{t.id}</span>
               <span>{t.subject}</span>
-              <span className={`status ${t.status.toLowerCase().replace(" ", "")}`}>
+              <span
+                className={`status ${t.status.toLowerCase().replace(" ", "")}`}
+              >
                 {t.status}
               </span>
               <span>{t.date}</span>
@@ -77,17 +95,13 @@ export default function HelpSupport() {
         <div className="faq-layout">
           {/* LEFT */}
           <div className="faq-left">
-            <img
-              src="/faq-illustration.png"
-              alt="FAQ"
-              className="faq-image"
-            />
+            <img src="/faq-illustration.png" alt="FAQ" className="faq-image" />
 
             <div className="faq-help-card">
               <h4>Still Have Questions?</h4>
               <p>
-                Can't find the answer you’re looking for?  
-                Send us an email and we’ll get back to you.
+                Can't find the answer you’re looking for? Send us an email and
+                we’ll get back to you.
               </p>
               <button className="faq-btn">Send Email</button>
             </div>

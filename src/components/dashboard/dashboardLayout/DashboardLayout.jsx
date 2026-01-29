@@ -8,7 +8,7 @@ const DashboardLayout = () => {
       <nav className={Style.navbar}>
         <Navbar />
       </nav>
-      <article className={Style.container}>
+      <article className={Style.container_outlet}>
         <Outlet />
       </article>
     </section>

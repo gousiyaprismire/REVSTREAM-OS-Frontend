@@ -1,7 +1,16 @@
 .etc-page {
-  padding: 24px 34px;
-  min-height: 100vh;
+  padding: 20px 34px;
+  min-height: 100%;
   color: #fff;
+<<<<<<< HEAD
+=======
+  /* border: solid; */
+}
+
+/* ---------- HEADER ---------- */
+.etc-header {
+  margin-bottom: 16px;
+>>>>>>> 1d2759fd76083aea1449f902b49d8b00aa501026
 }
 
 /* HEADER */
