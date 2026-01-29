@@ -2,194 +2,170 @@
   padding: 24px 34px;
   min-height: 100vh;
   color: #fff;
-  /* background: radial-gradient(circle at top left, #0f2235 0%, #050a12 65%); */
 }
 
-/* ---------- HEADER ---------- */
-.etc-header {
-  margin-bottom: 16px;
-}
-
+/* HEADER */
 .etc-head-row {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
+.etc-head-row h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
 .etc-back {
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
   cursor: pointer;
 }
 
-.etc-head-row h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-}
-
 .etc-subtitle {
-  margin: 8px 0 0;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.7);
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
 }
 
 .etc-strip {
   margin-top: 12px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: rgba(200, 255, 61, 0.07);
-  border: 1px solid rgba(200, 255, 61, 0.25);
+  background: rgba(200,255,61,0.07);
+  border: 1px solid rgba(200,255,61,0.25);
 }
 
 .etc-strip-text {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  color: rgba(200, 255, 61, 0.95);
+  color: rgba(200,255,61,0.95);
 }
 
-/* ---------- GRID ---------- */
+/* GRID */
 .etc-grid {
+  margin-top: 18px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
-  margin-top: 16px;
 }
 
 .etc-card {
-  height: 175px; 
-  padding: 14px 16px;
+  padding: 16px;
   border-radius: 16px;
-  cursor: pointer;
-  transition: 0.2s ease;
-
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-  position: relative;
-
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.35);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.etc-card:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.05);
-}
-
+/* CARD TOP */
 .etc-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-/* icon box */
 .etc-icon {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-size: 15px;
-
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  justify-content: center;
+  font-size: 17px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
 }
 
-/* arrow */
-.etc-arrow {
-  font-size: 20px;
-  color: rgba(255, 255, 255, 0.35);
-}
-
-/* title text */
-.etc-title {
-  margin: 8px 0 4px;
-  font-size: 13px;
+/* STATUS */
+.etc-status {
+  font-size: 10.5px;
+  padding: 5px 9px;
+  border-radius: 10px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
+}
+
+.etc-status.completed {
+  background: rgba(0,255,135,0.12);
+  color: #00ff87;
+}
+
+.etc-status.action {
+  background: rgba(255,209,102,0.14);
+  color: #ffd166;
+}
+
+.etc-status.review {
+  background: rgba(143,185,255,0.14);
+  color: #8fb9ff;
+}
+
+/* TEXT */
+.etc-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 12px 0 6px;
 }
 
 .etc-desc {
-  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+}
+
+.etc-updated {
   font-size: 11px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255,255,255,0.45);
 }
 
-/*  Footer badge strip (exact like sample) */
-.etc-footerBadge {
-  width: fit-content;
-  margin-top: 12px;
-  padding: 7px 10px;
+/* ACTION BUTTON */
+.etc-action {
+  margin-top: 14px;
+  padding: 9px 14px;
   border-radius: 10px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  border: none;
 }
 
-/* badge colors exactly like sample */
-.etc-footerBadge.blue {
-  background: rgba(100, 200, 255, 0.12);
-  border: 1px solid rgba(100, 200, 255, 0.28);
-  color: rgba(200, 240, 255, 0.95);
+.etc-action.completed {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
 }
 
-.etc-footerBadge.purple {
-  background: rgba(190, 140, 255, 0.14);
-  border: 1px solid rgba(190, 140, 255, 0.28);
-  color: rgba(240, 220, 255, 0.95);
+.etc-action.action {
+  background: linear-gradient(135deg, #ffd166, #ff9f1c);
+  color: #000;
 }
 
-.etc-footerBadge.green {
-  background: rgba(120, 255, 210, 0.12);
-  border: 1px solid rgba(120, 255, 210, 0.26);
-  color: rgba(210, 255, 240, 0.95);
+.etc-action.review {
+  background: linear-gradient(135deg, #7aa2ff, #5a7cff);
+  color: #fff;
 }
 
-.etc-footerBadge.orange {
-  background: rgba(255, 210, 120, 0.12);
-  border: 1px solid rgba(255, 210, 120, 0.26);
-  color: rgba(255, 240, 210, 0.95);
-}
-
-.etc-footerBadge.gray {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.etc-footerBadge.cyan {
-  background: rgba(120, 255, 250, 0.12);
-  border: 1px solid rgba(120, 255, 250, 0.22);
-  color: rgba(220, 255, 252, 0.95);
-}
-
-/* ---------- CHECKLIST (exact sample) ---------- */
+/* CHECKLIST */
 .etc-check {
-  margin-top: 18px;
+  margin-top: 22px;
   padding: 16px;
   border-radius: 16px;
-
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.08);
 }
 
 .etc-check-title {
-  margin: 0 0 12px 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
+  margin-bottom: 14px;
 }
 
-/*  small rounded checklist boxes */
 .etc-check-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -200,11 +176,21 @@
   display: flex;
   align-items: center;
   gap: 10px;
-
-  padding: 8px 10px;
+  padding: 9px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* CLICKABLE CHECKLIST */
+.etc-check-item.clickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.etc-check-item.clickable:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
 }
 
 .etc-dot {
@@ -212,20 +198,24 @@
   height: 8px;
   border-radius: 50%;
   background: #00ff87;
-  box-shadow: 0 0 10px rgba(0, 255, 135, 0.3);
+  box-shadow: 0 0 10px rgba(0,255,135,0.3);
 }
 
 .etc-check-item p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
   margin: 0;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.75);
+  flex: 1;
 }
 
-/* ---------- RESPONSIVE ---------- */
+.etc-check-arrow {
+  font-size: 14px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* RESPONSIVE */
 @media (max-width: 1000px) {
-  .etc-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .etc-grid,
   .etc-check-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -236,10 +226,7 @@
     padding: 18px;
   }
 
-  .etc-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .etc-grid,
   .etc-check-grid {
     grid-template-columns: 1fr;
   }

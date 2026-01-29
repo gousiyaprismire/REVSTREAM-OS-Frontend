@@ -65,7 +65,7 @@ const Navbar = () => {
           </NavLink>
 
           <NavLink
-            to="helpSupport"
+            to="enterpriseTrustCompliance"
             className={({ isActive }) => (isActive ? "active" : "")}
           >
             Help & Supports
