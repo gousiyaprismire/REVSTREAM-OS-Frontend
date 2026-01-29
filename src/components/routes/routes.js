@@ -25,13 +25,8 @@ import Settings from "../settings/Settings";
 import PrivacyPolicy from "../settings/privacyPolicy/PrivacyPolicy";
 import Security from "../settings/Security";
 import NotificationsSettings from "../settings/NotificationsSettings";
-<<<<<<< HEAD
-
-import TermsOfService  from "../settings/HelpSupport/TermsOfService";
-=======
 import HelpAndSupport from "../settings/HelpAndSupport";
 import TermsOfService from "../settings/HelpSupport/TermsOfService";
->>>>>>> 1d2759fd76083aea1449f902b49d8b00aa501026
 import EnterpriseTrustCompliance from "../settings/HelpSupport/EnterpriseTrustCompliance";
 import ComplianceGovernance from "../settings/HelpSupport/ComplianceGovernance";
 import NdaLegalAssurance from "../settings/HelpSupport/NdaLegalAssurance";
@@ -158,10 +153,6 @@ let routes = createBrowserRouter([
             element: <HelpAndSupport />,
           },
 
-<<<<<<< HEAD
-        
-=======
->>>>>>> 1d2759fd76083aea1449f902b49d8b00aa501026
           {
             path: "termsOfService",
             element: <TermsOfService />,
