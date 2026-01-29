@@ -1,16 +1,38 @@
 import { useNavigate } from "react-router-dom";
 import "./Settings.css";
+import DashboardLayout from "./../dashboard/dashboardLayout/DashboardLayout";
+import QuickActions from "./../QuickActionSettings/QuickActions";
 
 const Settings = () => {
   const navigate = useNavigate();
 
   const settingsItems = [
-    { title: "Permissions Access Controls", icon: "🔒", path: "/app/dashboardLayout/accessAndControls" },
-    { title: "Notification Settings", icon: "🔔", path: "/app/dashboardLayout/notificationsSettings" },
-    { title: "Quick Access Settings", icon: "⚡", path: "" },
+    {
+      title: "Permissions Access Controls",
+      icon: "🔒",
+      path: "/app/dashboardLayout/accessAndControls",
+    },
+    {
+      title: "Notification Settings",
+      icon: "🔔",
+      path: "/app/dashboardLayout/notificationsSettings",
+    },
+    {
+      title: "Quick Access Settings",
+      icon: "⚡",
+      path: "/app/DashboardLayout/QuickActions",
+    },
     { title: "Billing & Subscriptions", icon: "💳", path: "" },
-    { title: "Security Settings", icon: "🛡️", path: "/app/dashboardLayout/security" },
-    { title: "Privacy Policy", icon: "✅", path: "/app/dashboardLayout/privacyPolicy" },
+    {
+      title: "Security Settings",
+      icon: "🛡️",
+      path: "/app/dashboardLayout/security",
+    },
+    {
+      title: "Privacy Policy",
+      icon: "✅",
+      path: "/app/dashboardLayout/privacyPolicy",
+    },
   ];
 
   const handleClick = (path) => {
@@ -20,7 +42,6 @@ const Settings = () => {
   };
 
   return (
-    
     <div className="settings-page">
       <div className="settings-header">
         <h2>Settings</h2>

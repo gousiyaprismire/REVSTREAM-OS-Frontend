@@ -1,15 +1,7 @@
 .ts-page {
-  padding: 22px;
-  min-height: 100vh;
+  /* padding: 0px 34px; */
+  min-height: 100%;
   color: #fff;
-
-  /* background: radial-gradient(
-    circle at 25% 10%,
-    #0d2b4f 0%,
-    #060a12 55%,
-    #05070c 100%
-  ); */
-
   display: flex;
   flex-direction: column;
 }

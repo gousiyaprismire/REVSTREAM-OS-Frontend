@@ -1,19 +1,11 @@
-.task_form {
-  border: 0.5px solid rgb(91, 101, 120);
-  border-radius: 20px;
-  padding: 20px;
-  color: white;
-  height: 100%;
-  overflow: hidden; /* ❌ no outer scroll */
-}
-
 .task_form form {
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  height: 100%;
-  overflow-y: auto; /* ✅ scroll only inside form */
+  height: 98vh;
+  overflow-y: scroll; /* ✅ scroll only inside form */
   padding-right: 10px;
+  padding: 20px;
 
   /* 🔥 Hide scrollbar - Chrome, Edge, Safari */
   scrollbar-width: none; /* Firefox */
@@ -56,11 +48,11 @@
   padding-left: 10px;
 }
 
-.task_form > form aside:nth-child(7) input {
+.task_form > form aside:nth-child(6) input {
   width: 20px;
 }
 
-.task_form > form aside:nth-child(8) {
+.task_form > form aside:nth-child(7) {
   text-align: center;
 }
 
@@ -117,4 +109,9 @@
 
 .file_chip > button:hover {
   color: #fff;
+}
+
+.submit_button {
+  text-align: center;
+  margin-top: 10px;
 }

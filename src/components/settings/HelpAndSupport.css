@@ -1,8 +1,7 @@
 .help-page {
   padding: 25px 35px;
-  min-height: 100vh;
+  min-height: 100%;
   color: white;
-  background: radial-gradient(circle at top left, #0f2235, #060b13);
 }
 
 .help-header h2 {
