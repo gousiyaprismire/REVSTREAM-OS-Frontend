@@ -3,7 +3,7 @@ import "./Navbar.css";
 import { useState } from "react";
 
 const Navbar = () => {
-  let [role, setRole] = useState("admin");
+  let [role, setRole] = useState("user");
   let adminNavbar = [
     {
       name: "Super Admin Dashboard",
@@ -35,7 +35,7 @@ const Navbar = () => {
     },
     {
       name: "Help & Support",
-      path: "helpSupport",
+      path: "enterpriseTrustCmpliance",
     },
   ];
 
@@ -82,7 +82,7 @@ const Navbar = () => {
         </NavLink>
 
         <NavLink
-          to="helpSupport"
+          to="enterpriseTrustCompliance"
           className={({ isActive }) => (isActive ? "active" : "")}
         >
           Help & Supports

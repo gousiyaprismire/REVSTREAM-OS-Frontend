@@ -25,7 +25,7 @@ import Settings from "../settings/Settings";
 import PrivacyPolicy from "../settings/privacyPolicy/PrivacyPolicy";
 import Security from "../settings/Security";
 import NotificationsSettings from "../settings/NotificationsSettings";
-import HelpAndSupport from "../settings/HelpAndSupport";
+
 import TermsOfService from "../settings/HelpSupport/TermsOfService";
 import EnterpriseTrustCompliance from "../settings/HelpSupport/EnterpriseTrustCompliance";
 import ComplianceGovernance from "../settings/HelpSupport/ComplianceGovernance";
@@ -149,8 +149,8 @@ let routes = createBrowserRouter([
           },
 
           {
-            path: "helpSupport",
-            element: <HelpAndSupport />,
+            path: "enterpriseTrustCompliance",
+            element: <EnterpriseTrustCompliance />,
           },
 
           {

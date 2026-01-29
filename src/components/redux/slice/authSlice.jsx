@@ -90,10 +90,10 @@ const authSlice = createSlice({
       })
       .addCase(loginData.fulfilled, (state, action) => {
         state.loading = false;
-        console.log(action);
+        console.log(action.payload.message);
         state.user = action.payload.user;
-        state.token = action.payload.token;
-        localStorage.setItem("token", action.payload.token);
+        state.token = action.payload.message;
+        localStorage.setItem("token", action.payload.message);
       })
       .addCase(loginData.rejected, (state, action) => {
         state.loading = false;
