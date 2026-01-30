@@ -148,3 +148,9 @@ body {
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(214, 255, 63, 0.4);
 }
+
+
+a{
+  text-decoration: none;
+  color: white;
+}

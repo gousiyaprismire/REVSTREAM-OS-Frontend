@@ -60,9 +60,6 @@ export default function CompanyManagement() {
 
   return (
     <div className="company-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       <main className="company-main">
         {/* HEADER */}
         <div className="company-header">

@@ -77,8 +77,6 @@ const [activateNow, setActivateNow] = useState(true);
 
   return (
     <div className="ccc-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="ccc-sidebar-space" />
 
       <div className="ccc-container">
         {/* HEADER */}

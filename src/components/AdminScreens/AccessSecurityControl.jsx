@@ -90,8 +90,6 @@ const openLogoutPopup = (user) => {
 
   return (
     <div className="asc-root">
-      <div className="sidebar-spacer" />
-
       <main className="asc-main">
         {/* HEADER */}
         <div className="asc-header">

@@ -1,0 +1,158 @@
+/* ================= HEADER ================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subtitle {
+  color: #9aa4b2;
+  margin-bottom: 25px;
+}
+
+/* PROFILE ICON */
+.profile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.profile-icon span {
+  font-size: 18px;
+}
+
+/* ================= STATS ================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  height: 140px;
+  width: 481px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #9aa4b2;
+}
+
+.stat-icon {
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+/* ================= CURRENT TASKS ================= */
+.section-title {
+  margin-bottom: 15px;
+}
+
+/* SCROLLABLE TASK CONTAINER */
+.task-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CUSTOM SCROLLBAR */
+.task-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.task-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+
+/* TASK CARD */
+.earnings-root .task-card {
+  height: 439px;
+  width: 972px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(25px);
+}
+
+/* TASK HEADER */
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.task-id {
+  font-size: 13px;
+  color: #9aa4b2;
+}
+
+.status {
+  background: rgba(0, 255, 255, 0.15);
+  color: #6be7ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* TASK ROWS */
+.task-row {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  padding: 10px 0;
+}
+
+/* DOT INDICATORS */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.gray {
+  background: #7a8699;
+}
+
+.red {
+  background: #ff4d4d;
+}
+
+.green {
+  background: #4cd964;
+}
+
+/* DIVIDERS */
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* DOTTED DIVIDER */
+.divider.dotted {
+  border-top: 1px dotted rgba(255, 255, 255, 0.25);
+  height: 0;
+  margin: 10px 0;
+}

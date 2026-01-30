@@ -20,9 +20,8 @@ const getDaysLeft = (dueDate) => {
 };
 
 const Task = ({ tasks, action, path }) => {
-  console.log(tasks);
   return (
-    <article>
+    <article className="taskCard">
       {tasks?.map((task, i) => (
         <div className="task-card" key={i}>
           <div className="task-top">

@@ -43,6 +43,10 @@ import ContentConfigControl from "./../AdminScreens/ContentConfigControl";
 import DisputeMisuseControl from "./../AdminScreens/DisputeMisuseControl";
 import PaymentControl from "./../AdminScreens/PaymentControl";
 import SuperAdminDashboard from "./../AdminScreens/SuperAdminDashboard";
+import MyWallet from "../dashboard/wallet/MyWallet";
+import LiveEarnings from "./../dashboard/wallet/liveearnings/LiveEarnings";
+import PaymentMethods from "./../dashboard/wallet/card and bank/PaymentMethods";
+import WithdrawAmount from "./../dashboard/wallet/liveearnings/WithdrawAmount";
 
 let routes = createBrowserRouter([
   {
@@ -220,6 +224,23 @@ let routes = createBrowserRouter([
           {
             path: "superAdminDashboard",
             element: <SuperAdminDashboard />,
+          },
+          // ! Wallet Screens
+          {
+            path: "myWallet",
+            element: <MyWallet />,
+          },
+          {
+            path: "liveEarings",
+            element: <LiveEarnings />,
+          },
+          {
+            path: "paymentMethods",
+            element: <PaymentMethods />,
+          },
+          {
+            path: "withdraw",
+            element: <WithdrawAmount />,
           },
         ],
       },

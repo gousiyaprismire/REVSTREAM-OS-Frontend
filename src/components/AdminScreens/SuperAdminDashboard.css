@@ -1,25 +1,3 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Inter, sans-serif;
-}
-
-body {
-  background: radial-gradient(circle at top, #1a2332, #05070c);
-  color: #fff;
-}
-
-.sad-root {
-  display: flex;
-  height: 100vh;
-}
-
-/* EMPTY SIDEBAR SPACE */
-.sad-sidebar-space {
-  width: 260px;
-}
-
 /* MAIN CONTENT */
 .sad-container {
   flex: 1;

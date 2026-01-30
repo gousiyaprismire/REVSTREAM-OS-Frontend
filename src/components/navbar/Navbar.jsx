@@ -67,10 +67,16 @@ const Navbar = () => {
         >
           Add New Task
         </NavLink>
-        <NavLink className={({ isActive }) => isActive && "active"}>
+        <NavLink
+          to="liveEarings"
+          className={({ isActive }) => isActive && "active"}
+        >
           Live Earnings
         </NavLink>
-        <NavLink className={({ isActive }) => isActive && "active"}>
+        <NavLink
+          to="paymentMethods"
+          className={({ isActive }) => isActive && "active"}
+        >
           Payments
         </NavLink>
 
@@ -87,7 +93,10 @@ const Navbar = () => {
         >
           Help & Supports
         </NavLink>
-        <NavLink className={({ isActive }) => isActive && "active"}>
+        <NavLink
+          to="myWallet"
+          className={({ isActive }) => isActive && "active"}
+        >
           My Wallet
         </NavLink>
       </>
