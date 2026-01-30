@@ -1,28 +1,3 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Inter, sans-serif;
-}
-
-html,
-body,
-#root,
-.admin-root {
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #1a2332, #05070c);
-  color: #fff;
-}
-
-/* LAYOUT */
-.admin-root {
-  display: flex;
-}
-
-.sidebar-spacer {
-  width: 260px;
-  flex-shrink: 0;
-}
 
 /* MAIN */
 .admin-main {
@@ -89,7 +64,7 @@ body,
   gap: 14px;
 }
 
-.task-card {
+.admin-root .task-card {
   background: rgba(255,255,255,0.06);
   border-radius: 16px;
   padding: 16px;

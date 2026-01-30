@@ -1,30 +1,3 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Inter, sans-serif;
-}
-
-html,
-body,
-#root,
-.dm-root {
-  height: 100%;
-  background: radial-gradient(circle at top, #1a2332, #05070c);
-  color: #fff;
-}
-
-/* LAYOUT */
-.dm-root {
-  display: flex;
-  height: 100vh;
-}
-
-.sidebar-spacer {
-  width: 260px;
-  flex-shrink: 0;
-}
-
 /* MAIN */
 .dm-main {
   flex: 1;

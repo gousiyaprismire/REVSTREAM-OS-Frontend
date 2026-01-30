@@ -1,5 +1,5 @@
 /* MAIN */
-.main {
+.board-root .main {
   flex: 1;
   padding: 30px;
 }
@@ -9,7 +9,7 @@
   margin-bottom: 20px;
 }
 
-.search {
+.board-root .search {
   width: 100%;
   padding: 14px;
   border-radius: 12px;
@@ -20,13 +20,13 @@
 }
 
 /* TABS */
-.tabs {
+.board-root .tabs {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
 }
 
-.tab {
+.board-root .tab {
   background: transparent;
   border: none;
   color: #cfd8dc;
@@ -35,7 +35,7 @@
   cursor: pointer;
 }
 
-.tab.active {
+.board-root .tab.active {
   background: #d6ff3d;
   color: #000;
 }

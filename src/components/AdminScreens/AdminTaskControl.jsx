@@ -54,9 +54,6 @@ export default function AdminTaskControl() {
 
   return (
     <div className="admin-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       <main className="admin-main">
         {/* HEADER */}
         <div className="admin-header">

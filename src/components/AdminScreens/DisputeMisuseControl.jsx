@@ -4,9 +4,6 @@ import "./DisputeMisuseControl.css";
 export default function DisputeMisuseControl() {
   return (
     <div className="dm-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       <main className="dm-main">
         {/* HEADER */}
         <div className="dm-header">

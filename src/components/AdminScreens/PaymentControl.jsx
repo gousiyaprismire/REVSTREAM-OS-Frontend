@@ -49,9 +49,6 @@ export default function PaymentControl() {
 
   return (
     <div className="payment-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       <main className="payment-main">
         {/* HEADER */}
         <div className="payment-header">
