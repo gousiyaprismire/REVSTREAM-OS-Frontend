@@ -1,120 +1,88 @@
-.settings-page {
-  padding: 25px 35px;
-  color: white;
-  min-height: 100%;
-  /* background: radial-gradient(circle at top left, #0f2235, #060b13); */
-}
-
-/* Header */
-.settings-header h2 {
-  font-size: 22px;
-  font-weight: 600;
-  margin-bottom: 18px;
-}
-/* HEADER */
-.security-header {
-  margin-bottom: 28px;
+/* ROOT */
+.settings-root {
   max-width: 900px;
-}
-
-/* TITLE ROW */
-.security-title-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* BACK ARROW */
-.back-arrow {
-  font-size: 22px;
-  color: #9fb0c8;
-  cursor: pointer;
-  line-height: 1;
-}
-.back-arrow:hover {
+  padding: 32px;
   color: #ffffff;
+  font-family: Inter, sans-serif;
 }
 
-/* TITLE */
-.security-header h1 {
-  font-size: 28px;
+/* HEADER */
+.settings-header h2 {
+  font-size: 26px;
   font-weight: 600;
-  color: #ffffff;
 }
 
-/* SUBTITLES */
-.subtitle {
-  margin-top: 8px;
+.settings-header p {
+  margin-top: 6px;
   font-size: 14px;
   color: #9fb0c8;
-  line-height: 1.6;
+  max-width: 520px;
 }
 
-.subtitle.secondary {
-  margin-top: 6px;
-  color: #b6c4da;
-  max-width: 820px;
+/* GRID */
+.settings-grid {
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
 }
 
-
-/* Search */
-.settings-search input {
-  width: 100%;
-  padding: 12px 15px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.05);
-  color: white;
-  outline: none;
-  font-size: 14px;
-}
-
-.settings-search input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-/* List */
-.settings-list {
-  margin-top: 20px;
+/* TILE */
+.settings-tile {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* Card */
-.settings-card {
-  display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  padding: 14px 18px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #071426, #050b14);
+  border: 1px solid rgba(255,255,255,0.08);
   cursor: pointer;
-  transition: 0.2s ease-in-out;
+  transition: all 0.25s ease;
 }
 
-.settings-card:hover {
-  background: rgba(255, 255, 255, 0.07);
+.settings-tile:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #0b1b33, #071426);
 }
 
-.settings-card .left {
+/* LEFT */
+.settings-tile-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
-.settings-card .icon {
-  font-size: 16px;
+/* ICON */
+.settings-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(96,165,250,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  font-size: 20px;
 }
 
-.settings-card p {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 500;
+/* TEXT */
+.settings-text h4 {
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.settings-card .arrow {
-  font-size: 22px;
-  color: rgba(255, 255, 255, 0.6);
+.settings-text span {
+  font-size: 13px;
+  color: #9fb0c8;
+}
+
+/* ARROW */
+.settings-arrow {
+  font-size: 18px;
+  color: #9fb0c8;
+  transition: transform 0.2s ease;
+}
+
+.settings-tile:hover .settings-arrow {
+  transform: translateX(4px);
+  color: #ffffff;
 }

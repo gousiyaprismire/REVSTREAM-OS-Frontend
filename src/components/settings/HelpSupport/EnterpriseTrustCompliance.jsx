@@ -146,24 +146,7 @@ const EnterpriseTrustCompliance = () => {
         })}
       </div>
 
-      {/* CHECKLIST */}
-      <div className="etc-check">
-        <h3 className="etc-check-title">Enterprise-Safe Checklist</h3>
-
-        <div className="etc-check-grid">
-          {checklist.map((item, i) => (
-            <div
-              key={i}
-              className="etc-check-item clickable"
-              onClick={() => navigate(item.path)}
-            >
-              <span className="etc-dot" />
-              <p>{item.label}</p>
-              <span className="etc-check-arrow">›</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      
     </div>
   );
 };

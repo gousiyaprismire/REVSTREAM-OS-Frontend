@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import Style from "./taskFrom.module.css";
 import { useDispatch, useSelector } from "react-redux";
 import { addTaskData } from "../../redux/thunk/taskThunk";
+import { useNavigate } from "react-router-dom";
 
 const TaskForm = () => {
   let token = useSelector((state) => state.auth.token);
@@ -71,6 +72,7 @@ const TaskForm = () => {
     }));
   };
 
+  let navigate = useNavigate()
   /* ✅ Submit */
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -91,7 +93,7 @@ const TaskForm = () => {
     console.log("✅ Sending to backend:", finalTask);
 
     dispatch(addTaskData(finalTask));
-
+    navigate("/app/dashboardLayout/myWallet")
     // ✅ Reset form after submit
     setTaskDetails({
       title: "",
@@ -150,7 +152,7 @@ const TaskForm = () => {
 
         {/* ✅ Skills Input */}
         <aside>
-          <label>Skills</label>
+          <label>Stack</label>
           <input
             type="text"
             value={skillInput}

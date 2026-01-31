@@ -92,8 +92,8 @@ const authSlice = createSlice({
         state.loading = false;
         console.log(action.payload.message);
         state.user = action.payload.user;
-        state.token = action.payload.message;
-        localStorage.setItem("token", action.payload.message);
+        state.token = action.payload.token;
+        localStorage.setItem("token", action.payload.token);
       })
       .addCase(loginData.rejected, (state, action) => {
         state.loading = false;

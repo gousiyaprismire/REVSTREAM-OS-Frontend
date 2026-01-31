@@ -73,12 +73,12 @@ const Navbar = () => {
         >
           Live Earnings
         </NavLink>
-        <NavLink
+        {/* <NavLink
           to="paymentMethods"
           className={({ isActive }) => isActive && "active"}
         >
           Payments
-        </NavLink>
+        </NavLink> */}
 
         <NavLink
           to="settings"

@@ -1,5 +1,6 @@
 import "./NotificationsSettings.css";
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import {
   FiBell,
   FiShield,
@@ -8,100 +9,196 @@ import {
   FiActivity,
 } from "react-icons/fi";
 
+/* ---------- STORAGE KEY ---------- */
+const STORAGE_KEY = "revstream_notification_settings";
+
+const defaultSettings = {
+  allNotifications: true,
+  frequency: "realtime",
+
+  dndEnabled: true,
+  dndFrom: "10:00",
+  dndTo: "22:00",
+  dndSummaryOnly: true,
+
+  timezone: "UTC +00:00 — London",
+
+  security: {
+    newDevice: true,
+    authChanges: true,
+  },
+
+  billing: {
+    invoices: true,
+    failedCharges: true,
+  },
+
+  project: {
+    taskAssigned: true,
+    taskCompleted: true,
+  },
+};
+
 const NotificationsSettings = () => {
   const navigate = useNavigate();
 
+  /* ---------- STATE ---------- */
+  const [settings, setSettings] = useState(defaultSettings);
+
+  /* ---------- LOAD FROM STORAGE ---------- */
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      setSettings(JSON.parse(saved));
+    }
+  }, []);
+
+  /* ---------- SAVE TO STORAGE ---------- */
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+  }, [settings]);
+
+  /* ---------- HELPERS ---------- */
+  const update = (key, value) => {
+    setSettings((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const toggleNested = (group, key) => {
+    setSettings((prev) => ({
+      ...prev,
+      [group]: {
+        ...prev[group],
+        [key]: !prev[group][key],
+      },
+    }));
+  };
+
+  /* ---------- UI ---------- */
   return (
-    <div className="noti-wrapper">
-      <div className="noti-scroll">
+    <div className="noti-page-scroll">
+      <div className="noti-wrapper">
 
         {/* HEADER */}
         <section className="noti-header">
           <div className="noti-header-row">
-            <span
-              className="noti-back"
-              onClick={() => navigate(-1)}
-            >
-              ‹
-            </span>
+            <span className="noti-back" onClick={() => navigate(-1)}>‹</span>
             <h1>Notifications</h1>
           </div>
 
           <p>
-            This platform is built with security as a foundation, not as an afterthought.
+            Stay informed without distractions. Fine-tune how and when
+            REVSTREAM communicates with you.
           </p>
         </section>
 
-        {/* GENERAL */}
+        {/* MASTER */}
         <section className="noti-card">
           <div className="noti-row">
             <div className="noti-left">
               <FiBell />
               <div>
-                <h4>General</h4>
-                <span>All Notifications</span>
+                <h4>All Notifications</h4>
+                <span>Master control for notifications</span>
               </div>
             </div>
+
             <label className="noti-switch">
-              <input type="checkbox" defaultChecked />
+              <input
+                type="checkbox"
+                checked={settings.allNotifications}
+                onChange={() =>
+                  update("allNotifications", !settings.allNotifications)
+                }
+              />
               <span />
             </label>
           </div>
         </section>
 
-        {/* GENERAL PREFERENCES */}
+        {/* FREQUENCY */}
         <section className="noti-card">
           <div className="noti-title">
             <FiBell /> General Preferences
           </div>
 
-          <p className="noti-desc">
-            Control the noise level globally. Set up do-not-disturb times and
-            choose your notification frequency.
-          </p>
-
           <span className="noti-subtitle">Notification Frequency</span>
 
           <div className="noti-pill-group">
-            <button className="active">Real Time</button>
-            <button>Hourly digest</button>
-            <button>Daily summary</button>
+            {["realtime", "hourly", "daily"].map((f) => (
+              <button
+                key={f}
+                className={settings.frequency === f ? "active" : ""}
+                onClick={() => update("frequency", f)}
+              >
+                {f === "realtime"
+                  ? "Real-time"
+                  : f === "hourly"
+                  ? "Hourly digest"
+                  : "Daily summary"}
+              </button>
+            ))}
           </div>
         </section>
 
-        {/* DO NOT DISTURB */}
+        {/* DND */}
         <section className="noti-card">
           <div className="noti-row">
             <div className="noti-left">
               <FiClock />
               <div>
                 <h4>Do Not Disturb</h4>
-                <span>Mute notifications during specific times</span>
+                <span>Mute notifications during quiet hours</span>
               </div>
             </div>
 
             <label className="noti-switch">
-              <input type="checkbox" defaultChecked />
+              <input
+                type="checkbox"
+                checked={settings.dndEnabled}
+                onChange={() =>
+                  update("dndEnabled", !settings.dndEnabled)
+                }
+              />
               <span />
             </label>
           </div>
 
-          <div className="noti-time-grid">
-            <div>
-              <label>From</label>
-              <input type="text" value="10 : 00 am" readOnly />
-            </div>
+          {settings.dndEnabled && (
+            <div className="noti-time-grid">
+              <div>
+                <label>From</label>
+                <input
+                  type="time"
+                  value={settings.dndFrom}
+                  onChange={(e) =>
+                    update("dndFrom", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <label>To</label>
-              <input type="text" value="10 : 00 pm" readOnly />
-            </div>
+              <div>
+                <label>To</label>
+                <input
+                  type="time"
+                  value={settings.dndTo}
+                  onChange={(e) =>
+                    update("dndTo", e.target.value)
+                  }
+                />
+              </div>
 
-            <div className="noti-checkbox">
-              <input type="checkbox" defaultChecked />
-              <span>Daily summary</span>
+              <div className="noti-checkbox">
+                <input
+                  type="checkbox"
+                  checked={settings.dndSummaryOnly}
+                  onChange={() =>
+                    update("dndSummaryOnly", !settings.dndSummaryOnly)
+                  }
+                />
+                <span>Daily summary only</span>
+              </div>
             </div>
-          </div>
+          )}
         </section>
 
         {/* TIMEZONE */}
@@ -110,53 +207,47 @@ const NotificationsSettings = () => {
             <FiClock /> Timezone Selection
           </div>
 
-          <p className="noti-desc">
-            Because global teams exist. All times will be shown in your selected timezone.
-          </p>
-
-          <select className="noti-select">
-            <option>UTC+00:00 London, Dublin</option>
+          <select
+            className="noti-select"
+            value={settings.timezone}
+            onChange={(e) => update("timezone", e.target.value)}
+          >
+            <option>UTC +00:00 — London</option>
+            <option>UTC +05:30 — India</option>
+            <option>UTC −05:00 — New York</option>
           </select>
         </section>
 
         {/* SECURITY */}
         <section className="noti-card">
-          <div className="noti-title-row">
-            <div className="noti-title">
-              <FiShield /> Security & Authentication
-            </div>
-            <span className="noti-tags">In app &nbsp; Push</span>
+          <div className="noti-title">
+            <FiShield /> Security & Authentication
           </div>
 
           <div className="noti-toggle-row">
-            <div>
-              <h5>Login from new device or browser</h5>
-              <p>Get alerted when someone logs into your account from an unrecognized device</p>
-            </div>
+            <h5>Login from new device</h5>
             <label className="noti-switch">
-              <input type="checkbox" defaultChecked />
+              <input
+                type="checkbox"
+                checked={settings.security.newDevice}
+                onChange={() =>
+                  toggleNested("security", "newDevice")
+                }
+              />
               <span />
             </label>
           </div>
 
           <div className="noti-toggle-row">
-            <div>
-              <h5>Password or 2FA changes</h5>
-              <p>Notifications when your authentication settings are modified</p>
-            </div>
+            <h5>Password or 2FA changes</h5>
             <label className="noti-switch">
-              <input type="checkbox" defaultChecked />
-              <span />
-            </label>
-          </div>
-
-          <div className="noti-toggle-row">
-            <div>
-              <h5>Organization security settings (Admin only)</h5>
-              <p>Changes to team-wide security policies and permissions</p>
-            </div>
-            <label className="noti-switch">
-              <input type="checkbox" defaultChecked />
+              <input
+                type="checkbox"
+                checked={settings.security.authChanges}
+                onChange={() =>
+                  toggleNested("security", "authChanges")
+                }
+              />
               <span />
             </label>
           </div>
@@ -164,90 +255,73 @@ const NotificationsSettings = () => {
 
         {/* BILLING */}
         <section className="noti-card">
-  <div className="noti-title-row">
-    <div className="noti-title">
-      <FiCreditCard /> Billing & Account
-    </div>
-    <span className="noti-tags">In app &nbsp; Push</span>
-  </div>
+          <div className="noti-title">
+            <FiCreditCard /> Billing & Account
+          </div>
 
-  <div className="noti-toggle-row">
-    <div>
-      <h5>Invoice ready & payment receipts</h5>
-      <p>Receive copies of invoices and payment confirmations</p>
-    </div>
-    <label className="noti-switch">
-      <input type="checkbox" defaultChecked />
-      <span />
-    </label>
-  </div>
+          <div className="noti-toggle-row">
+            <h5>Invoice ready & receipts</h5>
+            <label className="noti-switch">
+              <input
+                type="checkbox"
+                checked={settings.billing.invoices}
+                onChange={() =>
+                  toggleNested("billing", "invoices")
+                }
+              />
+              <span />
+            </label>
+          </div>
 
-  <div className="noti-toggle-row">
-    <div>
-      <h5>Failed charges & credit expiration</h5>
-      <p>Alerts about payment issues and expiring account credits</p>
-    </div>
-    <label className="noti-switch">
-      <input type="checkbox" defaultChecked />
-      <span />
-    </label>
-  </div>
+          <div className="noti-toggle-row">
+            <h5>Failed charges</h5>
+            <label className="noti-switch">
+              <input
+                type="checkbox"
+                checked={settings.billing.failedCharges}
+                onChange={() =>
+                  toggleNested("billing", "failedCharges")
+                }
+              />
+              <span />
+            </label>
+          </div>
+        </section>
 
-  <div className="noti-toggle-row">
-    <div>
-      <h5>Plan changes & renewal reminders</h5>
-      <p>Notifications about subscription changes and upcoming renewals</p>
-    </div>
-    <label className="noti-switch">
-      <input type="checkbox" defaultChecked />
-      <span />
-    </label>
-  </div>
-</section>
+        {/* PROJECT */}
+        <section className="noti-card">
+          <div className="noti-title">
+            <FiActivity /> Project Activity
+          </div>
 
-       {/* PROJECT ACTIVITY */}
-<section className="noti-card">
-  <div className="noti-title-row">
-    <div className="noti-title">
-      <FiActivity /> Project Activity
-    </div>
-    <span className="noti-tags">In app &nbsp; Push</span>
-  </div>
+          <div className="noti-toggle-row">
+            <h5>Task assigned to me</h5>
+            <label className="noti-switch">
+              <input
+                type="checkbox"
+                checked={settings.project.taskAssigned}
+                onChange={() =>
+                  toggleNested("project", "taskAssigned")
+                }
+              />
+              <span />
+            </label>
+          </div>
 
-  <div className="noti-toggle-row">
-    <div>
-      <h5>A task is assigned to me</h5>
-      <p>Notifications when you're assigned a new task or responsibility</p>
-    </div>
-    <label className="noti-switch">
-      <input type="checkbox" defaultChecked />
-      <span />
-    </label>
-  </div>
-
-  <div className="noti-toggle-row">
-    <div>
-      <h5>A task I created is completed</h5>
-      <p>Updates when tasks you created are marked as complete</p>
-    </div>
-    <label className="noti-switch">
-      <input type="checkbox" defaultChecked />
-      <span />
-    </label>
-  </div>
-
-  <div className="noti-toggle-row">
-    <div>
-      <h5>Project changes & renewal remindres</h5>
-      <p>Notifications about important updates and changes within a project</p>
-    </div>
-    <label className="noti-switch">
-      <input type="checkbox" defaultChecked />
-      <span />
-    </label>
-  </div>
-</section>
-
+          <div className="noti-toggle-row">
+            <h5>Task completed</h5>
+            <label className="noti-switch">
+              <input
+                type="checkbox"
+                checked={settings.project.taskCompleted}
+                onChange={() =>
+                  toggleNested("project", "taskCompleted")
+                }
+              />
+              <span />
+            </label>
+          </div>
+        </section>
 
       </div>
     </div>

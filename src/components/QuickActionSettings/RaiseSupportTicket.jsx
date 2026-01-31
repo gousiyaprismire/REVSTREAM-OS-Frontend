@@ -72,7 +72,7 @@ export default function RaiseSupportTicket() {
             </div>
 
             <div className="field">
-              <label>Task Id (Optional)</label>
+              <label>Task Id </label>
               <input
                 name="taskId"
                 placeholder="eg: Task - 123"
@@ -103,7 +103,7 @@ export default function RaiseSupportTicket() {
           </div>
 
           <div className="field">
-            <label>File Attachment (optional)</label>
+            <label>File Attachment ( URL )</label>
             <input
               name="attachment"
               placeholder="Hyderabad"

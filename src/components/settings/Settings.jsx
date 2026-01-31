@@ -1,73 +1,83 @@
 import { useNavigate } from "react-router-dom";
 import "./Settings.css";
-import DashboardLayout from "./../dashboard/dashboardLayout/DashboardLayout";
-import QuickActions from "./../QuickActionSettings/QuickActions";
+import {
+  FiLock,
+  FiBell,
+  FiZap,
+  FiShield,
+  FiCheckCircle,
+  FiChevronRight,
+} from "react-icons/fi";
 
 const Settings = () => {
   const navigate = useNavigate();
 
   const settingsItems = [
     {
-      title: "Permissions Access Controls",
-      icon: "🔒",
+      title: "Permissions & Access Control",
+      description: "Manage roles, access levels and restrictions",
+      icon: <FiLock />,
       path: "/app/dashboardLayout/accessAndControls",
     },
     {
       title: "Notification Settings",
-      icon: "🔔",
+      description: "Control alerts, reminders and updates",
+      icon: <FiBell />,
       path: "/app/dashboardLayout/notificationsSettings",
     },
     {
       title: "Quick Access Settings",
-      icon: "⚡",
+      description: "Customize shortcuts and quick actions",
+      icon: <FiZap />,
       path: "/app/DashboardLayout/QuickActions",
     },
-    { title: "Billing & Subscriptions", icon: "💳", path: "" },
     {
       title: "Security Settings",
-      icon: "🛡️",
+      description: "Platform security, audits and monitoring",
+      icon: <FiShield />,
       path: "/app/dashboardLayout/security",
     },
     {
       title: "Privacy Policy",
-      icon: "✅",
+      description: "Understand how data is handled and protected",
+      icon: <FiCheckCircle />,
       path: "/app/dashboardLayout/privacyPolicy",
     },
   ];
 
-  const handleClick = (path) => {
-    if (path) {
-      navigate(path);
-    }
-  };
-
   return (
-    <div className="settings-page">
+    <div className="settings-root">
+
+      {/* HEADER */}
       <div className="settings-header">
         <h2>Settings</h2>
+        <p>Manage your preferences, security and platform behavior</p>
       </div>
 
-      <div className="settings-search">
-        <input type="text" placeholder="Search..." />
-      </div>
-
-      <div className="settings-list">
+      {/* SETTINGS LIST */}
+      <div className="settings-grid">
         {settingsItems.map((item, index) => (
           <div
             key={index}
-            className="settings-card"
-            onClick={() => handleClick(item.path)}
-            style={{ cursor: item.path ? "pointer" : "default" }}
+            className="settings-tile"
+            onClick={() => navigate(item.path)}
           >
-            <div className="left">
-              <span className="icon">{item.icon}</span>
-              <p>{item.title}</p>
+            <div className="settings-tile-left">
+              <div className="settings-icon">
+                {item.icon}
+              </div>
+
+              <div className="settings-text">
+                <h4>{item.title}</h4>
+                <span>{item.description}</span>
+              </div>
             </div>
 
-            <span className="arrow">›</span>
+            <FiChevronRight className="settings-arrow" />
           </div>
         ))}
       </div>
+
     </div>
   );
 };
