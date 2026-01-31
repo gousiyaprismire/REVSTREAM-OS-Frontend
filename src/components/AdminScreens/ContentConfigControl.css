@@ -50,7 +50,7 @@
 }
 
 /* TASKS */
-.task-grid {
+.ccc-root .task-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;

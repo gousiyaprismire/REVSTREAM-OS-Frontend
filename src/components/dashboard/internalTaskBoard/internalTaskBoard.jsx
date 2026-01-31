@@ -5,11 +5,10 @@ import { Outlet, useNavigate } from "react-router-dom";
 export default function InternalTaskBoard() {
   const [activeTab, setActiveTab] = useState("Active");
   const tabs = [
-    { name: "Active", count: 12, path: "." },
-    { name: "Due Today", count: 3, path: "dueToday" },
-    { name: "Overdue", count: 2, path: "overdue" },
-    { name: "Completed Today", count: 4, path: "completedDue" },
-    { name: "Under Review", count: 4, path: "underReview" },
+    { name: "Active", count: 0, path: "." },
+    { name: "Due Today", count: 0, path: "dueToday" },
+    { name: "Completed", count: 0, path: "completedDue" },
+    { name: "Under Review", count: 0, path: "underReview" },
   ];
 
   let navigate = useNavigate();

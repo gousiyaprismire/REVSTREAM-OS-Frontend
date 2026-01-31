@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Style from "./dashboardLayout.module.css";
 import Navbar from "../../navbar/Navbar";
+import Profile from "../../profile/Profile";
 
 const DashboardLayout = () => {
   return (
@@ -9,7 +10,8 @@ const DashboardLayout = () => {
         <Navbar />
       </nav>
       <article className={Style.container_outlet}>
-        <Outlet />
+          <Profile />
+          <Outlet />
       </article>
     </section>
   );
