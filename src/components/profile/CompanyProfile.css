@@ -1,0 +1,195 @@
+.cp-root {
+  display: flex;
+  height: 100%;
+}
+
+.cp-sidebar-space {
+  width: 260px; /* EMPTY SPACE – keeps alignment */
+}
+
+.cp-root .cp-container {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+}
+
+/* HEADER */
+.cp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cp-header p {
+  font-size: 13px;
+  color: #9aa4b2;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logout-btn {
+  background: #d6ff3d;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* COMPANY CARD */
+.company-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.company-top h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.verified-badge {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 12px;
+}
+
+.company-desc {
+  margin-top: 10px;
+  color: #b4bcc8;
+  font-size: 14px;
+}
+
+.company-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #d0d6df;
+}
+
+/* STATS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.stat-box p {
+  font-size: 13px;
+  color: #9aa4b2;
+}
+
+.stat-box h2 {
+  margin-top: 8px;
+}
+
+.positive {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #2ecc71;
+}
+
+/* QUICK ACTIONS */
+.quick-actions {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 24px;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.action-card {
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+}
+
+.action-card p {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.action-card.green {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+}
+
+.action-card.gold {
+  background: linear-gradient(135deg, #f1c40f, #d4ac0d);
+}
+
+.action-card.purple {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.action-card.slate {
+  background: linear-gradient(135deg, #5d6d7e, #34495e);
+}
+
+/* ================= LOGOUT MODAL ================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.logout-modal {
+  background: linear-gradient(180deg, #0f2436, #0b1a28);
+  padding: 32px;
+  border-radius: 20px;
+  width: 480px;
+  text-align: center;
+}
+
+.logout-modal h2 {
+  margin-bottom: 12px;
+}
+
+.logout-modal p {
+  font-size: 14px;
+  color: #b9c3d1;
+  margin-bottom: 28px;
+}
+
+.logout-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}

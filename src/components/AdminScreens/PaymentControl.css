@@ -22,7 +22,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,7 +37,7 @@
 
 /* PAYMENT LIST */
 .payment-card {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 18px;
   padding: 16px;
   margin-bottom: 14px;
@@ -63,14 +63,29 @@
   font-size: 12px;
 }
 
-.pending { background: #ffd60a33; color: #ffd60a; }
-.approved { background: #4cd96433; color: #4cd964; }
-.disputed { background: #ff4d4d33; color: #ff4d4d; }
-.released { background: #4cd96433; color: #4cd964; }
-.held { background: #ff9f0a33; color: #ff9f0a; }
+.pending {
+  background: #ffd60a33;
+  color: #ffd60a;
+}
+.approved {
+  background: #4cd96433;
+  color: #4cd964;
+}
+.disputed {
+  background: #ff4d4d33;
+  color: #ff4d4d;
+}
+.released {
+  background: #4cd96433;
+  color: #4cd964;
+}
+.held {
+  background: #ff9f0a33;
+  color: #ff9f0a;
+}
 
 /* BUTTONS */
-button {
+.payment-main button {
   border: none;
   padding: 6px 12px;
   border-radius: 12px;
@@ -78,10 +93,21 @@ button {
   font-size: 12px;
 }
 
-.approve { background: #d6ff3d; }
-.hold { background: #3a1f1f; color: #ff4d4d; }
-.release { background: #2ecc71; color: #000; }
-.review { background: #444; color: #fff; }
+.approve {
+  background: #d6ff3d;
+}
+.hold {
+  background: #3a1f1f;
+  color: #ff4d4d;
+}
+.release {
+  background: #2ecc71;
+  color: #000;
+}
+.review {
+  background: #444;
+  color: #fff;
+}
 
 /* OVERVIEW */
 .overview {
@@ -91,7 +117,7 @@ button {
 }
 
 .overview-card {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 18px;
   padding: 18px;
 }
@@ -102,7 +128,7 @@ button {
 }
 
 .note {
-  background: rgba(214,255,61,0.12);
+  background: rgba(214, 255, 61, 0.12);
   padding: 14px;
   border-radius: 14px;
   font-size: 12px;
@@ -117,7 +143,7 @@ button {
 }
 
 .secondary-btn {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   padding: 12px;
   border-radius: 20px;
   color: #fff;

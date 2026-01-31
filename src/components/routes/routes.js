@@ -47,6 +47,7 @@ import MyWallet from "../dashboard/wallet/MyWallet";
 import LiveEarnings from "./../dashboard/wallet/liveearnings/LiveEarnings";
 import PaymentMethods from "./../dashboard/wallet/card and bank/PaymentMethods";
 import WithdrawAmount from "./../dashboard/wallet/liveearnings/WithdrawAmount";
+import CompanyProfile from "../profile/CompanyProfile";
 
 let routes = createBrowserRouter([
   {
@@ -242,6 +243,10 @@ let routes = createBrowserRouter([
             path: "withdraw",
             element: <WithdrawAmount />,
           },
+
+          // ! Profile
+
+          { path: "profile", element: <CompanyProfile /> },
         ],
       },
     ],

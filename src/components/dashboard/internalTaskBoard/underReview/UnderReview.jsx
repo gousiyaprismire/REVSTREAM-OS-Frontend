@@ -1,94 +1,41 @@
 import React, { useState } from "react";
 import "./UnderReview.css";
+import Task from "../../../tasks/Task";
+import NoDataFound from "../../../nodataFound/NoDataFound";
 
 export default function UnderReview() {
-  const [receiverMode, setReceiverMode] = useState(true);
-  const [question, setQuestion] = useState("");
-
-  const steps = [
-    "Task Sent to Provider",
-    "Review Under Progress",
-    "Task Accepted",
-    "Preparing payment release process",
+  const tasks = [
+    {
+      id: "0002692347",
+      title: "Dashboard Redesign",
+      price: "$1,200",
+      skills: ["Figma", "UI/UX", "Prototyping", "A/B Testing"],
+      urgency: "High",
+      daysLeft: "13 days left",
+      match: "94%",
+      time: "5h",
+      action: "View Review Progress",
+    },
+    {
+      id: "0002692347",
+      title: "Dashboard Redesign",
+      price: "$1,200",
+      skills: ["Figma", "UI/UX", "Prototyping", "A/B Testing"],
+      urgency: "High",
+      daysLeft: "13 days left",
+      match: "94%",
+      time: "5h",
+      action: "Submit Task",
+    },
   ];
 
   return (
-    <div className="under-root">
-      {/* MAIN CONTENT */}
-      <main className="content">
-        {/* CENTER */}
-        <section className="center-card">
-          <p className="back">‹ Under Review</p>
-
-          <h2>
-            Dashboard Redesign <span className="price">($1,200)</span>
-            <span className="view">View Task Details ›</span>
-          </h2>
-
-          <div className="skills">
-            <span>Figma</span>
-            <span>UI/UX</span>
-            <span>Prototyping</span>
-            <span>A/B Testing</span>
-          </div>
-
-          {/* PROGRESS */}
-          <div className="progress">
-            {steps.map((step, index) => (
-              <div className="step" key={index}>
-                <div
-                  className={
-                    index < 2 ? "dot active" : "dot inactive"
-                  }
-                />
-                <span>{step}</span>
-                {index !== steps.length - 1 && (
-                  <div className="line" />
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* NOTE */}
-          <div className="note-box">
-            <h4>Note From reviewer</h4>
-            <p className="hint">
-              Add Context, explanations, or instructions for your client
-            </p>
-
-            <div className="empty-box" />
-          </div>
-        </section>
-
-        {/* RIGHT PANEL */}
-        <aside className="right-panel">
-          <div className="info-card">
-            <h4>⏳ Time & Deadline</h4>
-            <p>Estimated Time</p>
-            <strong>2 - 3 weeks</strong>
-            <p className="mt">Deadline</p>
-            <strong>Mon, Jan 25, 2026</strong>
-          </div>
-
-          <div className="info-card note">
-            <h4>Note</h4>
-            <p>
-              Please review all task details before accepting and also check for
-              schedule conflicts with your existing commitments
-            </p>
-          </div>
-
-          <div className="info-card">
-            <h4>Ask Questions</h4>
-            <textarea
-              placeholder="Enter your Queries Here!"
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-            />
-            <button className="primary full">Submit</button>
-          </div>
-        </aside>
-      </main>
+    <div>
+      {tasks.length > 0 ? (
+        <Task tasks={tasks} action="Under Progress" />
+      ) : (
+        <NoDataFound />
+      )}
     </div>
   );
 }

@@ -42,29 +42,18 @@ export default function MyWallet() {
 
   return (
     <div className="wallet-root">
-      {/* MAIN */}
-      <main className="main">
-        {/* HEADER WITH PROFILE ICON */}
-        <div className="header">
+      <main className="wallet-main">
+        <div className="wallet-header">
           <div>
             <h2>My Wallet</h2>
-            <p className="subtitle">Track your payments and earnings</p>
-          </div>
-
-          {/* PROFILE ICON */}
-          <div className="profile-icon">
-            <span>👤</span>
+            <p className="wallet-subtitle">Track your payments and earnings</p>
           </div>
         </div>
-
-        {/* TOP SECTION */}
-        <div className="top-grid">
-          <div className="card wide">
-            <div>
-              <p className="label">Total Wallet Balance</p>
-              <h3>₹ {wallet.total}</h3>
-            </div>
-            <div className="split">
+        <div className="wallet-top-grid">
+          <div className="wallet-card wallet-wide">
+            <p className="wallet-label">Total Wallet Balance</p>
+            <h3>₹ {wallet.total}</h3>
+            <div className="wallet-split">
               <span>
                 Today <br />₹ {wallet.today}
               </span>
@@ -77,67 +66,72 @@ export default function MyWallet() {
             </div>
           </div>
 
-          <div className="card">
-            <p className="label">Live Earnings</p>
+          <div className="wallet-card">
+            <p className="wallet-label">Live Earnings</p>
             <h3>₹ {wallet.live}</h3>
-            <span className="hint">Ready to withdraw</span>
+            <span className="wallet-hint">Ready to withdraw</span>
           </div>
 
-          <div className="card">
-            <p className="label">Available Balance</p>
+          <div className="wallet-card">
+            <p className="wallet-label">Available Balance</p>
             <h3>₹ {wallet.available}</h3>
-            <span className="hint">Ready to withdraw</span>
+            <span className="wallet-hint">Ready to withdraw</span>
           </div>
         </div>
 
-        {/* QUICK ACTIONS */}
-        <h3 className="section-title">Quick Actions</h3>
+        <h3 className="wallet-section-title">Quick Actions</h3>
 
-        <div className="actions-grid">
-          <div className="action green">
+        <div className="wallet-actions-grid">
+          <div className="wallet-action wallet-green">
             <strong>Withdraw Amount</strong>
             <span>Transfer to your bank account</span>
           </div>
 
-          <div className="action gold">
+          <div className="wallet-action wallet-gold">
             <strong>View transactions</strong>
             <span>See all your payment history</span>
           </div>
 
-          <div className="action purple">
+          <div className="wallet-action wallet-purple">
             <strong>Add payout methods</strong>
             <span>Connect a new bank or card</span>
           </div>
         </div>
 
-        {/* BOTTOM GRID */}
-        <div className="bottom-grid">
-          <div id="earnings">
-            <div className="card">
-              <p className="label">Pending Release</p>
+        <div className="wallet-bottom-grid">
+          <div className="wallet-earnings">
+            <div className="wallet-card">
+              <p className="wallet-label">Pending Release</p>
               <h3>₹ {wallet.pending}.00</h3>
-              <span className="hint">Processing (1–5 days)</span>
+              <span className="wallet-hint">Processing (1–5 days)</span>
             </div>
 
-            <div className="card">
-              <p className="label">Life Time Earnings</p>
+            <div className="wallet-card">
+              <p className="wallet-label">Life Time Earnings</p>
               <h3>₹ {wallet.lifetime}.00</h3>
-              <span className="hint">Since Jan 2025</span>
+              <span className="wallet-hint">Since Jan 2025</span>
             </div>
           </div>
 
-          <div className="card wActivity">
+          <div className="wallet-card wallet-activity">
             <h4>Recent Activity</h4>
             {activities.map((a, i) => (
-              <div className="activity-row" key={i}>
+              <div className="wallet-activity-row" key={i}>
                 <div>
                   <strong>{a.title}</strong>
                   <p>{a.time}</p>
                 </div>
-
-                <div className="right">
+                <div className="wallet-right">
                   <strong>{a.amount}</strong>
-                  <span className={a.status.toLowerCase()}>{a.status}</span>
+                  <span
+                    className={
+                      a.status.toLowerCase() === "completed"
+                        ? "wallet-completed"
+                        : "wallet-pending"
+                    }
+                  >
+                    {a.status}
+                  </span>
                 </div>
               </div>
             ))}

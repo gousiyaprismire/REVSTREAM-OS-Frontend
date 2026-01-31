@@ -1,5 +1,6 @@
 import React from "react";
 import Task from "../../../tasks/Task";
+import NoDataFound from "../../../nodataFound/NoDataFound";
 
 const CompletedToday = () => {
   const tasks = [
@@ -28,7 +29,11 @@ const CompletedToday = () => {
   ];
   return (
     <div>
-      <Task tasks={tasks} />
+      {tasks.length > 0 ? (
+        <Task tasks={tasks} action="Submit" />
+      ) : (
+        <NoDataFound />
+      )}
     </div>
   );
 };

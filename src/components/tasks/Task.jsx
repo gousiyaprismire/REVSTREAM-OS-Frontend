@@ -19,42 +19,48 @@ const getDaysLeft = (dueDate) => {
   return diffDays < 0 ? 0 : diffDays;
 };
 
-const Task = ({ tasks, action, path }) => {
+const Task = ({ tasks = [], action, path }) => {
   return (
     <article className="taskCard">
-      {tasks?.map((task, i) => (
-        <div className="task-card" key={i}>
-          <div className="task-top">
-            <span>Task ID : #{task.id}</span>
-            <span>{task.time}</span>
-          </div>
-
-          <h3>
-            {task.title} <span className="price">({task.price || 0})</span>
-          </h3>
-
-          <div className="skills">
-            {task.skills.map((s, i) => (
-              <span key={i}>{s}</span>
-            ))}
-          </div>
-
-          <div className="task-bottom">
-            <div className="meta">
-              Urgency : <span className="high">{task.urgency}</span>
-              <span> ⏱ {getDaysLeft(task.dueDate)} days</span>
+      {tasks.length === 0 ? (
+        <div className="no-data">No Tasks Available</div>
+      ) : (
+        tasks.map((task) => (
+          <div className="task-card" key={task.id}>
+            <div className="task-top">
+              <span>Task ID : #{task.id}</span>
+              <span>{task.time || "—"}</span>
             </div>
 
-            <button className="action-btn">
-              <NavLink to={path} state={task}>
-                {action}
-              </NavLink>
-            </button>
+            <h3>
+              {task.title} <span className="price">({task.price || 0})</span>
+            </h3>
+
+            <div className="skills">
+              {task.skills?.map((s, i) => (
+                <span key={i}>{s}</span>
+              ))}
+            </div>
+
+            <div className="task-bottom">
+              <div className="meta">
+                Urgency :
+                <span className="high">{task.urgency || "Normal"}</span>
+                <span> ⏱ {task.duration || "N/A"}</span>
+              </div>
+
+              <button className="action-btn">
+                <NavLink to={path} state={task}>
+                  {action}
+                </NavLink>
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
+        ))
+      )}
     </article>
   );
 };
+
 
 export default Task;

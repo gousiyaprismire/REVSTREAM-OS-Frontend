@@ -19,6 +19,7 @@ const TaskForm = () => {
     note: "",
     price: "",
     skills: [],
+    url: "",
   });
 
   const [skillInput, setSkillInput] = useState("");
@@ -165,7 +166,12 @@ const TaskForm = () => {
             {taskDetails.skills.map((skill, index) => (
               <span key={index} className={Style.skill_chip}>
                 {skill}
-                <button type="button" onClick={() => removeSkill(index)}>
+                &nbsp;&nbsp;
+                <button
+                  className={Style.skill_button}
+                  type="button"
+                  onClick={() => removeSkill(index)}
+                >
                   ×
                 </button>
               </span>
@@ -234,6 +240,17 @@ const TaskForm = () => {
           </div>
         </aside>
 
+        {/* Pass the url */}
+        <aside>
+          <label>Document Url</label>
+          <input
+            type="url"
+            name="url"
+            value={taskDetails.url}
+            onChange={handleChange}
+            placeholder="Enter the note"
+          />
+        </aside>
         {/* ✅ Note */}
         <aside>
           <label>Note</label>

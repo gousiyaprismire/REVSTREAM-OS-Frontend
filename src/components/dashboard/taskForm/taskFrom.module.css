@@ -6,7 +6,6 @@
   overflow-y: scroll; /* ✅ scroll only inside form */
   padding-right: 10px;
   padding: 20px;
-
   /* 🔥 Hide scrollbar - Chrome, Edge, Safari */
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE */
@@ -27,9 +26,12 @@
   background-color: rgb(27, 30, 41);
   color: rgb(91, 101, 120);
   margin-top: 5px;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 10px;
 }
 
-.task_form form button {
+.submit_button > button {
   width: 50%;
   background-color: rgb(220, 247, 99);
   padding: 10px;
@@ -114,4 +116,18 @@
 .submit_button {
   text-align: center;
   margin-top: 10px;
+}
+
+.skill_button {
+  width: 30px;
+  height: 30px;
+  border-radius: 100%;
+  color: black;
+  font-size: 20px;
+}
+
+.task_form form .skill_list {
+  font-size: 20px;
+  display: flex;
+  gap: 30px;
 }

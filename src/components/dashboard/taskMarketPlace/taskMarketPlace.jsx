@@ -1,14 +1,10 @@
 import React, { useState } from "react";
 import "./taskMarketPlace.css";
-// import Task from "./../../tasks/Task";
+import Task from "../../tasks/Task";
+import NoDataFound from "./../../nodataFound/NoDataFound";
 
 export default function TaskMarketPLace() {
-  // const navigate = useNavigate();
-
-  // const [receiverMode, setReceiverMode] = useState(true);
   const [search, setSearch] = useState("");
-  const [bookmarks, setBookmarks] = useState({});
-  const [activeMenu, setActiveMenu] = useState("Task Market Place");
 
   const tasks = [
     {
@@ -22,26 +18,98 @@ export default function TaskMarketPLace() {
     },
     {
       id: 2,
-      title: "Build a Modern E commerce Dashboard",
-      desc: "Looking for an experienced developer to create our dashboard",
-      skills: ["Figma", "UI/UX", "Prototyping", "A/B Testing"],
-      price: "₹ 20,000 - 30,000",
-      duration: "3 Weeks",
-      location: "Telangana , Hyderabad",
+      title: "Landing Page UI Design",
+      desc: "Creative landing page required",
+      skills: ["Figma", "Prototyping"],
+      price: "₹ 10,000 - 15,000",
+      duration: "2 Weeks",
+      location: "Remote",
+    },
+    {
+      id: 3,
+      title: "React Admin Panel",
+      desc: "Admin dashboard with charts",
+      skills: ["React", "UI/UX"],
+      price: "₹ 30,000 - 40,000",
+      duration: "1 Month",
+      location: "Bangalore",
+    },
+    {
+      id: 3,
+      title: "React Admin Panel",
+      desc: "Admin dashboard with charts",
+      skills: ["React", "UI/UX"],
+      price: "₹ 30,000 - 40,000",
+      duration: "1 Month",
+      location: "Bangalore",
+    },
+    {
+      id: 3,
+      title: "React Admin Panel",
+      desc: "Admin dashboard with charts",
+      skills: ["React", "UI/UX"],
+      price: "₹ 30,000 - 40,000",
+      duration: "1 Month",
+      location: "Bangalore",
+    },
+    {
+      id: 3,
+      title: "React Admin Panel",
+      desc: "Admin dashboard with charts",
+      skills: ["React", "UI/UX"],
+      price: "₹ 30,000 - 40,000",
+      duration: "1 Month",
+      location: "Bangalore",
+    },
+    {
+      id: 3,
+      title: "React Admin Panel",
+      desc: "Admin dashboard with charts",
+      skills: ["React", "UI/UX"],
+      price: "₹ 30,000 - 40,000",
+      duration: "1 Month",
+      location: "Bangalore",
+    },
+    {
+      id: 3,
+      title: "React Admin Panel",
+      desc: "Admin dashboard with charts",
+      skills: ["React", "UI/UX"],
+      price: "₹ 30,000 - 40,000",
+      duration: "1 Month",
+      location: "Bangalore",
+    },
+    {
+      id: 3,
+      title: "React Admin Panel",
+      desc: "Admin dashboard with charts",
+      skills: ["React", "UI/UX"],
+      price: "₹ 30,000 - 40,000",
+      duration: "1 Month",
+      location: "Bangalore",
+    },
+    {
+      id: 3,
+      title: "React Admin Panel",
+      desc: "Admin dashboard with charts",
+      skills: ["React", "UI/UX"],
+      price: "₹ 30,000 - 40,000",
+      duration: "1 Month",
+      location: "Bangalore",
     },
   ];
 
-  const toggleBookmark = (id) => {
-    setBookmarks((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
+  const filterTaskData = tasks.filter((t) => {
+    const text = search.toLowerCase();
+    return (
+      t.title.toLowerCase().includes(text) ||
+      t.skills.some((skill) => skill.toLowerCase().includes(text))
+    );
+  });
 
   return (
-    <div className="dashboard">
-      {/* ================= MAIN ================= */}
-      <main className="main">
+    <div className="task_market_dashboard">
+      <main className="task_market_main">
         <h2>Welcome Jenizo 👋</h2>
         <p className="sub-text">Congratulations on another productive week!</p>
 
@@ -54,49 +122,18 @@ export default function TaskMarketPLace() {
 
         <h3 className="section-title">Tasks Matched For You</h3>
 
-        <div className="task-grid">
-          {tasks
-            .filter((t) => t.title.toLowerCase().includes(search.toLowerCase()))
-            .map((task) => (
-              <div className="task-card" key={task.id}>
-                <div className="badges">
-                  <span className="recommended">Recommended</span>
-                  <span className="high">High</span>
-                  <button
-                    className={`bookmark ${bookmarks[task.id] ? "saved" : ""}`}
-                    onClick={() => toggleBookmark(task.id)}
-                  >
-                    ★
-                  </button>
-                </div>
-
-                <h4>{task.title}</h4>
-                <p className="desc">{task.desc}</p>
-
-                <div className="skills">
-                  {task.skills.map((s, i) => (
-                    <span key={i}>{s}</span>
-                  ))}
-                </div>
-
-                <div className="divider" />
-
-                <div className="footer">
-                  <div>
-                    <strong>Revenue & Time Line</strong>
-                    <p>{task.price}</p>
-                  </div>
-
-                  <div className="right">
-                    <span>⏱ {task.duration}</span>
-                    <p>{task.location}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+        {/* 🔥 FIXED CONTAINER (NOT GRID) */}
+        <div className="task-list">
+          {search && filterTaskData.length === 0 ? (
+            <NoDataFound />
+          ) : (
+            <Task
+              tasks={search ? filterTaskData : tasks}
+              action="View Details"
+              path="/app/dashboardLayout/singleTask"
+            />
+          )}
         </div>
-
-        {/* <Task /> */}
       </main>
     </div>
   );

@@ -5,26 +5,15 @@ import Task from "../tasks/Task";
 import { useEffect } from "react";
 
 import { taskData } from "../redux/thunk/taskThunk";
+import NoDataFound from "../nodataFound/NoDataFound";
 
 const Dashboard = () => {
   const tasks = useSelector((state) => state.taskSlice.tasks.data);
   console.log(tasks);
-
   let dispatch = useDispatch();
   useEffect(() => {
     dispatch(taskData());
   }, []);
-
-  // Escrow values
-  const escrow = {
-    locked: 42500,
-    pending: 12800,
-    received: 36200,
-  };
-
-  const total = escrow.locked + escrow.pending + escrow.received;
-
-  const getPercent = (value) => Math.round((value / total) * 100);
 
   return (
     <section className={Style.main_container}>
@@ -42,19 +31,15 @@ const Dashboard = () => {
 
         <div>
           <div>
-            <p>$150K</p>
+            <p>0</p>
             <p>Today Earnings</p>
           </div>
           <div>
-            <p>{tasks?.length}</p>
+            <p>{tasks?.length || "0"}</p>
             <p>Active Tasks</p>
           </div>
           <div>
-            <p>80%</p>
-            <p>Team Utilization</p>
-          </div>
-          <div>
-            <p>5</p>
+            <p>0</p>
             <p>Pending Approvals</p>
           </div>
         </div>
@@ -65,66 +50,21 @@ const Dashboard = () => {
         {/* Left */}
         <div>
           <div className={Style.task_header}>
-            <span>Tasks Matched For You</span>
-            <NavLink>View all</NavLink>
+            <span>Tasks</span>
+            <NavLink to="/app/dashboardLayout/taskMarketPlace">
+              View all
+            </NavLink>
           </div>
-
           <div className={Style.display_task}>
-            <Task tasks={tasks} action="View Details" path="singleTask" />
-          </div>
-        </div>
-
-        {/* Right */}
-        <div>
-          <h6>Quick Actions</h6>
-          <div className={Style.quick_actions}>
-            <p>Post New Task</p>
-            <p>Review Tasks</p>
-            <p>Go to My Tasks</p>
-          </div>
-
-          <h6>Escrow Status</h6>
-
-          {/* 🔥 Escrow Progress Bars */}
-          <div className={Style.escrow}>
-            <div className={Style.escrow_item}>
-              <div className={Style.escrow_label}>
-                <span>Locked in escrow</span>
-                <span>${escrow.locked}</span>
-              </div>
-              <div className={Style.progress}>
-                <div
-                  className={`${Style.progress_bar} ${Style.blue}`}
-                  style={{ width: `${getPercent(escrow.locked)}%` }}
-                />
-              </div>
-            </div>
-
-            <div className={Style.escrow_item}>
-              <div className={Style.escrow_label}>
-                <span>Pending Release</span>
-                <span>${escrow.pending}</span>
-              </div>
-              <div className={Style.progress}>
-                <div
-                  className={`${Style.progress_bar} ${Style.orange}`}
-                  style={{ width: `${getPercent(escrow.pending)}%` }}
-                />
-              </div>
-            </div>
-
-            <div className={Style.escrow_item}>
-              <div className={Style.escrow_label}>
-                <span>Received This Month</span>
-                <span>${escrow.received}</span>
-              </div>
-              <div className={Style.progress}>
-                <div
-                  className={`${Style.progress_bar} ${Style.green}`}
-                  style={{ width: `${getPercent(escrow.received)}%` }}
-                />
-              </div>
-            </div>
+            {tasks ? (
+              <Task
+                tasks={tasks}
+                action="View Details"
+                path="/app/dashboardLayout/singleTask"
+              />
+            ) : (
+              <NoDataFound />
+            )}
           </div>
         </div>
       </aside>
