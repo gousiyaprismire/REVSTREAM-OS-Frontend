@@ -307,7 +307,9 @@ const PrivacyPolicy = () => {
               <span className="pp-right-badge">2</span>
               <div>
                 <h4>Request Corrections</h4>
-                <p>Update or correct any inaccurate information in your profile</p>
+                <p>
+                  Update or correct any inaccurate information in your profile
+                </p>
               </div>
             </div>
 
@@ -330,7 +332,7 @@ const PrivacyPolicy = () => {
 
           <p className="pp-footer-text">
             To exercise any of these rights, please contact our support team at{" "}
-            <span className="pp-link">support@zenzio.in</span>. We will respond
+            <span className="pp-link">support@jenzio.in</span>. We will respond
             to your request within 30 days.
           </p>
         </section>
@@ -371,9 +373,7 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          <p className="pp-last-updated">
-            ✅ Last Updated: January 15, 2026
-          </p>
+          <p className="pp-last-updated">✅ Last Updated: January 15, 2026</p>
         </section>
 
         {/* Contact Us */}
@@ -392,12 +392,12 @@ const PrivacyPolicy = () => {
           <div className="pp-contact-grid">
             <div className="pp-contact-card">
               <h4>Privacy Queries</h4>
-              <p className="pp-link">support@zenzio.in</p>
+              <p className="pp-link">support@jenzio.in</p>
             </div>
 
             <div className="pp-contact-card">
               <h4>Website</h4>
-              <p className="pp-link">www.zenzio.in</p>
+              <p className="pp-link">www.jenzio.in</p>
             </div>
           </div>
 

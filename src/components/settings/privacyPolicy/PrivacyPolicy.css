@@ -2,18 +2,17 @@
   padding: 20px 30px;
   min-height: 100%;
   color: #ffffff;
-  font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
+  line-height: 1.55;
 }
 
-/* ✅ HEADER */
 .pp-header {
   margin-bottom: 18px;
 }
 
 .pp-title {
-  font-size: 18px;
+  font-size: 25px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -24,7 +23,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  font-size: 12px;
+  font-size: 13px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
@@ -35,20 +34,20 @@
 
 .pp-subtitle {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.65);
   line-height: 1.5;
 }
 
-/* ✅ SCROLL AREA */
+
 .pp-scroll {
   height: calc(100vh - 115px);
   overflow-y: auto;
   padding-right: 6px;
 }
 
-/* ✅ CUSTOM SCROLLBAR */
+
 .pp-scroll::-webkit-scrollbar {
   width: 8px;
 }
@@ -62,7 +61,6 @@
   background: transparent;
 }
 
-/* ✅ MAIN SECTIONS (BIG BOXES) */
 .pp-section {
   background: rgba(10, 18, 30, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -79,7 +77,6 @@
   margin-bottom: 10px;
 }
 
-/* ✅ ICON CONTAINER */
 .pp-section-icon {
   width: 34px;
   height: 34px;
@@ -89,10 +86,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 16px;
 }
 
-/* ✅ OUTLINE EFFECTS */
+
 .pp-section-icon.green {
   box-shadow: 0 0 0 1px rgba(61, 255, 107, 0.15);
 }
@@ -114,20 +111,43 @@
 
 .pp-section h3 {
   margin: 0;
-  font-size: 13px; /* ✅ reduced */
+  font-size: 14px; 
   font-weight: 600;
 }
 
-/* ✅ SECTION TEXT */
+.pp-item-text h4,
+.pp-small-card h4,
+.pp-bullet h4,
+.pp-highlight h4,
+.pp-card h4,
+.pp-right h4,
+.pp-contact-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pp-subtitle,
+.pp-desc,
+.pp-item-text p,
+.pp-small-card p,
+.pp-bullet p,
+.pp-highlight p,
+.pp-card p,
+.pp-right p,
+.pp-response p,
+.pp-footer-text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
 .pp-desc {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* ✅ INFORMATION WE COLLECT ITEMS */
 .pp-item {
   margin-top: 14px;
   display: flex;
@@ -162,7 +182,7 @@
 
 .pp-dot.green::after {
   content: "✓";
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   color: #c9ff3d;
   line-height: 1;
@@ -170,19 +190,18 @@
 
 .pp-item-text h4 {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .pp-item-text p {
   margin: 6px 0 0 0;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* ✅ BLUE NOTE BOX */
 .pp-note {
   margin-top: 16px;
   padding: 16px 18px;
@@ -192,12 +211,12 @@
   border: 1px solid rgba(60, 140, 255, 0.35);
 
   color: #0b2b55;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.5;
 }
 
-/* ✅ GRID FOR "DO NOT COLLECT" */
+
 .pp-grid {
   margin-top: 12px;
   display: grid;
@@ -231,10 +250,10 @@
   box-shadow: 0 0 10px rgba(255, 59, 59, 0.25);
 }
 
-/* ✅ Draw X mark inside */
+
 .pp-x-icon::after {
   content: "✕";
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 900;
   color: #ff3b3b;
   line-height: 1;
@@ -255,14 +274,14 @@
   align-items: center;
   justify-content: center;
 
-  background: rgba(10, 15, 25, 0.95); /* dark inside */
-  border: 2px solid #ff3b3b; /* red ring */
+  background: rgba(10, 15, 25, 0.95); 
+  border: 2px solid #ff3b3b; 
   box-shadow: 0 0 10px rgba(255, 59, 59, 0.25);
 }
 
 .pp-mini-dot.red::after {
-  content: "✕"; /* ✅ X icon */
-  font-size: 10px;
+  content: "✕";
+  font-size: 11px;
   font-weight: 900;
   color: #ff3b3b;
   line-height: 1;
@@ -280,19 +299,18 @@
 
 .pp-small-card h4 {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .pp-small-card p {
   margin: 8px 0 0 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.68);
 }
 
-/* ✅ BULLETS SECTION */
 .pp-bullets {
   margin-top: 12px;
   display: flex;
@@ -316,19 +334,18 @@
 
 .pp-bullet h4 {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .pp-bullet p {
   margin: 5px 0 0 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.68);
 }
 
-/* ✅ HIGHLIGHT BOXES (GREEN/YELLOW) */
 .pp-highlight {
   margin-top: 12px;
   border-radius: 14px;
@@ -339,14 +356,14 @@
 
 .pp-highlight.green {
   border: 1px solid rgba(61, 255, 107, 0.2);
-  /* background: rgba(61, 255, 107, 0.06); */
+
   border-left: 5px solid green;
   color: green;
 }
 
 .pp-highlight.yellow {
   border: 1px solid rgba(255, 212, 91, 0.2);
-  /* background: rgba(255, 212, 91, 0.07); */
+ 
   border-left: 5px rgb(238, 238, 54) solid;
   color: rgb(238, 238, 54) solid;
 }
@@ -359,19 +376,18 @@
 
 .pp-highlight h4 {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .pp-highlight p {
   margin: 8px 0 0 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* ✅ STORAGE + COMPLIANCE CARDS */
 .pp-two-cards {
   margin-top: 12px;
   display: flex;
@@ -393,25 +409,24 @@
 }
 
 .pp-card-icon {
-  font-size: 14px;
+  font-size: 15px;
   opacity: 0.9;
 }
 
 .pp-card h4 {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 650;
 }
 
 .pp-card p {
   margin: 10px 0 0 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.68);
 }
 
-/* ✅ RIGHTS GRID */
 .pp-rights-grid {
   margin-top: 12px;
   display: grid;
@@ -435,29 +450,27 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 12px;
+  font-size: 13px;
   background: rgba(120, 200, 255, 0.12);
   border: 1px solid rgba(120, 200, 255, 0.25);
 }
 
 .pp-right h4 {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 650;
 }
 
 .pp-right p {
   margin: 6px 0 0 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.68);
 }
-
-/* ✅ FOOTER TEXT */
 .pp-footer-text {
   margin-top: 14px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.7);
@@ -466,15 +479,16 @@
 .pp-link {
   color: rgba(140, 200, 255, 1);
   font-weight: 600;
+  font-size: 14px;
 }
 
 .pp-last-updated {
   margin-top: 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* ✅ CONTACT */
+
 .pp-contact-grid {
   margin-top: 12px;
   display: grid;
@@ -491,12 +505,12 @@
 
 .pp-contact-card h4 {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .pp-contact-card p {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .pp-response {
@@ -509,18 +523,18 @@
 
 .pp-response h4 {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .pp-response p {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.68);
 }
 
-/* ✅ RESPONSIVE */
+
 @media (max-width: 900px) {
   .pp-grid {
     grid-template-columns: 1fr;

@@ -17,40 +17,97 @@
 // });
 
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { addUser, login, sendEmail } from "../apiCalls/apiCalls";
+import {
+  addAddress,
+  addAddressCompany,
+  addUser,
+  getUser,
+  login,
+  sendEmail,
+  updateCompanyProfile,
+} from "../apiCalls/apiCalls";
 
-export let createUser = createAsyncThunk(
+// ===== CREATE USER =====
+export const createUser = createAsyncThunk(
   "user/addUser",
   async (value, { rejectWithValue }) => {
     try {
-      let { data } = await addUser(value);
+      const data = await addUser(value); // ✅ already data
       return data;
     } catch (err) {
-      return rejectWithValue(err.response?.data || "Registration failed");
+      return rejectWithValue(
+        err.response?.data || err.message || "Registration failed",
+      );
+    }
+  },
+);
+export const addAddressData = createAsyncThunk(
+  "address/add",
+  async ({ payload, userId }, { rejectWithValue }) => {
+    try {
+      return await addAddressCompany(payload, userId);
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data || "Address save failed"
+      );
+    }
+  }
+);
+
+// ===== GET USER DATA =====
+export const getUserData = createAsyncThunk(
+  "address/userData",
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await getUser();
+      return data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data || err.message || "Address save failed",
+      );
+    }
+  },
+);
+export const updateCompanyData = createAsyncThunk(
+  "address/updateCompany",
+  async (value, { rejectWithValue }) => {
+    try {
+      const data = await updateCompanyProfile(value);
+      return data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data || err.message || "Address save failed",
+      );
     }
   },
 );
 
-export let sendEmailData = createAsyncThunk(
+// ===== SEND EMAIL =====
+export const sendEmailData = createAsyncThunk(
   "user/sendEmail",
   async (value, { rejectWithValue }) => {
     try {
-      let { data } = await sendEmail(value);
+      const data = await sendEmail(value); // ✅ already data
       return data;
     } catch (err) {
-      return rejectWithValue(err.response?.data || "Email sending failed");
+      return rejectWithValue(
+        err.response?.data || err.message || "Email sending failed",
+      );
     }
   },
 );
 
-export let loginData = createAsyncThunk(
+// ===== LOGIN =====
+export const loginData = createAsyncThunk(
   "user/login",
   async (value, { rejectWithValue }) => {
     try {
-      let { data } = await login(value);
-      return data; // example: "Login successful"
+      const data = await login(value); // ✅ already data
+      return data;
     } catch (err) {
-      return rejectWithValue(err.response?.data || "Invalid credentials");
+      return rejectWithValue(
+        err.response?.data || err.message || "Invalid credentials",
+      );
     }
   },
 );

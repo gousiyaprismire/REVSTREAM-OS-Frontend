@@ -49,8 +49,7 @@ export default function WithdrawalsPayoutIssues() {
 
   return (
     <div className="wp-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
+      
 
       <main className="wp-main">
         {/* HEADER */}

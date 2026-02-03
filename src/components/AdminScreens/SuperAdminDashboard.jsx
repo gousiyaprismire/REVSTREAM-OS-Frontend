@@ -9,7 +9,6 @@ export default function SuperAdminDashboard() {
     { title: "Active Tasks", value: "3,542", change: "+8.2%" },
     { title: "Payments Pending", value: "$48,320", change: "-15.3%" },
     { title: "Tasks Under Review", value: "127", change: "-3.1%" },
-    { title: "System Health", value: "99.8%", change: "+0.2%" },
     { title: "Disputes Count", value: "23", change: "-2.4%" },
   ];
 
@@ -94,75 +93,6 @@ export default function SuperAdminDashboard() {
               <span className={s.change.startsWith("-") ? "down" : "up"}>
                 {s.change} vs last month
               </span>
-            </div>
-          ))}
-        </div>
-
-        {/* QUICK ACTIONS */}
-        <h3 className="section-title">Quick Actions</h3>
-
-        <div className="actions-grid">
-          <div
-            className="action-card clickable"
-            onClick={() => setShowTicketPopup(true)}
-          >
-            <strong>Raise a Support Ticket</strong>
-            <p>For issues related to tasks, payments, or access</p>
-            <span className="link">Open →</span>
-          </div>
-
-          <div
-            className="action-card clickable"
-            onClick={() => setShowSecurityPopup(true)}
-          >
-            <strong>Report a Security Concern</strong>
-            <p>For data, access, or compliance-related issues</p>
-            <span className="link">Open →</span>
-          </div>
-
-          <div
-            className="action-card clickable"
-            onClick={() => setShowPaymentHelp(true)}
-          >
-            <strong>Payment & Payout Help</strong>
-            <p>Escrow, releases, delays, or invoice clarification</p>
-            <span className="link">Open →</span>
-          </div>
-
-          <div
-            className="action-card clickable"
-            onClick={() => setShowUsageGuide(true)}
-          >
-            <strong>Platform Usage Guide</strong>
-            <p>Understand workflows and best practices</p>
-            <span className="link">Open →</span>
-          </div>
-        </div>
-
-        {/* RECENT ACTIVITY */}
-        <div className="activity-header">
-          <h3>Recent Activity</h3>
-          <span className="view-all">View All →</span>
-        </div>
-
-        <div className="activity-table">
-          <div className="activity-head">
-            <span>Company</span>
-            <span>Activity</span>
-            <span>Status</span>
-            <span>Amount</span>
-            <span>Time</span>
-          </div>
-
-          {activities.map((a, i) => (
-            <div className="activity-row" key={i}>
-              <span>{a.company}</span>
-              <span>{a.activity}</span>
-              <span className={`badge ${a.status.toLowerCase()}`}>
-                {a.status}
-              </span>
-              <span>{a.amount}</span>
-              <span>{a.time}</span>
             </div>
           ))}
         </div>

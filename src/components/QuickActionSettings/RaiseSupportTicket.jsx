@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./RaiseSupportTicket.css";
+import { raiseATicket } from "../redux/apiCalls/apiCalls";
 
 export default function RaiseSupportTicket() {
   const [form, setForm] = useState({
@@ -23,10 +24,18 @@ export default function RaiseSupportTicket() {
       // auto hide after 3s
       setTimeout(() => setShowError(false), 3000);
       return;
+    } else {
+      console.log("Ticket Submitted:", form);
+      (async () => {
+        try {
+          let response = await raiseATicket(form);
+          console.log(response);
+          alert("Support ticket submitted successfully!");
+        } catch (err) {
+          console.log(err);
+        }
+      })();
     }
-
-    console.log("Ticket Submitted:", form);
-    alert("Support ticket submitted successfully!");
   };
 
   return (

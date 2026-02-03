@@ -32,9 +32,6 @@ export default function EscrowPaymentSafety() {
 
   return (
     <div className="escrow-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       <main className="escrow-main">
         {/* HEADER */}
         <h2>Escrow & Payment Safety</h2>
@@ -47,9 +44,9 @@ export default function EscrowPaymentSafety() {
         <div className="info-banner">
           <strong>🔒 Your payment is safe</strong>
           <p>
-            RESTSAFE uses industry-standard escrow protection to ensure funds are
-            only released when both parties agree. Your money is held securely
-            until work is completed and verified.
+            RESTSAFE uses industry-standard escrow protection to ensure funds
+            are only released when both parties agree. Your money is held
+            securely until work is completed and verified.
           </p>
         </div>
 
@@ -75,8 +72,8 @@ export default function EscrowPaymentSafety() {
           <div className="feature-card">
             <h4>✅ Conditions for Release</h4>
             <p>
-              Funds are released after successful task delivery, client approval,
-              or automatic release if no dispute is raised.
+              Funds are released after successful task delivery, client
+              approval, or automatic release if no dispute is raised.
             </p>
           </div>
 

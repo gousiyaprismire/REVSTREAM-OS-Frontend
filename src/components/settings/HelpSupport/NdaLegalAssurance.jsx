@@ -294,7 +294,7 @@ const NdaLegalAssurance = () => {
 
         {/* ✅ Contact */}
         <div className="nda-contact">
-          <h4>Legal & NDA Questions</h4>
+         
           <p>
             For legal inquiries or to request custom NDA terms for specific tasks, contact our legal team at{" "}
             <span className="nda-link">support@revstream.in</span>

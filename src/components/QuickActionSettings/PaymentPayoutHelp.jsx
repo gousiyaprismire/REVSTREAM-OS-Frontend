@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./PaymentPayoutHelp.css";
+import { NavLink } from "react-router-dom";
 
 export default function PaymentPayoutHelp() {
   const [openFaq, setOpenFaq] = useState(null);
@@ -17,9 +18,6 @@ export default function PaymentPayoutHelp() {
 
   return (
     <div className="pph-root">
-      {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       <main className="pph-main">
         <h2>Payment & Payout Help</h2>
         <p className="subtitle">
@@ -36,7 +34,11 @@ export default function PaymentPayoutHelp() {
               <li>Conditions for release</li>
               <li>Your payment is safe</li>
             </ul>
-            <button>Learn More</button>
+            <button className="escrow-button">
+              <NavLink to="/app/DashboardLayout/escrow-payment-safety">
+                Learn More
+              </NavLink>
+            </button>
           </div>
 
           <div className="help-card orange">
@@ -47,7 +49,11 @@ export default function PaymentPayoutHelp() {
               <li>Dispute raised</li>
               <li>Expected timelines</li>
             </ul>
-            <button>Check Release Status</button>
+            <button>
+              <NavLink to="/app/DashboardLayout/check-release-status">
+                Check Release Status
+              </NavLink>
+            </button>
           </div>
 
           <div className="help-card green">
@@ -57,7 +63,11 @@ export default function PaymentPayoutHelp() {
               <li>Bank or card issues</li>
               <li>Verification failures</li>
             </ul>
-            <button>View Withdrawal History</button>
+            <button>
+              <NavLink to="/app/DashboardLayout/withdrawals-payout-issues">
+                View Withdraw History
+              </NavLink>
+            </button>
           </div>
 
           <div className="help-card purple">
@@ -69,15 +79,6 @@ export default function PaymentPayoutHelp() {
               <li>Tax/GST invoice basics</li>
             </ul>
             <button>View Invoices</button>
-          </div>
-        </div>
-
-        {/* ================= STILL NEED HELP ================= */}
-        <div className="need-help">
-          <h4>Still Need Help?</h4>
-          <div className="need-actions">
-            <button className="primary">Raise a Payment Ticket</button>
-            <button className="secondary">View My Requests</button>
           </div>
         </div>
 
@@ -104,8 +105,8 @@ export default function PaymentPayoutHelp() {
 
         {/* ================= TRUST NOTE ================= */}
         <div className="trust-note">
-          🔒 Trust & Safety — All payments are protected through escrow.
-          Our finance team resolves payout issues within 24–48 hours.
+          🔒 Trust & Safety — All payments are protected through escrow. Our
+          finance team resolves payout issues within 24–48 hours.
         </div>
       </main>
     </div>

@@ -101,9 +101,7 @@ export default function AdminTaskControl() {
                   <option>Low Priority</option>
                 </select>
 
-                {t.status !== "Completed" && (
-                  <button className="force-btn">Force Close</button>
-                )}
+                
               </div>
             </div>
           ))}

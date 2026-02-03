@@ -1,24 +1,40 @@
 import React, { useState } from "react";
 import "./EditCompanyProfile.css";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { updateCompanyData } from "../redux/thunk/authThunk";
 
 export default function EditCompanyProfile() {
+  let { state } = useLocation();
+  console.log(state);
   const [form, setForm] = useState({
-    companyName: "Tech Flow Solution",
-    address: "Hyderabad",
-    city: "Hyderabad",
-    country: "India",
-    website: "www.techflowsolution.com",
-    email: "contact@techflowsolution.com",
-    about: "",
+    companyName: state?.companyName || "",
+    address: state?.address || "",
+    city: state?.contury || "",
+    country: state?.country || "",
+    website: state?.website || "",
+    contactEmail: state?.contactEmail || "",
+    aboutCompany: state?.aboutCompany || "",
   });
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-
   const [showSuccess, setShowSuccess] = useState(false);
 
+  let navigate = useNavigate();
+
+  let handleBack = () => {
+    navigate(-1);
+  };
+
+  let dispatch = useDispatch();
+
+  let handleSubmit = () => {
+    // submit form logic here
+    dispatch(updateCompanyData(form));
+  };
 
   return (
     <div className="ecp-root">
@@ -30,12 +46,12 @@ export default function EditCompanyProfile() {
         {/* HEADER */}
         <div className="ecp-header">
           <div>
-            <span className="back-link">← Back To Overview</span>
+            <span className="back-link" onClick={handleBack}>
+              ← Back To Overview
+            </span>
             <h1>Edit Company Profile</h1>
             <p>Update your company information</p>
           </div>
-
-          <div className="profile-icon">👤</div>
         </div>
 
         {/* FORM CARD */}
@@ -68,11 +84,7 @@ export default function EditCompanyProfile() {
           <div className="two-col">
             <div className="form-group">
               <label>City</label>
-              <input
-                name="city"
-                value={form.city}
-                onChange={handleChange}
-              />
+              <input name="city" value={form.city} onChange={handleChange} />
             </div>
 
             <div className="form-group">
@@ -97,11 +109,7 @@ export default function EditCompanyProfile() {
 
             <div className="form-group">
               <label>Contact Email</label>
-              <input
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-              />
+              <input name="contactEmail" value={form.contactEmail} onChange={handleChange} />
             </div>
           </div>
         </div>
@@ -110,9 +118,9 @@ export default function EditCompanyProfile() {
         <div className="about-card">
           <label>About The Company</label>
           <textarea
-            name="about"
+            name="aboutCompany"
             placeholder="Brief description of what your company does..."
-            value={form.about}
+            value={form.aboutCompany}
             onChange={handleChange}
           />
         </div>
@@ -120,27 +128,26 @@ export default function EditCompanyProfile() {
         {/* ACTIONS */}
         <div className="form-actions">
           <button
-  className="primary-btn"
-  onClick={() => {
-    setShowSuccess(true);
-    setTimeout(() => setShowSuccess(false), 2500);
-  }}
->
-  Save Changes
-</button>
+            className="primary-btn"
+            onClick={() => {
+              setShowSuccess(true);
+              setTimeout(() => setShowSuccess(false), 2500);
+              handleSubmit();
+            }}
+          >
+            Save Changes
+          </button>
 
           <button className="secondary-btn">Cancel</button>
         </div>
       </div>
 
-
       {showSuccess && (
-  <div className="profile-success-toast">
-    <strong>Profile Updated</strong>
-    <p>Your company profile has been saved successfully</p>
-  </div>
-)}
-
+        <div className="profile-success-toast">
+          <strong>Profile Updated</strong>
+          <p>Your company profile has been saved successfully</p>
+        </div>
+      )}
     </div>
   );
 }

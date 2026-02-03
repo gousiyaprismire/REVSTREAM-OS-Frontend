@@ -36,7 +36,9 @@ body,
   color: #9aa4b2;
   margin-bottom: 24px;
 }
-
+.escrow-button {
+  color: black;
+}
 /* ================= CARD GRID ================= */
 .card-grid {
   display: grid;

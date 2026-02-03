@@ -1,10 +1,16 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import "./Addaddress.css";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import Background from "../background/Background";
+import { useDispatch, useSelector } from "react-redux";
+import { addAddressData } from "../redux/thunk/authThunk";
 
 export default function AddAddress() {
   let navigate = useNavigate();
+  let { state } = useLocation();
+  let userId = useSelector((state) => state.auth.userId);
+  // console.log(userId);
+  // console.log(state);
   const [addressData, setAddressData] = useState({
     building: "",
     street: "",
@@ -12,7 +18,6 @@ export default function AddAddress() {
     district: "",
     pinCode: "",
     country: "",
-    agree: false,
   });
 
   // handle input change
@@ -25,25 +30,51 @@ export default function AddAddress() {
     });
   };
 
-  // handle submit
+  const [errors, setErrors] = useState({});
+
+  let dispatch = useDispatch();
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!addressData.agree) {
-      alert("Please agree to the Terms and Agreement");
-      return;
+    let newErrors = {};
+
+    if (!addressData.building.trim())
+      newErrors.building = "Building is mandatory";
+    if (!addressData.street.trim()) newErrors.street = "Street is mandatory";
+    if (!addressData.city.trim()) newErrors.city = "City is mandatory";
+    if (!addressData.district.trim())
+      newErrors.district = "District is mandatory";
+    if (!addressData.pinCode.trim())
+      newErrors.pinCode = "Pin Code is mandatory";
+    if (!addressData.country.trim()) newErrors.country = "Country is mandatory";
+
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
+    else {
+      console.log("Address Submitted:", addressData);
+      const payload = {
+        buildingNameFloor: addressData.building,
+        streetNameLaneRoadNo: addressData.street,
+        cityTown: addressData.city,
+        district: addressData.district,
+        pinCode: addressData.pinCode,
+        country: addressData.country,
+        user: {
+          id: userId, // ✅ REQUIRED by backend
+        },
+      };
+
+      dispatch(addAddressData({ payload, userId }));
+      navigate("/app");
     }
-
-    navigate("/app");
-
-    console.log("Address Submitted:", addressData);
-
-    // API call can be added here
   };
 
-  let addAddressData = () => {
+  let addAddressDataForm = () => {
     return (
       <form className="address-card" onSubmit={handleSubmit}>
+        {errors.building && <p className="error">{errors.building}</p>}
+
         <input
           type="text"
           placeholder="Building Name / Floor"
@@ -51,6 +82,7 @@ export default function AddAddress() {
           value={addressData.building}
           onChange={handleChange}
         />
+        {errors.street && <p className="error">{errors.street}</p>}
 
         <input
           type="text"
@@ -59,6 +91,7 @@ export default function AddAddress() {
           value={addressData.street}
           onChange={handleChange}
         />
+        {errors.city && <p className="error">{errors.city}</p>}
 
         <input
           type="text"
@@ -67,6 +100,7 @@ export default function AddAddress() {
           value={addressData.city}
           onChange={handleChange}
         />
+        {errors.district && <p className="error">{errors.district}</p>}
 
         <input
           type="text"
@@ -75,6 +109,7 @@ export default function AddAddress() {
           value={addressData.district}
           onChange={handleChange}
         />
+        {errors.pinCode && <p className="error">{errors.pinCode}</p>}
 
         <input
           type="text"
@@ -83,6 +118,7 @@ export default function AddAddress() {
           value={addressData.pinCode}
           onChange={handleChange}
         />
+        {errors.country && <p className="error">{errors.country}</p>}
 
         <select
           name="country"
@@ -102,21 +138,11 @@ export default function AddAddress() {
           </NavLink>
         </p>
 
-        <div className="terms">
-          <input
-            type="checkbox"
-            name="agree"
-            checked={addressData.agree}
-            onChange={handleChange}
-          />
-          <label>I agree to the Terms and Web Note Device Agreement</label>
-        </div>
-
         <button type="submit" className="register-btn">
           Register
         </button>
       </form>
     );
   };
-  return <Background data={addAddressData} heading_data={"Add Address"} />;
+  return <Background data={addAddressDataForm} heading_data={"Add Address"} />;
 }

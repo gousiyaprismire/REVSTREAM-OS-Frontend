@@ -102,11 +102,7 @@
 
 /* Task List Container */
 .display_task {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
+  /* gap: 15px; */
   border: 0.5px solid rgb(91, 101, 120);
   height: 100%;
   border-radius: 20px;
@@ -199,4 +195,46 @@
 
 .green {
   background: linear-gradient(90deg, #4cd964, #7df5a5);
+}
+.imageRight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 30px; /* move both images down a bit */
+  gap: 50px;
+}
+
+/* IMAGE 1 (no box, just image) */
+.imgOne {
+  width: 320px;
+  max-width: 100%;
+  padding-top: 50px;
+  height: 340px;
+  animation: floatUpDown 3s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes floatUpDown {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideSide {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(15px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }

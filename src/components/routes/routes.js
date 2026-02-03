@@ -5,7 +5,6 @@ import LostPassword from "./../login/lostPassword/LostPassword";
 import NewPassword from "../login/newPassword/NewPassword";
 import Registration from "../Registration/Register";
 import AddAddress from "../Registration/Addaddress";
-import CompanyReady from "../Registration/CompanyReady";
 import TaskForm from "../dashboard/taskForm/TaskForm";
 import Dashboard from "../dashboard/Dashboard";
 import SplashScreen from "./../splashScreen/SplashScreen";
@@ -40,7 +39,7 @@ import AccessSecurityControl from "./../AdminScreens/AccessSecurityControl";
 import AdminTaskControl from "./../AdminScreens/AdminTaskControl";
 import CompanyManagement from "./../AdminScreens/CompanyManagement";
 import ContentConfigControl from "./../AdminScreens/ContentConfigControl";
-import DisputeMisuseControl from "./../AdminScreens/DisputeMisuseControl";
+
 import PaymentControl from "./../AdminScreens/PaymentControl";
 import SuperAdminDashboard from "./../AdminScreens/SuperAdminDashboard";
 import MyWallet from "../dashboard/wallet/MyWallet";
@@ -48,6 +47,12 @@ import LiveEarnings from "./../dashboard/wallet/liveearnings/LiveEarnings";
 import PaymentMethods from "./../dashboard/wallet/card and bank/PaymentMethods";
 import WithdrawAmount from "./../dashboard/wallet/liveearnings/WithdrawAmount";
 import CompanyProfile from "../profile/CompanyProfile";
+import ReportSecurityConcern from "../QuickActionSettings/ReportSecurityConcern";
+import PaymentPayoutHelp from "../QuickActionSettings/PaymentPayoutHelp";
+import EscrowPaymentSafety from "../QuickActionSettings/EscrowPaymentSafety";
+import PaymentReleaseDelays from "../QuickActionSettings/PaymentReleaseDelays";
+import WithdrawalsPayoutIssues from "../QuickActionSettings/WithdrawalsPayoutIssues";
+import EditCompanyProfile from "../profile/EditCompanyProfile";
 
 let routes = createBrowserRouter([
   {
@@ -78,10 +83,7 @@ let routes = createBrowserRouter([
         path: "addAddress",
         element: <AddAddress />,
       },
-      {
-        path: "companyReady",
-        element: <CompanyReady />,
-      },
+
       {
         path: "dashboardLayout",
         element: <DashboardLayout />,
@@ -196,6 +198,15 @@ let routes = createBrowserRouter([
             path: "raiseSupportTicket",
             element: <RaiseSupportTicket />,
           },
+          {
+            path: "concernRequest",
+            element: <ReportSecurityConcern />,
+          },
+
+          {
+            path: "paymentPayoutHelp",
+            element: <PaymentPayoutHelp />,
+          },
           // ! Admin Screens
 
           {
@@ -214,10 +225,7 @@ let routes = createBrowserRouter([
             path: "contentConfigControl",
             element: <ContentConfigControl />,
           },
-          {
-            path: "disputeMisuseControl",
-            element: <DisputeMisuseControl />,
-          },
+
           {
             path: "paymentControl",
             element: <PaymentControl />,
@@ -225,6 +233,18 @@ let routes = createBrowserRouter([
           {
             path: "superAdminDashboard",
             element: <SuperAdminDashboard />,
+          },
+          {
+            path: "escrow-payment-safety",
+            element: <EscrowPaymentSafety />,
+          },
+          {
+            path: "payment-release-delays",
+            element: <PaymentReleaseDelays />,
+          },
+          {
+            path: "withdrawals-payout-issues",
+            element: <WithdrawalsPayoutIssues />,
           },
           // ! Wallet Screens
           {
@@ -239,6 +259,7 @@ let routes = createBrowserRouter([
             path: "paymentMethods",
             element: <PaymentMethods />,
           },
+
           {
             path: "withdraw",
             element: <WithdrawAmount />,
@@ -247,6 +268,10 @@ let routes = createBrowserRouter([
           // ! Profile
 
           { path: "profile", element: <CompanyProfile /> },
+          {
+            path: "edit-company-profile",
+            element: <EditCompanyProfile />,
+          },
         ],
       },
     ],

@@ -1,33 +1,12 @@
-// import { createUser, loginData, sendEmailData } from "../thunk/authThunk";
-// import { createSlice } from "@reduxjs/toolkit";
-
-// const authSlice = createSlice({
-//   name: "authSlice",
-//   initialState: {
-//     userData: [],
-//     sentEmail: false,
-//   },
-//   reducers: {},
-//   extraReducers: (builder) => {
-//     builder
-//       .addCase(createUser.fulfilled, (state, action) => {
-//         // state.userData.push(action.payload);
-//         console.log(action);
-//       })
-//       .addCase(sendEmailData.fulfilled, (state, action) => {
-//         // state.sentEmail = true;
-//         console.log(action);
-//       })
-//       .addCase(loginData.fulfilled, (state, action) => {
-//         console.log(action);
-//       });
-//   },
-// });
-
-// export default authSlice.reducer;
-
 import { createSlice } from "@reduxjs/toolkit";
-import { createUser, loginData, sendEmailData } from "../thunk/authThunk";
+import {
+  addAddressData,
+  createUser,
+  getUserData,
+  loginData,
+  sendEmailData,
+  updateCompanyData,
+} from "../thunk/authThunk";
 
 const initialState = {
   user: null,
@@ -35,6 +14,9 @@ const initialState = {
   sentEmail: false,
   loading: false,
   error: null,
+  message: null,
+  userId: null,
+  userData: null,
 };
 
 const authSlice = createSlice({
@@ -60,15 +42,60 @@ const authSlice = createSlice({
         state.error = null;
       })
       .addCase(createUser.fulfilled, (state, action) => {
-        console.log(action);
         state.loading = false;
         state.user = action.payload;
+        state.message = action.payload.message;
+        state.userId = action.payload.registrationId;
+        console.log(action.payload.registrationId);
       })
       .addCase(createUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
 
+      .addCase(addAddressData.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(addAddressData.fulfilled, (state, action) => {
+        state.loading = false;
+        // state.userData = action.payload;
+        console.log(action);
+      })
+      .addCase(addAddressData.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      // ===== GET USER DATA =====
+      .addCase(getUserData.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getUserData.fulfilled, (state, action) => {
+        state.loading = false;
+        state.userData = action.payload;
+        console.log(action);
+      })
+      .addCase(getUserData.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      // update company profile
+      .addCase(updateCompanyData.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateCompanyData.fulfilled, (state, action) => {
+        state.loading = false;
+        state.userData = action.payload;
+        console.log(action);
+      })
+      .addCase(updateCompanyData.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
       /* SEND EMAIL */
       .addCase(sendEmailData.pending, (state) => {
         state.loading = true;

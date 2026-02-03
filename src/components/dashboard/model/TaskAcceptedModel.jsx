@@ -19,7 +19,7 @@ const TaskAcceptedModal = ({ task, onClose }) => {
           {task.title} <span>(${task.price.toLocaleString()})</span>
         </h2>
 
-        <p className={Style.modal_task_id}>( Task ID : #0002692347 )</p>
+        <p className={Style.modal_task_id}>( Task ID : {task.id} )</p>
 
         <p className={Style.success_note}>
           You are now responsible for this task.

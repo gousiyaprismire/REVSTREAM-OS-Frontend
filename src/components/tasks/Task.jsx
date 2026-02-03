@@ -3,20 +3,32 @@ import "./Task.css";
 
 // Utility function to calculate days left
 const getDaysLeft = (dueDate) => {
-  if (!dueDate) return 0;
+  if (!dueDate) return "—";
 
   const today = new Date();
   const due = new Date(dueDate);
 
-  // Remove time to avoid timezone issues
   today.setHours(0, 0, 0, 0);
   due.setHours(0, 0, 0, 0);
 
   const diffTime = due - today;
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-  // Prevent negative values
-  return diffDays < 0 ? 0 : diffDays;
+  if (diffDays < 0) return "Overdue";
+  if (diffDays === 0) return "Today";
+  return `${diffDays} day${diffDays > 1 ? "s" : ""} left`;
+};
+
+const formatDate = (dateString) => {
+  if (!dateString) return "—";
+
+  const date = new Date(dateString);
+
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = String(date.getFullYear()).slice(-2);
+
+  return `${day}-${month}-${year}`;
 };
 
 const Task = ({ tasks = [], action, path }) => {
@@ -29,7 +41,7 @@ const Task = ({ tasks = [], action, path }) => {
           <div className="task-card" key={task.id}>
             <div className="task-top">
               <span>Task ID : #{task.id}</span>
-              <span>{task.time || "—"}</span>
+              <span>Created At: {formatDate(task.createdAt)}</span>
             </div>
 
             <h3>
@@ -44,9 +56,12 @@ const Task = ({ tasks = [], action, path }) => {
 
             <div className="task-bottom">
               <div className="meta">
-                Urgency :
+                Urgency:{" "}
                 <span className="high">{task.urgency || "Normal"}</span>
-                <span> ⏱ {task.duration || "N/A"}</span>
+                <span>
+                  {" "}
+                  ⏱ {task.dueDate ? getDaysLeft(task.dueDate) : "N/A"}
+                </span>
               </div>
 
               <button className="action-btn">
@@ -61,6 +76,5 @@ const Task = ({ tasks = [], action, path }) => {
     </article>
   );
 };
-
 
 export default Task;

@@ -3,12 +3,12 @@
   flex-direction: column;
   justify-content: space-evenly;
   height: 98vh;
-  overflow-y: scroll; /* ✅ scroll only inside form */
+  overflow-y: scroll; 
   padding-right: 10px;
   padding: 20px;
-  /* 🔥 Hide scrollbar - Chrome, Edge, Safari */
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE */
+
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
 }
 
 .task_form form::-webkit-scrollbar {
@@ -58,7 +58,7 @@
   text-align: center;
 }
 
-/* 🔽 Drag & Drop Upload */
+
 .drop_zone {
   border: 2px dashed #555;
   padding: 30px;
@@ -130,4 +130,16 @@
   font-size: 20px;
   display: flex;
   gap: 30px;
+}
+
+
+.error {
+  color: #e53935;
+  font-size: 13px;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.inputError {
+  border: 1px solid #e53935 !important;
 }

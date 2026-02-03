@@ -4,14 +4,6 @@ import "./CompanyManagement.css";
 export default function CompanyManagement() {
   const [companies, setCompanies] = useState([
     {
-      name: "Tech Solutions Inc.",
-      email: "contact@techsolutions.com",
-      signup: "Jan 15, 2026",
-      tasks: 60,
-      risk: "LOW RISK",
-      status: "Pending",
-    },
-    {
       name: "Digital Marketing Pro",
       email: "info@digitalmarketing.com",
       signup: "Jan 10, 2026",
@@ -53,9 +45,9 @@ export default function CompanyManagement() {
 
   const stats = {
     total: companies.length,
-    pending: companies.filter(c => c.status === "Pending").length,
-    active: companies.filter(c => c.status === "Active").length,
-    blocked: companies.filter(c => c.status === "Blocked").length,
+
+    active: companies.filter((c) => c.status === "Active").length,
+    blocked: companies.filter((c) => c.status === "Blocked").length,
   };
 
   return (
@@ -66,7 +58,8 @@ export default function CompanyManagement() {
           <div>
             <h2>Company Management</h2>
             <p className="subtitle">
-              Approve / reject companies, view profiles, and block risky businesses
+              Approve / reject companies, view profiles, and block risky
+              businesses
             </p>
           </div>
           <div className="profile-icon">👤</div>
@@ -74,10 +67,16 @@ export default function CompanyManagement() {
 
         {/* STATS */}
         <div className="stats-grid">
-          <div className="stat-card">Total Companies <span>{stats.total}</span></div>
-          <div className="stat-card yellow">Pending <span>{stats.pending}</span></div>
-          <div className="stat-card green">Active <span>{stats.active}</span></div>
-          <div className="stat-card red">Blocked <span>{stats.blocked}</span></div>
+          <div className="stat-card">
+            Total Companies <span>{stats.total}</span>
+          </div>
+
+          <div className="stat-card green">
+            Active <span>{stats.active}</span>
+          </div>
+          <div className="stat-card red">
+            Blocked <span>{stats.blocked}</span>
+          </div>
         </div>
 
         {/* LIST */}
@@ -94,25 +93,21 @@ export default function CompanyManagement() {
                 <p>{c.email}</p>
                 <p>Signup Date: {c.signup}</p>
                 <p>Total Tasks: {c.tasks}</p>
-                <p className={`risk ${c.risk === "HIGH RISK" ? "high" : "low"}`}>
+                <p
+                  className={`risk ${c.risk === "HIGH RISK" ? "high" : "low"}`}
+                >
                   Risk Assessment: {c.risk}
                 </p>
               </div>
 
               <div className="company-actions">
-                {c.status === "Pending" && (
-                  <>
-                    <button className="btn green" onClick={() => updateStatus(i, "Active")}>Approve</button>
-                    <button className="btn red" onClick={() => updateStatus(i, "Blocked")}>Reject</button>
-                  </>
-                )}
-
-                {c.status === "Active" && (
-                  <button className="btn orange" onClick={() => updateStatus(i, "Blocked")}>Suspend</button>
-                )}
-
                 {c.status !== "Blocked" && (
-                  <button className="btn red" onClick={() => updateStatus(i, "Blocked")}>Block</button>
+                  <button
+                    className="btn red"
+                    onClick={() => updateStatus(i, "Blocked")}
+                  >
+                    Block
+                  </button>
                 )}
 
                 <button className="btn gray">View Profile</button>

@@ -6,9 +6,10 @@ import { useNavigate } from "react-router-dom";
 
 const TaskForm = () => {
   let token = useSelector((state) => state.auth.token);
-  console.log(token);
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
+  const [category, setCategory] = useState("");
+  const [subType, setSubType] = useState("");
 
   const [taskDetails, setTaskDetails] = useState({
     title: "",
@@ -73,7 +74,7 @@ const TaskForm = () => {
     }));
   };
 
-  let navigate = useNavigate()
+  let navigate = useNavigate();
   /* ✅ Submit */
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -87,6 +88,9 @@ const TaskForm = () => {
       price: Number(taskDetails.price),
       skills: taskDetails.skills,
       token: token,
+      category: category,
+      subType: subType,
+      url: taskDetails.url,
       // ✅ Important Fix: Send file names only (Backend accepts List<String>)
       attachments: taskDetails.attachments.map((file) => file.name),
     };
@@ -94,7 +98,7 @@ const TaskForm = () => {
     console.log("✅ Sending to backend:", finalTask);
 
     dispatch(addTaskData(finalTask));
-    navigate("/app/dashboardLayout/myWallet")
+    navigate("/app/dashboardLayout/myWallet");
     // ✅ Reset form after submit
     setTaskDetails({
       title: "",
@@ -109,7 +113,75 @@ const TaskForm = () => {
 
     setSkillInput("");
   };
+  const FEATURE_OPTIONS = {
+    BUG_FIXES: [
+      "Sub-selections (checkbox / radio)",
+      "Login / Signup issue",
+      "API error / failure",
+      "Payment gateway issue",
+      "Database / query issue",
+      "Performance / slow loading",
+      "UI broken after deployment",
+      "Server / hosting issue",
+      "Third-party integration bug",
+      "Build / deployment error",
+      "Security vulnerability fix",
+    ],
 
+    SMALL_FEATURES: [
+      "Add new field / form input",
+      "Field validation logic",
+      "CRUD operation",
+      "Export (Excel / PDF / CSV)",
+      "Filters / search",
+      "Notification (Email / SMS / In-app)",
+      "Role-based permission update",
+      "Minor workflow change",
+      "API enhancement",
+      "Admin option add",
+    ],
+
+    UI_UX: [
+      "UI Fixes (Alignment / responsiveness)",
+      "UI Design (Figma / new screen)",
+      "UX Improvement",
+    ],
+
+    MODULE_DEVELOPMENT: [
+      "Authentication module",
+      "User management module",
+      "Admin panel module",
+      "Payment module",
+      "Notification module",
+      "Analytics / reports module",
+      "Chat / messaging module",
+      "File upload / management",
+      "Role & permission module",
+    ],
+
+    WEBSITE_DEVELOPMENT: ["Landing page", "Business website", "Custom website"],
+
+    APP_DEVELOPMENT: [
+      "Small app fixes",
+      "MVP app development",
+      "Full app development",
+    ],
+
+    SUPPORT_MAINTENANCE: [
+      "Monthly bug support",
+      "Performance optimization",
+      "Security patches",
+      "Version upgrades",
+    ],
+
+    OTHER: [
+      "Internal tools",
+      "Automation scripts",
+      "Data migration",
+      "API documentation",
+      "DevOps setup",
+    ],
+  };
   return (
     <section className={Style.task_form}>
       <form onSubmit={handleSubmit}>
@@ -251,6 +323,49 @@ const TaskForm = () => {
             placeholder="Enter the note"
           />
         </aside>
+        {/* ✅ Task Category */}
+        <aside>
+          <label>Task Category</label>
+          <select
+            value={category}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              setSubType("");
+            }}
+            className={Style.dropdown}
+            required
+          >
+            <option value="">Select Category</option>
+            <option value="BUG_FIXES">Bug Fixes</option>
+            <option value="SMALL_FEATURES">Small Features</option>
+            <option value="UI_UX">UI & UX</option>
+            <option value="MODULE_DEVELOPMENT">Module Development</option>
+            <option value="WEBSITE_DEVELOPMENT">Website Development</option>
+            <option value="APP_DEVELOPMENT">App Development</option>
+            <option value="SUPPORT_MAINTENANCE">Support & Maintenance</option>
+            <option value="OTHER">Other (Custom Work)</option>
+          </select>
+        </aside>
+
+        {/* ✅ Sub Selection */}
+        {category && (
+          <aside>
+            <label>Feature Type</label>
+            <select
+              value={subType}
+              onChange={(e) => setSubType(e.target.value)}
+              className={Style.dropdown}
+              required
+            >
+              <option value="">Select Feature</option>
+              {FEATURE_OPTIONS[category].map((item, i) => (
+                <option key={i} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </aside>
+        )}
         {/* ✅ Note */}
         <aside>
           <label>Note</label>

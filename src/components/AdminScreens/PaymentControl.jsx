@@ -54,9 +54,7 @@ export default function PaymentControl() {
         <div className="payment-header">
           <div>
             <h2>Payment Control</h2>
-            <p className="subtitle">
-              Payment Escrow Status & Approvals
-            </p>
+            <p className="subtitle">Payment Escrow Status & Approvals</p>
           </div>
           <div className="profile-icon">👤</div>
         </div>
@@ -124,10 +122,7 @@ export default function PaymentControl() {
               resolved within 7 business days.
             </div>
 
-            <button className="export-btn">Export Report</button>
-            <button className="secondary-btn">
-              View All Transactions
-            </button>
+            <button className="secondary-btn">View All Transactions</button>
           </div>
         </div>
       </main>

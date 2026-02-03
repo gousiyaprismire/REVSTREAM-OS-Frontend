@@ -5,11 +5,13 @@ import TaskAcceptedModal from "../model/TaskAcceptedModel";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const DisplaySingleTask = () => {
-  const [showAcceptModal, setShowAcceptModal] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const { state } = useLocation();
   const navigate = useNavigate();
+  let navigateBack = () => {
+    navigate(-1);
+  };
 
   // 🚑 Prevent crash if page refreshes
   if (!state) {
@@ -21,6 +23,7 @@ const DisplaySingleTask = () => {
   }
 
   const taskData = state;
+  console.log(taskData);
 
   const deliverables = [
     "Technical design document",
@@ -30,7 +33,6 @@ const DisplaySingleTask = () => {
   ];
 
   const handleAcceptTask = () => {
-    setShowAcceptModal(false);
     setShowSuccessModal(true);
   };
 
@@ -38,7 +40,9 @@ const DisplaySingleTask = () => {
     <>
       <section className={Style.task_details_wrapper}>
         <div className={Style.task_card}>
-          <h4 className={Style.back}>← Task Details</h4>
+          <h4 className={Style.back} onClick={navigateBack}>
+            ← Task Details
+          </h4>
 
           <h2>
             {taskData.title}
@@ -52,7 +56,22 @@ const DisplaySingleTask = () => {
           </div>
 
           <h3>Primary Objective</h3>
-          <p>{taskData.desc}</p>
+          <p>{taskData.description}</p>
+
+          <h3>Attachments</h3>
+          <ul>
+            {taskData.attachments && taskData.attachments.length > 0 ? (
+              taskData.attachments.map((attachment, i) => (
+                <li key={i}>
+                  <a href={attachment.url} target="_blank" rel="noreferrer">
+                    {attachment.name}
+                  </a>
+                </li>
+              ))
+            ) : (
+              <li>No attachments provided.</li>
+            )}
+          </ul>
 
           <h3>Deliverables</h3>
           <ul>
@@ -62,10 +81,9 @@ const DisplaySingleTask = () => {
           </ul>
 
           <div className={Style.action_row}>
-            <button className={Style.ghost}>Save For Later</button>
             <button
               className={Style.primary}
-              onClick={() => setShowAcceptModal(true)}
+              onClick={() => setShowSuccessModal(true)}
             >
               Accept Now
             </button>
@@ -78,7 +96,7 @@ const DisplaySingleTask = () => {
             <p>
               <strong>Deadline</strong>
               <br />
-              {taskData.duration || "N/A"}
+              {taskData.dueDate || "N/A"}
             </p>
           </div>
 
@@ -86,22 +104,8 @@ const DisplaySingleTask = () => {
             <h4>📝 Note</h4>
             <p>{taskData.note || "No notes provided."}</p>
           </div>
-
-          <div className={Style.info_card}>
-            <h4>Ask Questions</h4>
-            <textarea placeholder="Enter your queries here..." />
-            <button className={`${Style.primary} ${Style.full}`}>Submit</button>
-          </div>
         </div>
       </section>
-
-      {showAcceptModal && (
-        <AcceptTaskModal
-          task={taskData}
-          onClose={() => setShowAcceptModal(false)}
-          onAccept={handleAcceptTask}
-        />
-      )}
 
       {showSuccessModal && (
         <TaskAcceptedModal

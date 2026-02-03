@@ -8,6 +8,7 @@ import {
   FiCreditCard,
   FiActivity,
 } from "react-icons/fi";
+import { saveNotificationSettings } from "../redux/apiCalls/apiCalls";
 
 /* ---------- STORAGE KEY ---------- */
 const STORAGE_KEY = "revstream_notification_settings";
@@ -42,8 +43,30 @@ const defaultSettings = {
 const NotificationsSettings = () => {
   const navigate = useNavigate();
 
+  let buttonStyle = {
+    padding: "10px 20px",
+    backgroundColor: "#2563eb",
+    color: "white",
+    border: "none",
+    borderRadius: "5px",
+    cursor: "pointer",
+    width: "50%",
+    marginLeft: "200px",
+    borderRadius: "20px",
+    fontSize: "20px",
+    fontWeight: "bold",
+  };
   /* ---------- STATE ---------- */
   const [settings, setSettings] = useState(defaultSettings);
+
+  let handleClick = async () => {
+    let response = await saveNotificationSettings(settings);
+    if (response.status === 200) {
+      alert("Settings saved successfully");
+    } else {
+      alert("Failed to save settings");
+    }
+  };
 
   /* ---------- LOAD FROM STORAGE ---------- */
   useEffect(() => {
@@ -77,17 +100,18 @@ const NotificationsSettings = () => {
   return (
     <div className="noti-page-scroll">
       <div className="noti-wrapper">
-
         {/* HEADER */}
         <section className="noti-header">
           <div className="noti-header-row">
-            <span className="noti-back" onClick={() => navigate(-1)}>‹</span>
+            <span className="noti-back" onClick={() => navigate(-1)}>
+              ‹
+            </span>
             <h1>Notifications</h1>
           </div>
 
           <p>
-            Stay informed without distractions. Fine-tune how and when
-            REVSTREAM communicates with you.
+            Stay informed without distractions. Fine-tune how and when REVSTREAM
+            communicates with you.
           </p>
         </section>
 
@@ -133,8 +157,8 @@ const NotificationsSettings = () => {
                 {f === "realtime"
                   ? "Real-time"
                   : f === "hourly"
-                  ? "Hourly digest"
-                  : "Daily summary"}
+                    ? "Hourly digest"
+                    : "Daily summary"}
               </button>
             ))}
           </div>
@@ -155,9 +179,7 @@ const NotificationsSettings = () => {
               <input
                 type="checkbox"
                 checked={settings.dndEnabled}
-                onChange={() =>
-                  update("dndEnabled", !settings.dndEnabled)
-                }
+                onChange={() => update("dndEnabled", !settings.dndEnabled)}
               />
               <span />
             </label>
@@ -170,9 +192,7 @@ const NotificationsSettings = () => {
                 <input
                   type="time"
                   value={settings.dndFrom}
-                  onChange={(e) =>
-                    update("dndFrom", e.target.value)
-                  }
+                  onChange={(e) => update("dndFrom", e.target.value)}
                 />
               </div>
 
@@ -181,9 +201,7 @@ const NotificationsSettings = () => {
                 <input
                   type="time"
                   value={settings.dndTo}
-                  onChange={(e) =>
-                    update("dndTo", e.target.value)
-                  }
+                  onChange={(e) => update("dndTo", e.target.value)}
                 />
               </div>
 
@@ -230,9 +248,7 @@ const NotificationsSettings = () => {
               <input
                 type="checkbox"
                 checked={settings.security.newDevice}
-                onChange={() =>
-                  toggleNested("security", "newDevice")
-                }
+                onChange={() => toggleNested("security", "newDevice")}
               />
               <span />
             </label>
@@ -244,9 +260,7 @@ const NotificationsSettings = () => {
               <input
                 type="checkbox"
                 checked={settings.security.authChanges}
-                onChange={() =>
-                  toggleNested("security", "authChanges")
-                }
+                onChange={() => toggleNested("security", "authChanges")}
               />
               <span />
             </label>
@@ -265,9 +279,7 @@ const NotificationsSettings = () => {
               <input
                 type="checkbox"
                 checked={settings.billing.invoices}
-                onChange={() =>
-                  toggleNested("billing", "invoices")
-                }
+                onChange={() => toggleNested("billing", "invoices")}
               />
               <span />
             </label>
@@ -279,9 +291,7 @@ const NotificationsSettings = () => {
               <input
                 type="checkbox"
                 checked={settings.billing.failedCharges}
-                onChange={() =>
-                  toggleNested("billing", "failedCharges")
-                }
+                onChange={() => toggleNested("billing", "failedCharges")}
               />
               <span />
             </label>
@@ -300,9 +310,7 @@ const NotificationsSettings = () => {
               <input
                 type="checkbox"
                 checked={settings.project.taskAssigned}
-                onChange={() =>
-                  toggleNested("project", "taskAssigned")
-                }
+                onChange={() => toggleNested("project", "taskAssigned")}
               />
               <span />
             </label>
@@ -314,15 +322,15 @@ const NotificationsSettings = () => {
               <input
                 type="checkbox"
                 checked={settings.project.taskCompleted}
-                onChange={() =>
-                  toggleNested("project", "taskCompleted")
-                }
+                onChange={() => toggleNested("project", "taskCompleted")}
               />
               <span />
             </label>
           </div>
         </section>
-
+        <button style={buttonStyle} onClick={handleClick}>
+          Save
+        </button>
       </div>
     </div>
   );

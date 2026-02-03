@@ -67,9 +67,16 @@ export default function QuickActions() {
               Raise a Ticket
             </NavLink>
           </div>
-          <div className="qa-card">Report a Problem</div>
-          <div className="qa-card">Payment Help</div>
-          <div className="qa-card">Account Help</div>
+          <div className="qa-card">
+            <NavLink to="/app/DashboardLayout/concernRequest">
+              Report a Security Concern
+            </NavLink>
+          </div>
+          <div className="qa-card">
+            <NavLink to="/app/DashboardLayout/paymentPayoutHelp">
+              Payment & Payout Help
+            </NavLink>
+          </div>
         </div>
 
         {/* SUPPORT TICKETS */}
@@ -103,7 +110,15 @@ export default function QuickActions() {
                 Can't find the answer you’re looking for? Send us an email and
                 we’ll get back to you.
               </p>
-              <button className="faq-btn">Send Email</button>
+              <button
+                className="faq-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  window.location.href = "mailto:support@jenizo.in";
+                }}
+              >
+                Send Email
+              </button>
             </div>
           </div>
 
@@ -121,8 +136,7 @@ export default function QuickActions() {
         {/* CONTACT */}
         <div className="contact-box">
           <h4>Contact Information</h4>
-          <p>Email: support@example.com</p>
-          <p>Phone: +91 98765 43210</p>
+          <p>Email: support@jenizo.com</p>
         </div>
       </main>
     </div>

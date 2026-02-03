@@ -231,9 +231,9 @@ const ComplianceGovernance = () => {
               <h4>⚠ Important Note</h4>
               <p>
                 REVSTREAM does not claim ISO certifications, SOC 2 audit
-                completion, or other third-party certifications unless officially
-                verified. We believe in honest communication about our security
-                posture.
+                completion, or other third-party certifications unless
+                officially verified. We believe in honest communication about
+                our security posture.
               </p>
             </div>
           </div>
@@ -315,9 +315,7 @@ const ComplianceGovernance = () => {
           <p>
             REVSTREAM provides enterprise-grade governance suitable for MNCs
             through robust NDA enforcement, comprehensive audit trails, granular
-            access controls, and alignment with industry-standard frameworks. We
-            maintain transparency about our capabilities and continuously
-            improve our security posture.
+            access controls, and alignment with industry-standard frameworks.
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./ReportSecurityConcern.css";
+import { concernsApi } from "../redux/apiCalls/apiCalls";
 
 export default function ReportSecurityConcern() {
   const [form, setForm] = useState({
@@ -31,16 +32,24 @@ export default function ReportSecurityConcern() {
     if (!form.category || !form.description || !form.email) {
       alert("Please fill all required fields");
       return;
+    } else {
+      (async () => {
+        try {
+          let response = await concernsApi(form);
+          console.log(response);
+          setShowSuccess(true); // ✅ SHOW SUCCESS POPUP
+        } catch (err) {
+          console.log(err);
+          alert("Error submitting report. Please try again.");
+        }
+      })();
     }
 
     // ✅ SHOW SUCCESS POPUP
-    setShowSuccess(true);
   };
 
   return (
     <div className="security-root">
-      <div className="sidebar-spacer" />
-
       <main className="security-main">
         <div className="security-card">
           <div className="security-header">
@@ -160,19 +169,14 @@ export default function ReportSecurityConcern() {
       {showSuccess && (
         <div className="modal-overlay">
           <div className="success-modal">
-            <span
-              className="close-modal"
-              onClick={() => setShowSuccess(false)}
-            >
+            <span className="close-modal" onClick={() => setShowSuccess(false)}>
               ✕
             </span>
 
             <div className="success-icon">✔</div>
 
             <h3>Report Submitted Successfully</h3>
-            <p className="success-text">
-              Will respond within 24 hours
-            </p>
+            <p className="success-text">Will respond within 24 hours</p>
           </div>
         </div>
       )}

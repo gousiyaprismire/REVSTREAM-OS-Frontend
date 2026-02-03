@@ -8,8 +8,7 @@ import { taskData } from "../redux/thunk/taskThunk";
 import NoDataFound from "../nodataFound/NoDataFound";
 
 const Dashboard = () => {
-  const tasks = useSelector((state) => state.taskSlice.tasks.data);
-  console.log(tasks);
+  const tasks = useSelector((state) => state.taskSlice.tasks.content);
   let dispatch = useDispatch();
   useEffect(() => {
     dispatch(taskData());
@@ -66,6 +65,13 @@ const Dashboard = () => {
               <NoDataFound />
             )}
           </div>
+        </div>
+
+        <div className={Style.imageRight}>
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/6818/6818204.png"
+            className={Style.imgOne}
+          />
         </div>
       </aside>
     </section>

@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import "./Register.css";
 import { NavLink, useNavigate } from "react-router-dom";
 import Background from "../background/Background";
-import { useDispatch } from "react-redux";
 import { createUser } from "../redux/thunk/authThunk";
+import { useDispatch } from "react-redux";
 
 export default function Register() {
   let navigate = useNavigate();
@@ -15,6 +15,7 @@ export default function Register() {
     password: "",
     confirmPassword: "",
     agree: false,
+    acknowledgement: false,
   });
 
   // handle input change
@@ -27,32 +28,54 @@ export default function Register() {
     });
   };
 
-  let dispatch = useDispatch();
+  const [errors, setErrors] = useState({});
 
+  let dispatch = useDispatch();
   // handle submit
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match");
-      return;
+    let newErrors = {};
+
+    if (!formData.companyName.trim())
+      newErrors.companyName = "Company Name is mandatory";
+    if (!formData.companyEmail.trim())
+      newErrors.companyEmail = "Email is mandatory";
+    if (!formData.companySize)
+      newErrors.companySize = "Company Size is mandatory";
+    if (!formData.primaryStack.trim())
+      newErrors.primaryStack = "Primary Stack is mandatory";
+    if (!formData.password) newErrors.password = "Password is mandatory";
+    if (!formData.confirmPassword)
+      newErrors.confirmPassword = "Confirm Password is mandatory";
+
+    if (
+      formData.password &&
+      formData.confirmPassword &&
+      formData.password !== formData.confirmPassword
+    ) {
+      newErrors.confirmPassword = "Passwords do not match";
     }
 
-    if (!formData.agree) {
-      alert("Please agree to Terms & NDA");
+    if (!formData.agree) newErrors.agree = "You must agree to Terms & NDA";
+    if (!formData.acknowledgement)
+      newErrors.acknowledgement = "Acknowledgement required";
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) {
       return;
+    } else {
+      navigate("/app/addAddress");
+      dispatch(createUser(formData));
+      console.log("Form Data Submitted:", formData);
     }
-
-    navigate("/app/addAddress");
-    console.log("Form Data Submitted:", formData);
-
-    dispatch(createUser(formData));
-    // API call can be added here
   };
 
   let registerFormData = () => {
     return (
       <form className="register-card" onSubmit={handleSubmit}>
+        {errors.companyName && <p className="error">{errors.companyName}</p>}
+
         <input
           type="text"
           placeholder="Company Name"
@@ -118,6 +141,15 @@ export default function Register() {
             onChange={handleChange}
           />
           <span>I agree to the terms and NDA (Non Disclosure Agreement)</span>
+        </label>
+        <label className="checkbox-row">
+          <input
+            type="checkbox"
+            name="acknowledgement"
+            checked={formData.acknowledgement}
+            onChange={handleChange}
+          />
+          <span>I agree to the acknowledgement.</span>
         </label>
 
         <p className="login-text">

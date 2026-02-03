@@ -1,5 +1,6 @@
 .nda-page {
-  /* padding: 5px; */
+  padding-top: 5px;
+  padding-left: 25px;
   min-height: 100%;
   color: #fff;
 }
@@ -34,7 +35,7 @@
 
 .nda-header p {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.68);
   line-height: 1.4;
 }
@@ -83,13 +84,13 @@
 
 .nda-strip h3 {
   margin: 0;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .nda-strip-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
   color: rgba(230, 255, 245, 0.85);
 }
@@ -114,13 +115,13 @@
 
 .nda-card-title h3 {
   margin: 0;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .nda-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.65);
   line-height: 1.5;
 }
@@ -195,20 +196,20 @@
 
 .nda-mini-card h4 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .nda-mini-card p {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.62);
 }
 
 .nda-footnote {
   margin-top: 12px;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
   line-height: 1.45;
 }
@@ -232,7 +233,7 @@
   height: 24px;
   border-radius: 7px;
   font-weight: 800;
-  font-size: 11px;
+  font-size: 13px;
   display: grid;
   place-items: center;
 }
@@ -245,20 +246,20 @@
 
 .nda-step h4 {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .nda-step p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
   line-height: 1.5;
 }
 
 .nda-subnote {
   margin-top: 12px;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
   line-height: 1.45;
 }
@@ -274,14 +275,14 @@
 
 .nda-danger h4 {
   margin: 0 0 6px 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: rgba(255, 150, 150, 0.95);
 }
 
 .nda-danger p {
   margin: 0 0 10px 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 220, 220, 0.9);
 }
 
@@ -289,7 +290,7 @@
   margin: 0;
   padding-left: 18px;
   color: rgba(255, 240, 240, 0.88);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -303,13 +304,13 @@
 
 .nda-box h4 {
   margin: 0 0 6px 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .nda-box p {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.65);
 }
@@ -341,13 +342,13 @@
 
 .nda-gray-item h4 {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .nda-gray-item p {
   margin: 6px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
   line-height: 1.5;
 }
@@ -363,13 +364,13 @@
 
 .nda-why h4 {
   margin: 0 0 6px 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .nda-why p {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(230, 245, 255, 0.85);
   line-height: 1.5;
 }
@@ -385,7 +386,7 @@
 
 .nda-summary h3 {
   margin: 0 0 12px 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -410,19 +411,19 @@
   background: rgba(35, 255, 160, 0.10);
   border: 1px solid rgba(35, 255, 160, 0.22);
   color: #21ff9f;
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 2px;
 }
 
 .nda-sum-item h4 {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .nda-sum-item p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
 }
 
@@ -437,20 +438,20 @@
 
 .nda-contact h4 {
   margin: 0 0 6px 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .nda-contact p {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(240, 255, 250, 0.85);
   line-height: 1.5;
 }
 
 .nda-link {
   color: rgba(110, 210, 255, 0.95);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* Responsive */

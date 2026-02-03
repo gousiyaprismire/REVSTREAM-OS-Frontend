@@ -13,7 +13,7 @@
 .at-head-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
 }
 
 .at-back {
@@ -29,13 +29,13 @@
 
 .at-header h2 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .at-header p {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.68);
   line-height: 1.4;
 }
@@ -84,19 +84,19 @@
 .at-strip h3 {
   margin: 0;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .at-strip-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
   color: rgba(255, 245, 210, 0.9);
 }
 
 /* CARD */
 .at-card {
-  margin-top: 14px;
+  margin-top: 13px;
   padding: 16px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -114,13 +114,13 @@
 
 .at-card-title h3 {
   margin: 0;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .at-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.66);
 }
@@ -132,7 +132,7 @@
   border-radius: 8px;
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: 13px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.08);
 }
@@ -202,13 +202,13 @@
 
 .at-log-text h4 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .at-log-text p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.6);
   line-height: 1.45;
 }
@@ -226,7 +226,7 @@
 /* note */
 .at-note {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.55);
 }
 
@@ -247,14 +247,14 @@
 
 .at-mini-card h4 {
   margin: 0 0 8px 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
 .at-mini-card ul {
   margin: 0;
   padding-left: 16px;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
   line-height: 1.55;
 }
@@ -270,14 +270,14 @@
 
 .at-anomaly h4 {
   margin: 0 0 6px 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: rgba(230, 220, 255, 0.95);
 }
 
 .at-anomaly p {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(230, 220, 255, 0.8);
   line-height: 1.5;
 }
@@ -310,8 +310,8 @@
 
 .at-bullet h4 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .at-bullet p {
@@ -328,7 +328,7 @@
   border-radius: 10px;
   background: rgba(90, 180, 255, 0.1);
   border: 1px solid rgba(90, 180, 255, 0.22);
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(230, 245, 255, 0.85);
   line-height: 1.5;
 }
@@ -360,13 +360,13 @@
 
 .at-pay-item h4 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .at-pay-item p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
   line-height: 1.5;
 }
@@ -378,7 +378,7 @@
   border-radius: 10px;
   background: rgba(90, 180, 255, 0.1);
   border: 1px solid rgba(90, 180, 255, 0.22);
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(230, 245, 255, 0.85);
   line-height: 1.5;
 }
@@ -400,14 +400,14 @@
 
 .at-sec-item h4 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 500;
   color: rgba(255, 190, 190, 0.95);
 }
 
 .at-sec-item p {
   margin: 6px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 220, 220, 0.85);
   line-height: 1.5;
 }
@@ -429,13 +429,13 @@
 
 .at-report-item h4 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .at-report-item p {
   margin: 6px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
   line-height: 1.5;
 }
@@ -447,15 +447,15 @@
   border-radius: 10px;
   background: rgba(90, 180, 255, 0.1);
   border: 1px solid rgba(90, 180, 255, 0.22);
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(230, 245, 255, 0.85);
   line-height: 1.5;
 }
 
 /* summary */
 .at-summary {
-  margin-top: 14px;
-  padding: 14px;
+  margin-top: 13px;
+  padding: 13px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.03);
@@ -463,13 +463,13 @@
 
 .at-summary h4 {
   margin: 0 0 6px 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .at-summary p {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.62);
   line-height: 1.55;
 }

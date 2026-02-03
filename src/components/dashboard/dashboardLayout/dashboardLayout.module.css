@@ -30,15 +30,16 @@
 .profile_route_container {
   position: absolute;
   top: 30px;
-  right: 0px;
+  right: 50px;
   width: 15%;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
   a {
-    font-size: 32px;
+    font-size: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-weight: 400;
   }
 }
