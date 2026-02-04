@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./PaymentReleaseDelays.css";
+import Back from "../back/Back";
 
 export default function PaymentReleaseDelays() {
   const [showPopup, setShowPopup] = useState(false);
@@ -49,18 +50,22 @@ export default function PaymentReleaseDelays() {
   return (
     <div className="release-root">
       {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
 
       <main className="release-main">
         {/* HEADER */}
-        <h2>Payment Release Delays</h2>
+        <h2>
+          {" "}
+          <Back />
+          &nbsp;Payment Release Delays
+        </h2>
         <p className="subtitle">
-          Understand common reasons and timelines for payment delays on the platform
+          Understand common reasons and timelines for payment delays on the
+          platform
         </p>
 
         <p className="notice">
-          <strong>NEXSTREAM</strong> follows industry-standard payment processing
-          practices to ensure security and compliance.
+          <strong>NEXSTREAM</strong> follows industry-standard payment
+          processing practices to ensure security and compliance.
         </p>
 
         {/* COMMON REASONS */}
@@ -179,15 +184,12 @@ export default function PaymentReleaseDelays() {
             </div>
 
             <p className="note">
-              Standard review typically takes 2–3 business days. You’ll receive a
-              notification once the payment is approved and released.
+              Standard review typically takes 2–3 business days. You’ll receive
+              a notification once the payment is approved and released.
             </p>
 
             <div className="modal-actions">
-              <button
-                className="secondary"
-                onClick={() => setShowPopup(false)}
-              >
+              <button className="secondary" onClick={() => setShowPopup(false)}>
                 Close
               </button>
               <button className="primary">Contact Support</button>

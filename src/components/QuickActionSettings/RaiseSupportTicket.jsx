@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./RaiseSupportTicket.css";
 import { raiseATicket } from "../redux/apiCalls/apiCalls";
+import Back from "../back/Back";
 
 export default function RaiseSupportTicket() {
   const [form, setForm] = useState({
@@ -57,7 +58,9 @@ export default function RaiseSupportTicket() {
       <main className="ticket-main">
         <div className="ticket-card">
           <div className="ticket-header">
-            <span className="back">‹</span>
+            <span className="back">
+              <Back />
+            </span>
             <h2>Raise A Support Ticket</h2>
           </div>
 

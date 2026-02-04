@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./WithdrawalsPayoutIssues.css";
+import Back from "./../back/Back";
 
 export default function WithdrawalsPayoutIssues() {
   const [issues] = useState([
@@ -49,11 +50,12 @@ export default function WithdrawalsPayoutIssues() {
 
   return (
     <div className="wp-root">
-      
-
       <main className="wp-main">
         {/* HEADER */}
-        <h2>Withdrawals & Payout Issues</h2>
+        <h2>
+          <Back />
+          &nbsp;Withdrawals & Payout Issues
+        </h2>
         <p className="subtitle">
           Common issues and solutions for withdrawal processing and payouts
         </p>

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./QuickActions.css";
 import { NavLink } from "react-router-dom";
+import Back from "../back/Back";
 
 export default function QuickActions() {
   const [tickets] = useState([
@@ -51,9 +52,13 @@ export default function QuickActions() {
     <div className="help-root">
       <main className="help-main">
         {/* HEADER */}
+
         <div className="help-header">
           <div>
-            <h2>Help & Support</h2>
+            <h2>
+              {" "}
+              <Back /> &nbsp;Help & Support
+            </h2>
             <p className="subtitle">
               Get help, manage tickets, and find answers
             </p>

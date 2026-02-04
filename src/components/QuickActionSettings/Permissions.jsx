@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./Permissions.css";
+import Back from "../back/Back";
 
 export default function Permissions() {
   const [permissions, setPermissions] = useState({
@@ -47,10 +48,11 @@ export default function Permissions() {
   return (
     <div className="perm-root">
       {/* EMPTY SIDEBAR SPACE */}
-      <div className="sidebar-spacer" />
-
       <main className="perm-main">
-        <h2>Permissions</h2>
+        <h2>
+          <Back />
+          &nbsp;Permissions
+        </h2>
 
         {/* 🔔 PERMISSION SUMMARY */}
         {showSummary && (

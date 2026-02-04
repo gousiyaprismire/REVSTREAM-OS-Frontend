@@ -3,7 +3,7 @@ import "./Addaddress.css";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import Background from "../background/Background";
 import { useDispatch, useSelector } from "react-redux";
-import { addAddressData } from "../redux/thunk/authThunk";
+import { addAddressData, createUser } from "../redux/thunk/authThunk";
 
 export default function AddAddress() {
   let navigate = useNavigate();
@@ -53,19 +53,8 @@ export default function AddAddress() {
     if (Object.keys(newErrors).length > 0) return;
     else {
       console.log("Address Submitted:", addressData);
-      const payload = {
-        buildingNameFloor: addressData.building,
-        streetNameLaneRoadNo: addressData.street,
-        cityTown: addressData.city,
-        district: addressData.district,
-        pinCode: addressData.pinCode,
-        country: addressData.country,
-        user: {
-          id: userId, // ✅ REQUIRED by backend
-        },
-      };
-
-      dispatch(addAddressData({ payload, userId }));
+      let formData = { ...state, ...addressData };
+      dispatch(createUser(formData));
       navigate("/app");
     }
   };

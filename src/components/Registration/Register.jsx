@@ -65,8 +65,7 @@ export default function Register() {
     if (Object.keys(newErrors).length > 0) {
       return;
     } else {
-      navigate("/app/addAddress");
-      dispatch(createUser(formData));
+      navigate("/app/addAddress", { state: formData });
       console.log("Form Data Submitted:", formData);
     }
   };

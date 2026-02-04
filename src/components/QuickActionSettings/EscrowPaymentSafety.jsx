@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./EscrowPaymentSafety.css";
+import Back from "../back/Back";
 
 export default function EscrowPaymentSafety() {
   const [steps] = useState([
@@ -34,7 +35,8 @@ export default function EscrowPaymentSafety() {
     <div className="escrow-root">
       <main className="escrow-main">
         {/* HEADER */}
-        <h2>Escrow & Payment Safety</h2>
+        
+        <h2><Back /> &nbsp;Escrow & Payment Safety</h2>
         <p className="subtitle">
           Comprehensive protection for your transactions with secure escrow
           services and payment guarantees.

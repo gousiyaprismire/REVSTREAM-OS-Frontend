@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./PaymentPayoutHelp.css";
 import { NavLink } from "react-router-dom";
+import Back from "../back/Back";
 
 export default function PaymentPayoutHelp() {
   const [openFaq, setOpenFaq] = useState(null);
@@ -19,7 +20,9 @@ export default function PaymentPayoutHelp() {
   return (
     <div className="pph-root">
       <main className="pph-main">
-        <h2>Payment & Payout Help</h2>
+        <h2>
+          <Back /> &nbsp;Payment & Payout Help
+        </h2>
         <p className="subtitle">
           Escrow, release, delays, or invoice clarification
         </p>

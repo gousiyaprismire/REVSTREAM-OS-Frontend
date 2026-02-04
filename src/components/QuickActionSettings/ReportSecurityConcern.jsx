@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./ReportSecurityConcern.css";
 import { concernsApi } from "../redux/apiCalls/apiCalls";
+import Back from "../back/Back";
 
 export default function ReportSecurityConcern() {
   const [form, setForm] = useState({
@@ -53,7 +54,9 @@ export default function ReportSecurityConcern() {
       <main className="security-main">
         <div className="security-card">
           <div className="security-header">
-            <span className="back">‹</span>
+            <span className="back">
+              <Back />
+            </span>
             <h2>Report A Security Concern</h2>
           </div>
 

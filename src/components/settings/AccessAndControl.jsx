@@ -19,7 +19,7 @@ export default function AccessAndControl() {
 
       {/* HEADER */}
       <div className="acc-header-section">
-        <h1 onClick={() => navigate(-1)}>← Access & Control</h1>
+        <h1 onClick={() => navigate(-1)}>← Back Access & Control</h1>
         <p>A transparent way to understand how access works inside REVSTREAM</p>
       </div>
 
