@@ -20,7 +20,7 @@ import {
 } from "react-icons/fi";
 
 const Navbar = () => {
-  let [role, setRole] = useState("admin");
+  let [role, setRole] = useState("user");
 
   /* ADMIN NAVBAR */
   let adminNavbar = [
