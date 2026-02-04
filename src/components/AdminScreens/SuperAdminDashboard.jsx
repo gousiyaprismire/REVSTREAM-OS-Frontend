@@ -1,15 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./SuperAdminDashboard.css";
+import { useDispatch, useSelector } from "react-redux";
+import { concenData, raiseTicketData } from "../redux/thunk/supportThunk";
 
 export default function SuperAdminDashboard() {
   const [range, setRange] = useState("Last 30 days");
 
   const stats = [
-    { title: "Total Companies Registered", value: "1,247", change: "+12.5%" },
-    { title: "Active Tasks", value: "3,542", change: "+8.2%" },
-    { title: "Payments Pending", value: "$48,320", change: "-15.3%" },
-    { title: "Tasks Under Review", value: "127", change: "-3.1%" },
-    { title: "Disputes Count", value: "23", change: "-2.4%" },
+    { title: "Total Companies Registered", value: "0", change: "+12.5%" },
+    { title: "Active Tasks", value: "0", change: "+8.2%" },
+    { title: "Payments Pending", value: "0", change: "-15.3%" },
+    { title: "Tasks Under Review", value: "0", change: "-3.1%" },
+    { title: "Disputes Count", value: "0", change: "-2.4%" },
   ];
 
   const activities = [
@@ -17,28 +19,28 @@ export default function SuperAdminDashboard() {
       company: "TechCorp Solutions",
       activity: "New task created",
       status: "Active",
-      amount: "$2,500",
+      amount: "$0",
       time: "2 min ago",
     },
     {
       company: "Digital Ventures Inc",
       activity: "Payment processed",
       status: "Completed",
-      amount: "$3,750",
+      amount: "$0",
       time: "15 min ago",
     },
     {
       company: "Innovation Labs",
       activity: "Task under review",
       status: "Pending",
-      amount: "$1,200",
+      amount: "$0",
       time: "1 hour ago",
     },
     {
       company: "Cloud Systems Ltd",
       activity: "Dispute raised",
       status: "Urgent",
-      amount: "$3,400",
+      amount: "$0",
       time: "2 hours ago",
     },
   ];
@@ -69,6 +71,29 @@ export default function SuperAdminDashboard() {
   /* ================= PLATFORM USAGE GUIDE POPUP ================= */
   const [showUsageGuide, setShowUsageGuide] = useState(false);
 
+  let raiseTicket = useSelector((state) => state.support.raiseTicketData);
+  console.log("Support Ticket Data:", raiseTicket);
+  let concenTickets = useSelector((state) => state.support.concenData);
+  console.log("Concerns Data:", concenTickets);
+
+  let dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(raiseTicketData());
+    dispatch(concenData());
+  }, []);
+
+  let buttonStyle = {
+    padding: "8px 16px",
+    borderRadius: "4px",
+    border: "none",
+    cursor: "pointer",
+    fontWeight: "600",
+    backgroundColor: "#4f46e5",
+    color: "white",
+    transition: "background-color 0.3s ease",
+    marginTop: "10px",
+  };
+
   return (
     <div className="sad-root">
       {/* MAIN CONTENT */}
@@ -76,12 +101,6 @@ export default function SuperAdminDashboard() {
         {/* HEADER */}
         <div className="sad-header">
           <h1>Super Admin Dashboard</h1>
-
-          <div className="sad-header-right">
-            <span className="range">{range}</span>
-            <button className="export-btn">Export Report</button>
-            <div className="profile-icon">👤</div>
-          </div>
         </div>
 
         {/* STATS GRID */}
@@ -90,13 +109,130 @@ export default function SuperAdminDashboard() {
             <div className="stat-card" key={i}>
               <p>{s.title}</p>
               <h2>{s.value}</h2>
-              <span className={s.change.startsWith("-") ? "down" : "up"}>
-                {s.change} vs last month
-              </span>
             </div>
           ))}
         </div>
       </div>
+      <h1>Support Tickets And Concens</h1>
+      <div className="raiseticketWrapper">
+        {raiseTicket?.map((task) => (
+          <div className="raiseticketCard" key={task.id}>
+            <div className="raiseticketHeader">
+              <h3 className="raiseticketTitle">{task.shortDesc}</h3>
+              <span
+                className={`raiseticketStatus ${task.status === "OPEN" ? "raiseticketStatusOpen" : "raiseticketStatusClosed"}`}
+              >
+                {task.status}
+              </span>
+            </div>
+
+            <div className="raiseticketBody">
+              <p className="raiseticketRow">
+                <span className="raiseticketLabel">Task ID:</span>
+                <span className="raiseticketValue">{task.taskId}</span>
+              </p>
+
+              <p className="raiseticketRow">
+                <span className="raiseticketLabel">Category:</span>
+                <span className="raiseticketValue">{task.category}</span>
+              </p>
+
+              <p className="raiseticketRow">
+                <span className="raiseticketLabel">Details:</span>
+                <span className="raiseticketValue">{task.details}</span>
+              </p>
+
+              <p className="raiseticketRow">
+                <span className="raiseticketLabel">Created At:</span>
+                <span className="raiseticketValue">
+                  {new Date(task.createdAt).toLocaleString()}
+                </span>
+              </p>
+            </div>
+
+            {task.attachmentUrl && (
+              <div className="raiseticketFooter">
+                <a
+                  className="raiseticketAttachmentLink"
+                  href={task.attachmentUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Attachment
+                </a>
+              </div>
+            )}
+
+            <button style={buttonStyle}>Reslove</button>
+          </div>
+        ))}
+        {concenTickets?.map((item) => (
+          <div className="raiseticketIncidentCard" key={item.id}>
+            <div className="raiseticketIncidentHeader">
+              <h3 className="raiseticketIncidentTitle">
+                {item.category} Incident
+              </h3>
+              <span
+                className={`raiseticketIncidentSeverity raiseticketSeverity${item.severity}`}
+              >
+                {item.severity}
+              </span>
+            </div>
+
+            <div className="raiseticketIncidentBody">
+              <p className="raiseticketIncidentRow">
+                <span className="raiseticketIncidentLabel">Contact Email:</span>
+                <span className="raiseticketIncidentValue">
+                  {item.contactEmail}
+                </span>
+              </p>
+
+              <p className="raiseticketIncidentRow">
+                <span className="raiseticketIncidentLabel">Incident Date:</span>
+                <span className="raiseticketIncidentValue">
+                  {item.incidentDate}
+                </span>
+              </p>
+
+              <p className="raiseticketIncidentRow">
+                <span className="raiseticketIncidentLabel">Incident Time:</span>
+                <span className="raiseticketIncidentValue">
+                  {item.incidentTime}
+                </span>
+              </p>
+
+              <p className="raiseticketIncidentRow">
+                <span className="raiseticketIncidentLabel">Description:</span>
+                <span className="raiseticketIncidentValue">
+                  {item.description}
+                </span>
+              </p>
+
+              <div className="raiseticketAffectedAreaBox">
+                <span className="raiseticketIncidentLabel">
+                  Affected Areas:
+                </span>
+                <div className="raiseticketAffectedList">
+                  {item.affectedAreas.map((area, index) => (
+                    <span key={index} className="raiseticketAffectedTag">
+                      {area}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <p className="raiseticketIncidentRow">
+                <span className="raiseticketIncidentLabel">Created At:</span>
+                <span className="raiseticketIncidentValue">
+                  {new Date(item.createdAt).toLocaleString()}
+                </span>
+              </p>
+            </div>
+            <button style={buttonStyle}>Reslove</button>
+          </div>
+        ))}
+      </div>
+
       {/* ================= RAISE SUPPORT TICKET POPUP ================= */}
       {showTicketPopup && (
         <div className="modal-overlay">

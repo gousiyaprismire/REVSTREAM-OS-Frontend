@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 export default function TaskMarketPLace() {
   const [search, setSearch] = useState("");
 
-  const tasks = useSelector((state) => state.taskSlice.tasks.content);
+  const tasks = useSelector((state) => state.taskSlice.tasks);
   const filterTaskData = tasks?.filter((t) => {
     const text = search.toLowerCase();
     return (

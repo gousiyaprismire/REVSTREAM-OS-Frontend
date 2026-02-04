@@ -8,7 +8,8 @@ import { taskData } from "../redux/thunk/taskThunk";
 import NoDataFound from "../nodataFound/NoDataFound";
 
 const Dashboard = () => {
-  const tasks = useSelector((state) => state.taskSlice.tasks.content);
+  const tasks = useSelector((state) => state.taskSlice.tasks);
+  console.log(tasks);
   let dispatch = useDispatch();
   useEffect(() => {
     dispatch(taskData());

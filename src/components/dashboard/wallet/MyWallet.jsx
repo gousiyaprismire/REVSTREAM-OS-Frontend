@@ -15,15 +15,13 @@ export default function MyWallet() {
 
   const wallet = useSelector((state) => state.wallet.wallet.wallet?.balance);
 
-
   let transactions = useSelector((state) => state.wallet.transactions);
- 
 
   const loading = useSelector((state) => state.wallet.loading);
 
   useEffect(() => {
     dispatch(getWalletData());
-  }, [dispatch]);
+  }, []);
 
   const closePopup = () => {
     setPopup(null);

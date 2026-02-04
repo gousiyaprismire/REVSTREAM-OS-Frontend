@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "./QuickActions.css";
 import { NavLink } from "react-router-dom";
 import Back from "../back/Back";
-
+import image1 from "../../asserts/motion5.png.png";
 export default function QuickActions() {
   const [tickets] = useState([
     {
@@ -107,7 +107,7 @@ export default function QuickActions() {
         <div className="faq-layout">
           {/* LEFT */}
           <div className="faq-left">
-            <img src="/faq-illustration.png" alt="FAQ" className="faq-image" />
+            <img src={image1} alt="FAQ" className="faq-image" />
 
             <div className="faq-help-card">
               <h4>Still Have Questions?</h4>

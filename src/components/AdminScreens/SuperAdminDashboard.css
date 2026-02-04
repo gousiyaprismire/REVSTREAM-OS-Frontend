@@ -2,7 +2,8 @@
 .sad-container {
   flex: 1;
   padding: 28px 32px;
-  overflow-y: auto;
+  overflow-y: scroll;
+  scrollbar-width: none;
 }
 
 /* HEADER */
@@ -42,6 +43,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   margin-top: 24px;
+  margin-bottom: 0px;
 }
 
 .stat-card {
@@ -154,8 +156,6 @@
   color: #ff4d4f;
 }
 
-
-
 /* ===== MODAL OVERLAY ===== */
 .modal-overlay {
   position: fixed;
@@ -230,15 +230,15 @@
 /* CLICKABLE ACTION CARD */
 .action-card.clickable {
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .action-card.clickable:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
-
-
 
 /* ===== SECURITY REPORT MODAL ===== */
 .security-modal {
@@ -290,9 +290,6 @@
   font-weight: 600;
 }
 
-
-
-
 /* ===== PAYMENT & PAYOUT HELP MODAL ===== */
 .payment-help-modal {
   width: 640px;
@@ -334,10 +331,18 @@
   justify-content: center;
 }
 
-.help-icon.green { background: rgba(46, 204, 113, 0.25); }
-.help-icon.orange { background: rgba(241, 196, 15, 0.25); }
-.help-icon.blue { background: rgba(52, 152, 219, 0.25); }
-.help-icon.purple { background: rgba(155, 89, 182, 0.25); }
+.help-icon.green {
+  background: rgba(46, 204, 113, 0.25);
+}
+.help-icon.orange {
+  background: rgba(241, 196, 15, 0.25);
+}
+.help-icon.blue {
+  background: rgba(52, 152, 219, 0.25);
+}
+.help-icon.purple {
+  background: rgba(155, 89, 182, 0.25);
+}
 
 .payment-summary {
   display: grid;
@@ -362,14 +367,13 @@
   font-weight: 600;
 }
 
-
 /* ===== PLATFORM USAGE GUIDE MODAL ===== */
 .usage-guide-modal {
   width: 760px;
   background: linear-gradient(180deg, #1b1f27, #141821);
   border-radius: 18px;
   padding: 24px;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
 }
 
 .guide-grid {
@@ -380,7 +384,7 @@
 }
 
 .guide-card {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 16px;
   padding: 16px;
 }
@@ -409,10 +413,18 @@
   margin-bottom: 6px;
 }
 
-.guide-icon.blue { background: rgba(52,152,219,0.25); }
-.guide-icon.purple { background: rgba(155,89,182,0.25); }
-.guide-icon.green { background: rgba(46,204,113,0.25); }
-.guide-icon.orange { background: rgba(241,196,15,0.25); }
+.guide-icon.blue {
+  background: rgba(52, 152, 219, 0.25);
+}
+.guide-icon.purple {
+  background: rgba(155, 89, 182, 0.25);
+}
+.guide-icon.green {
+  background: rgba(46, 204, 113, 0.25);
+}
+.guide-icon.orange {
+  background: rgba(241, 196, 15, 0.25);
+}
 
 .quick-links {
   display: flex;
@@ -422,7 +434,7 @@
 }
 
 .quick-links span {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.08);
   padding: 6px 12px;
   border-radius: 12px;
   font-size: 11px;
@@ -437,8 +449,184 @@
   width: 100%;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   border: none;
   color: #fff;
   margin-top: 6px;
 }
+
+.raiseticketWrapper {
+  display: grid;
+  height: 400px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  /* border: solid red; */
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+
+.raiseticketCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+  color: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.raiseticketCard:hover {
+  transform: translateY(-5px);
+}
+
+.raiseticketHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.raiseticketTitle {
+  margin: 0;
+  font-size: 18px;
+  /* color: #1f2937; */
+}
+
+.raiseticketStatus {
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.raiseticketStatusOpen {
+  background: #ffebcc;
+  color: #b45f06;
+}
+
+.raiseticketStatusClosed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.raiseticketBody {
+  font-size: 14px;
+}
+
+.raiseticketRow {
+  margin: 6px 0;
+}
+
+.raiseticketLabel {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.raiseticketFooter {
+  margin-top: 10px;
+}
+
+.raiseticketAttachmentLink {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.raiseticketIncidentWrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.raiseticketIncidentCard {
+  /* background: white; */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.raiseticketIncidentCard:hover {
+  transform: translateY(-5px);
+}
+
+.raiseticketIncidentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.raiseticketIncidentTitle {
+  margin: 0;
+  font-size: 18px;
+  /* color: #1f2937; */
+}
+
+.raiseticketIncidentSeverity {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.raiseticketSeverityHIGH {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.raiseticketSeverityMEDIUM {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.raiseticketSeverityLOW {
+  background: #ecfeff;
+  /* color: #164e63; */
+}
+
+.raiseticketIncidentBody {
+  font-size: 14px;
+}
+
+.raiseticketIncidentRow {
+  margin: 6px 0;
+}
+
+.raiseticketIncidentLabel {
+  font-weight: 600;
+  margin-right: 6px;
+  /* color: #374151; */
+}
+
+.raiseticketAffectedAreaBox {
+  margin-top: 8px;
+}
+
+.raiseticketAffectedList {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.raiseticketAffectedTag {
+  background: #e0f2fe;
+  color: #075985;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+

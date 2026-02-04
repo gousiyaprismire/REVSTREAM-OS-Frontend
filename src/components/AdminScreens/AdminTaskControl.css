@@ -1,4 +1,3 @@
-
 /* MAIN */
 .admin-main {
   flex: 1;
@@ -23,7 +22,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,7 +37,7 @@
 }
 
 .stat-card {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 14px;
   padding: 16px;
   display: flex;
@@ -49,8 +48,12 @@
   font-weight: 600;
 }
 
-.stat-card.warning span { color: #ffd60a; }
-.stat-card.success span { color: #4cd964; }
+.stat-card.warning span {
+  color: #ffd60a;
+}
+.stat-card.success span {
+  color: #4cd964;
+}
 
 /* SECTION */
 .section-title {
@@ -59,13 +62,21 @@
 
 /* TASK LIST */
 .task-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  height: 75%;
+  width: 100%;
+  /* border: solid red; */
+  overflow-y: scroll;
+  scrollbar-width: none;
 }
 
+.task-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
 .admin-root .task-card {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 16px;
   padding: 16px;
   display: flex;
@@ -92,15 +103,39 @@
   text-transform: capitalize;
 }
 
-.in-progress { background: #2d7cff33; color: #2d7cff; }
-.stuck { background: #ff9f0a33; color: #ff9f0a; }
-.open { background: #00d1ff33; color: #00d1ff; }
-.completed { background: #4cd96433; color: #4cd964; }
+.in-progress {
+  background: #2d7cff33;
+  color: #2d7cff;
+}
+.stuck {
+  background: #ff9f0a33;
+  color: #ff9f0a;
+}
+.open {
+  background: #00d1ff33;
+  color: #00d1ff;
+}
+.completed {
+  background: #4cd96433;
+  color: #4cd964;
+}
 
-.high { background: #ff4d4d33; color: #ff4d4d; }
-.medium { background: #ffd60a33; color: #ffd60a; }
-.urgent { background: #ff375f33; color: #ff375f; }
-.low { background: #4cd96433; color: #4cd964; }
+.high {
+  background: #ff4d4d33;
+  color: #ff4d4d;
+}
+.medium {
+  background: #ffd60a33;
+  color: #ffd60a;
+}
+.urgent {
+  background: #ff375f33;
+  color: #ff375f;
+}
+.low {
+  background: #4cd96433;
+  color: #4cd964;
+}
 
 /* ACTIONS */
 .task-actions {
@@ -110,7 +145,7 @@
 }
 
 .task-actions select {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   border: none;
   color: #fff;
   padding: 6px 10px;

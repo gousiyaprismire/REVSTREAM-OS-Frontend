@@ -1,7 +1,9 @@
 .ccc-container {
   flex: 1;
   padding: 28px 32px;
-  overflow-y: auto;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  height: 100vh ;
 }
 
 /* HEADER */

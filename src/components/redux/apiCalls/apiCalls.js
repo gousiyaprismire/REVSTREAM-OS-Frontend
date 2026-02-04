@@ -11,11 +11,10 @@ export const addUser = async (data) => {
 export const addAddressCompany = async (payload, userId) => {
   const res = await axios.post(
     `http://localhost:8080/api/address/${userId}`,
-    payload
+    payload,
   );
   return res.data;
 };
-
 
 // ===== USER DATA =====
 export const getUser = async () => {
@@ -123,6 +122,14 @@ export const raiseATicket = async (data) => {
   });
   return res.data;
 };
+export const getRaiseTicket = async (dta) => {
+  const res = await axios.get(`${baseUrl}/api/support-tickets`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return res.data;
+};
 
 export const concernsApi = async (data) => {
   const res = await axios.post(`${baseUrl}/api/concerns`, data, {
@@ -132,3 +139,13 @@ export const concernsApi = async (data) => {
   });
   return res.data;
 };
+export const getconcernsApi = async () => {
+  const res = await axios.get(`${baseUrl}/api/concerns`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return res.data;
+};
+
+// ! Raise a ticket

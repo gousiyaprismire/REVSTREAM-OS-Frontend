@@ -1,15 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./AdminTaskControl.css";
 import Task from "./../tasks/Task";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { taskData } from "../redux/thunk/taskThunk";
 
 export default function AdminTaskControl() {
-  const tasks = useSelector((state) => state.taskSlice.tasks.content);
+  const tasks = useSelector((state) => state.taskSlice.tasks);
+  console.log(tasks);
+  let dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(taskData());
+  }, []);
   const stats = {
-    total: tasks.length,
-    inProgress: tasks.filter((t) => t.status === "In Progress").length,
+    total: tasks?.length,
+    inProgress: tasks.filter((t) => t.status === "In Progress")?.length,
     stuck: tasks.filter((t) => t.tag === "stuck").length,
-    completed: tasks.filter((t) => t.status === "Completed").length,
+    completed: tasks.filter((t) => t.status === "Completed")?.length,
   };
 
   return (
@@ -23,16 +29,15 @@ export default function AdminTaskControl() {
               View all tasks, force-close, change status & assign priority
             </p>
           </div>
-          <div className="profile-icon">👤</div>
         </div>
 
         {/* STATS */}
         <div className="stats-grid">
           <div className="stat-card">
-            Total Tasks <span>{stats.tasks.length}</span>
+            Total Tasks <span>{tasks.length}</span>
           </div>
           <div className="stat-card">
-            In Progress <span>{stats.inProgress}</span>
+            In Progress <span>{stats?.inProgress}</span>
           </div>
           <div className="stat-card warning">
             Stuck Tasks <span>{stats.stuck}</span>
@@ -46,7 +51,13 @@ export default function AdminTaskControl() {
         <h3 className="section-title">All Tasks (Read-Only View)</h3>
 
         <div className="task-list">
-          <Task tasks={tasks} action="View Details" />
+          {tasks && (
+            <Task
+              tasks={tasks}
+              action="View Details"
+              path="/app/dashboardLayout/singleTask"
+            />
+          )}
         </div>
 
         {/* FOOTER CTA */}
